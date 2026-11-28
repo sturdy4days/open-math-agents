@@ -1,0 +1,40 @@
+Lean 4.33.1 with pinned Mathlib
+
+'UnitaryForest.mandatory_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryForest.residual_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryForest.residual_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryForest.registered_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryForest.registered_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothForest.e19_select_children' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SmoothForest.mixed_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryForest.cancel_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryForest.potential_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryForest.tail_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryForest.mixed_chain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryForest.six_prime_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Fraction comparison
+
+absent (17,) upper 1.103498739913648 target 1.1403484009865759
+integer difference 1018604391552288106439706358197250601758937771771001283651496119170441224782986548377272602442934943489430655173174199061124947559277923473653103908151025104546685
+absent (47, 53) upper 1.131351442725372 target 1.1403484009865759
+integer difference 8690576345877231070371961467754869247514568746018432234994575685077997716015593538701865386123244346292200790266130347750155728652264366806445198062779720033105
+absent (47, 71) upper 1.1392092093071238 target 1.1403484009865759
+integer difference 45777116077678340005635269202180999759954270874340749585370369558395334291958560562560642045120537569970443904792675852908298853040959950382111285368874695565
+absent (53, 71) upper 1.1403297715233127 target 1.1403484009865759
+integer difference 1671705097230535163087036561336737568522111022940486622493028425111728378278548815184008967400681066794138385610638682024469201012686884426181842589063650785
+absent () upper 1.1834580057045423 target 1.1403484009865759
+integer difference -3138924226671070214757086519248339486720060316167715106530690884631479560781747137156754471074043347766855234925716464206455597343689099538616243709544637483614791455
+residual 3-budget at most 6, upper 1.1377476290788622
+17 divides seed, absent (47,) upper 1.1389774335412062
+17 divides seed, absent (53,) upper 1.1391889585309372
+
+Integer comparison, rounding upward
+
+absent (17,) budget 14 upper_numerator 110347241262562 denominator 100000000000000
+absent (47, 53) budget 14 upper_numerator 113132351935558 denominator 100000000000000
+absent (47, 71) budget 14 upper_numerator 113917768327581 denominator 100000000000000
+absent (53, 71) budget 14 upper_numerator 114029894667497 denominator 100000000000000
+absent () budget 6 upper_numerator 113773506289475 denominator 100000000000000
+17 divides seed, absent (47,) upper_numerator 113895351991444 denominator 100000000000000
+17 divides seed, absent (53,) upper_numerator 113917092584978 denominator 100000000000000
