@@ -1,0 +1,14 @@
+{
+  "target": "first",
+  "matrix": 158495020111019088292975255562,
+  "edges": 41,
+  "levels": 21,
+  "parents": 67190,
+  "isomorphisms": 192868,
+  "blue_placements": 1464589,
+  "last_level": [
+    127,
+    0,
+    6216
+  ]
+}
