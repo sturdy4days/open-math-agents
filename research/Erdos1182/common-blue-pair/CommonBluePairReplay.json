@@ -1,0 +1,40 @@
+{
+  "source_order": 17,
+  "hosts": 164796,
+  "source_sha256": "06778f56871771eaa9bf563b825ff4c7fe9b117288f10bded479b3c8254a51eb",
+  "placement_changes": [
+    72884,
+    71402,
+    74785,
+    57684
+  ],
+  "residuals": [
+    22,
+    13,
+    8,
+    2
+  ],
+  "rup": {
+    "cases": 90,
+    "external_patterns": [
+      3,
+      6
+    ],
+    "input_clauses": 4613,
+    "origin_counts": {
+      "map": 1457,
+      "ord": 347,
+      "ordstart": 347,
+      "sat": 1076,
+      "tri": 1386
+    },
+    "positive_rup_steps": 2503,
+    "positive_hints": 14257
+  },
+  "registered_masks": [
+    14855280693082744087392632874,
+    4951760378943817067685560330,
+    604831853708092460023990,
+    40564825856395375891792278241302
+  ]
+}
