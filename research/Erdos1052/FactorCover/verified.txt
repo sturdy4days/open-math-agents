@@ -1,0 +1,31 @@
+2026-11-28T20:45:10.993018+00:00
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Archive SHA-256 89b585701c7ae4be49120ac40d88b75872da02d34f52720f9291a218358a90d3
+All 48 source SHA-256 values match the included manifest.
+Fresh replay, --include-split, process exit 0. All 48 sources checked in manifest order.
+42 sources for the factor theorem, six additional sources for the four-way bound composition.
+The original upstream problem source emitted its four existing open-conjecture sorry warnings.
+The following endpoint audits are independent of those declarations.
+'ElevenForest.five_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenForest.CapTable.table_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenForest.exponent_eleven_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenSplit.split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenSplit.registered_h1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenSplit.registered_split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenSplit.eligible_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenSplit.covered_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Exact declaration from original parent Git blob 35898a9f4d157704f5e0d0c00fa07295f55b3f8b.
+The archive replays the excerpt with its definitionally equal eligibility proposition.
+
+Independent arithmetic check on emitted Lean tables:
+PriceDataEleven: 51 nontrivial rows, 59 admissible parent pairs, 7 exceptional leaves, upper ≤ 1579265/1000000
+exact upper = 15663476839212862870290985444252557789/9918212890625000000000000000000000000
+PriceDataNineteenTwentyThree: 51 nontrivial rows, 61 admissible parent pairs, 6 exceptional leaves, upper ≤ 1575761/1000000
+exact upper = 1953591418391711906375588886634478817534717/1239776611328125000000000000000000000000000
+PriceDataNineteenThirtyOne: 51 nontrivial rows, 62 admissible parent pairs, 6 exceptional leaves, upper ≤ 1560421/1000000
+exact upper = 28534958131035493737817678997994217523553/18286705017089843750000000000000000000000
+PriceDataTwentyThreeThirtyOne: 54 nontrivial rows, 64 admissible parent pairs, 6 exceptional leaves, upper ≤ 1593414/1000000
+exact upper = 93242518948601535020315196669147/58517456054687500000000000000000
