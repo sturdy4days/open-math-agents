@@ -1,0 +1,280 @@
+{
+  "registered_target_indices": [
+    2,
+    3
+  ],
+  "max_red_edges": 4,
+  "types_by_size": [
+    1,
+    1,
+    2,
+    4,
+    9
+  ],
+  "cases": [
+    {
+      "edges": 0,
+      "shape": "empty",
+      "method": "matching",
+      "checked": []
+    },
+    {
+      "edges": 1,
+      "shape": "e1_0",
+      "method": "matching",
+      "checked": []
+    },
+    {
+      "edges": 2,
+      "shape": "e2_0",
+      "method": "independent-ten",
+      "checked": []
+    },
+    {
+      "edges": 2,
+      "shape": "e2_1",
+      "method": "matching",
+      "checked": []
+    },
+    {
+      "edges": 3,
+      "shape": "e3_0",
+      "method": "independent-ten",
+      "checked": []
+    },
+    {
+      "edges": 3,
+      "shape": "d1_1",
+      "method": "placements",
+      "checked": [
+        {
+          "target": 2,
+          "method": "path",
+          "exact_red_anchor": true,
+          "admissible_labelled": 89667,
+          "first_orbits": 404,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 404
+          }
+        },
+        {
+          "target": 3,
+          "method": "path",
+          "exact_red_anchor": true,
+          "admissible_labelled": 89667,
+          "first_orbits": 404,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 404
+          }
+        }
+      ]
+    },
+    {
+      "edges": 3,
+      "shape": "s2_1",
+      "method": "signed-branching-forest",
+      "checked": []
+    },
+    {
+      "edges": 3,
+      "shape": "e3_3",
+      "method": "matching",
+      "checked": []
+    },
+    {
+      "edges": 4,
+      "shape": "e4_0",
+      "method": "placements",
+      "checked": [
+        {
+          "target": 2,
+          "method": "path",
+          "exact_red_anchor": true,
+          "admissible_labelled": 76545,
+          "first_orbits": 188,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 188
+          }
+        },
+        {
+          "target": 3,
+          "method": "path",
+          "exact_red_anchor": true,
+          "admissible_labelled": 76545,
+          "first_orbits": 188,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 188
+          }
+        }
+      ]
+    },
+    {
+      "edges": 4,
+      "shape": "e4_1",
+      "method": "independent-ten",
+      "checked": []
+    },
+    {
+      "edges": 4,
+      "shape": "d1_2",
+      "method": "placements",
+      "checked": [
+        {
+          "target": 2,
+          "method": "path",
+          "exact_red_anchor": false,
+          "admissible_labelled": 177147,
+          "first_orbits": 2272,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 2272
+          }
+        },
+        {
+          "target": 3,
+          "method": "path",
+          "exact_red_anchor": false,
+          "admissible_labelled": 177147,
+          "first_orbits": 2272,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 2272
+          }
+        }
+      ]
+    },
+    {
+      "edges": 4,
+      "shape": "p4",
+      "method": "placements",
+      "checked": [
+        {
+          "target": 2,
+          "method": "path",
+          "exact_red_anchor": false,
+          "admissible_labelled": 177147,
+          "first_orbits": 1900,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 1900
+          }
+        },
+        {
+          "target": 3,
+          "method": "path",
+          "exact_red_anchor": false,
+          "admissible_labelled": 177147,
+          "first_orbits": 1900,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 1900
+          }
+        }
+      ]
+    },
+    {
+      "edges": 4,
+      "shape": "s3_1",
+      "method": "signed-branching-forest",
+      "checked": []
+    },
+    {
+      "edges": 4,
+      "shape": "s2_2",
+      "method": "placements",
+      "checked": [
+        {
+          "target": 2,
+          "method": "path",
+          "exact_red_anchor": false,
+          "admissible_labelled": 177147,
+          "first_orbits": 1812,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 1812
+          }
+        },
+        {
+          "target": 3,
+          "method": "path",
+          "exact_red_anchor": false,
+          "admissible_labelled": 177147,
+          "first_orbits": 1812,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 1812
+          }
+        }
+      ]
+    },
+    {
+      "edges": 4,
+      "shape": "e4_6",
+      "method": "placements",
+      "checked": [
+        {
+          "target": 2,
+          "method": "path",
+          "exact_red_anchor": true,
+          "admissible_labelled": 69741,
+          "first_orbits": 936,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 936
+          }
+        },
+        {
+          "target": 3,
+          "method": "path",
+          "exact_red_anchor": true,
+          "admissible_labelled": 69741,
+          "first_orbits": 936,
+          "first_bad_orbits": 0,
+          "labelled_bad": 0,
+          "vertices_outside_all_bad_contact_pairs": [],
+          "placement_kinds": {
+            "direct": 936
+          }
+        }
+      ]
+    },
+    {
+      "edges": 4,
+      "shape": "s2_1_1",
+      "method": "signed-branching-forest",
+      "checked": []
+    },
+    {
+      "edges": 4,
+      "shape": "e4_8",
+      "method": "matching",
+      "checked": []
+    }
+  ]
+}
