@@ -1,0 +1,39 @@
+Lean 4.33.1 and pinned mathlib
+'ElevenForest.mandatory_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenForest.residual_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenForest.residual_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenForest.registered_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenForest.registered_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenForest.registered_seed_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Python 3 finite certificate
+cutoff=500 horizon=10000 budget=8 depth=1
+required=[] absent=[] tested=267168 survived=3549
+always present [5, 11]
+minimum number of residual primes up to each threshold {31: 4, 53: 5, 71: 6, 127: 7, 191: 8, 283: 8, 383: 8}
+greatest upper among prefixes rejected at full depth = 1601407833948/1000000000000
+cutoff=500 horizon=10000 budget=8 depth=1
+required=[5, 11] absent=[19, 23] tested=45032 survived=0
+greatest upper among prefixes rejected at full depth = 1556271897967/1000000000000
+cutoff=500 horizon=10000 budget=8 depth=1
+required=[5, 11] absent=[19, 31] tested=27476 survived=0
+greatest upper among prefixes rejected at full depth = 1541010130658/1000000000000
+cutoff=500 horizon=10000 budget=8 depth=1
+required=[5, 11] absent=[23, 31] tested=18212 survived=0
+greatest upper among prefixes rejected at full depth = 1582417580361/1000000000000
+cutoff=500 horizon=10000 budget=8 depth=1
+required=[5, 11] absent=[19] tested=109868 survived=114
+always present [5, 11, 23, 31, 43, 47, 61]
+minimum number of residual primes up to each threshold {31: 4, 53: 6, 71: 8, 127: 9, 191: 9, 283: 10, 383: 10}
+greatest upper among prefixes rejected at full depth = 1601361577068/1000000000000
+cutoff=500 horizon=10000 budget=8 depth=1
+required=[5, 11] absent=[23] tested=72065 survived=374
+always present [5, 11, 19, 31]
+minimum number of residual primes up to each threshold {31: 4, 53: 6, 71: 8, 127: 9, 191: 9, 283: 10, 383: 10}
+greatest upper among prefixes rejected at full depth = 1601407833948/1000000000000
+cutoff=500 horizon=10000 budget=8 depth=1
+required=[5, 11] absent=[31] tested=43894 survived=136
+always present [5, 11, 19, 23, 37]
+minimum number of residual primes up to each threshold {31: 4, 53: 6, 71: 7, 127: 8, 191: 9, 283: 9, 383: 10}
+greatest upper among prefixes rejected at full depth = 1601390144886/1000000000000
+All exponent-11 assertions reproduced.
