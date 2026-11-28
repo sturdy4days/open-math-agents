@@ -1,0 +1,263 @@
+{
+  "lean": "4.33.1",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "archive_sha256": "28c6851a9e431f33353f6dde1eb3fdc89d6c97874746630b1d8161bce8d2acbb",
+  "modules": {
+    "LowerElevenRules": {
+      "source_sha256": "8d45ce1698b845503f61b1b6d6796ecdcd845d85d5da4a72d13a95e687f70cde",
+      "object_sha256": "7e54c1e046555d15b8d24bdc12145c65f5b6d480859c77d052aedae9568ca079",
+      "output": [
+        "'LowerEleven.rule_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "LowerElevenModel": {
+      "source_sha256": "910eeeb2d09561676b168e14a390177b93ccdfa35e2388e08a497634452c17e4",
+      "object_sha256": "65a40ea51f430d47b326cb9b3846d74aabceaef945a56a64406bf468e7a98030",
+      "output": [
+        "'LowerEleven.graph_facts' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "LowerElevenLift": {
+      "source_sha256": "2c3fc9b97fe5ee965cc7c4d1a0062477f0cbb20be5c91cce07cb54b133a1ce07",
+      "object_sha256": "cff0816d0774dda43052c8b82d09a860b2f96b8c5421ec76e87a619047e7b428",
+      "output": [
+        "'LowerEleven.universal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Lower35Db": {
+      "source_sha256": "2d3a2434d204c47cad84c46be2389fff59b8699c6d7db4a1cba9c41034410ec8",
+      "object_sha256": "3eeaf713f56cff0435b5227d37aee3d791075b18cb982488ef44cb4750c43047",
+      "output": []
+    },
+    "Lower35Origin": {
+      "source_sha256": "fd4b9452eb2b7bb429aa9049610a49597fe7986d70c8c958bc0b29e88917aa09",
+      "object_sha256": "f634975c58e9aec08cc361a6fec1e0c2ec126a2e60b5619d26f800b2bc8c2b09",
+      "output": [
+        "'Lower35.origins' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Lower35Proof": {
+      "source_sha256": "0ea3d484b74b62d79bfb5da3a22c7b324bba66231bf34acbcbf66b88ae784def",
+      "object_sha256": "24d6fcd4404374f55d50eb70a03786f44a1737bb515ab8b150f6a53c06e7b96f",
+      "output": [
+        "'Lower35.unsat' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Lower35Value": {
+      "source_sha256": "77f6fad0d120c5ae6286b3964c72572c07ede4963c5c54d9692df6b632f2c6d8",
+      "object_sha256": "537605f9ba78fa98059609d80b6f60d99ed8e7543e28ded01ff6d49e3058761f",
+      "output": [
+        "'Lower35.host' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Lower35.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Lower35.edges' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Lower35.density' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Lower35Growth": {
+      "source_sha256": "d1f20f5e80e4bbbf1faacc8d811f143114a1090755e4c8da26568cabc3a05995",
+      "object_sha256": "4d6c41dd123daf85f3a9f7ba972e2dff52b34a2da0ba2a39d3f16f1edec8aa6e",
+      "output": [
+        "'Lower35.growth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "Lower35Sharp": {
+      "source_sha256": "f8eae6a5c6c16cd2ec586b519ed528a2b8a2110e4637fa65e9a284beb8cc36ab",
+      "object_sha256": "c5a071de34f119f66f92a735c4e24d1d62cf4eb8fa06b9200d9a9bdf25937975",
+      "output": [
+        "'Lower35.connected' depends on axioms: [propext, Quot.sound]",
+        "'Lower35.exact_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ExactRootRules": {
+      "source_sha256": "7d85bc78afee1d01bfa289b9a15ed42cd9b6e78aa38610d69781e3703ddabdb8",
+      "object_sha256": "7077fdf31a89dd0adac55971195df73ef9d0cb7d002dc33f07917ec26d02d56c",
+      "output": [
+        "'ExactRoot.rule_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ExactRootDb": {
+      "source_sha256": "b311531eb8ddf4926da9b29a302cae2d118bf1f6326089fc08dd101e0bda3907",
+      "object_sha256": "1d33bfffbf4dadbb9d326606ebbb89927b3de2abc0b50206abbdfc89a927dfb3",
+      "output": []
+    },
+    "ExactRootProof": {
+      "source_sha256": "e07a4c3148a93f006b0e54ee101172970c8c9631ccf572aac304045bcce8df80",
+      "object_sha256": "bfb8d4e5b260097df4473a1a0cb4a9b53fde9160a2f1bf83141794d1e45145aa",
+      "output": [
+        "'ExactRoot.unsat' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ExactRootOrigin": {
+      "source_sha256": "3fda0d5ddf810e8593dae542615399c0b3c45151e2aeac63e2a36937bccb215b",
+      "object_sha256": "6c4cfbfd18451c9494e76c502b0ddcdc896d966ba6d83e0db930304a2aa36547",
+      "output": [
+        "'ExactRoot.origins' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ExactRootCertificate": {
+      "source_sha256": "9d8cc2114f5ee966ace694d97fbe59599b35d7e843334fd2cffe64fc88abd6a7",
+      "object_sha256": "01ab36bf3502352740caa1fd4a459a78d659a4a49727c3a2dd64f059335b0d15",
+      "output": [
+        "'ExactRoot.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ExactRootModel": {
+      "source_sha256": "e10775ef9260264bdb2f418b1eaa1bde1dfee045b906460b567b2d172320e270",
+      "object_sha256": "ad18e894335f9cda316937de8277fd9ccc891661e26aa2691a3ff1b1e1df01b4",
+      "output": [
+        "'ExactRoot.model' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ExactRootCutoff": {
+      "source_sha256": "82f916001fca8dbf8922d78c1ffb15528f914eddcc47a5f319eb695ca7857cf2",
+      "object_sha256": "ee56c06a65c91d235d27d27f3de604bc9faaecfa44dcaeb4b14d3721d8170ea5",
+      "output": [
+        "'ExactRoot.from_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ExactRoot.from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ExactRootAudit": {
+      "source_sha256": "18befacdd955a79f6f9540bc46448c66253c0090e842f9bc16ea5103e1394ee6",
+      "object_sha256": "1eab058a2112550bcf96eb7de14f6593f546a94f8205bd8d3e48138e7440d0de",
+      "output": [
+        "'ExactRoot.rule_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ExactRoot.model' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ExactRoot.unsat' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ExactRoot.origins' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ExactRoot.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ExactRoot.from_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ExactRoot.from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ElevenRootsBase": {
+      "source_sha256": "f7fe20c419a8000e63aba9c5993e6f6fd91768709c804a4dc044e9cdbcf2fb27",
+      "object_sha256": "f87eaacbd5c1d42e4b4f95073f07a3de4e292ecc32e3d5ffc52c8a0d076fb735",
+      "output": []
+    },
+    "ElevenRootsTable": {
+      "source_sha256": "a468f0fa982a5fb362d1964354524c179be3181f3a2a6e5b1f01b0a93d802c3c",
+      "object_sha256": "c5b786cbfbcbcfc263eefaa8901faf0797d600780f59e7b67829da3b46e5856d",
+      "output": [
+        "'ElevenRoots.table' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ElevenRoots": {
+      "source_sha256": "2c8644bb1f324001eec8667d356f34eff738d33e91386845729a729e3638be8e",
+      "object_sha256": "389f7daa7a0cead5775639d1c68e4a0772c00fd692b717250ab8df7e174350a7",
+      "output": [
+        "'ElevenRoots.classify' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ElevenRoots.unavoidable' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ElevenResidualLogic": {
+      "source_sha256": "1809873f9cebc8581cbc86012ba9f91d542efa4ca6fdf7067d713152499082f8",
+      "object_sha256": "9ba14df2740c206f1f0b12813032d3a4a3a7e2588d6d2e3f60ba8a7880e358df",
+      "output": [
+        "'ElevenResidual.reduce_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ElevenResidual": {
+      "source_sha256": "edae83eefd0d58bc9af3f3fd273532d45d8847175acaf3158c2e82d5cb1c4859",
+      "object_sha256": "0b5fe8e0f8472c7665dbb1e82fe734dc0375b35c63cb1bf4efdf96d795d87c3c",
+      "output": [
+        "'ElevenResidual.cert_iff_159' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ElevenFinalRoots": {
+      "source_sha256": "6fd6ced1f6055694fbb9ce500a732fcc2a5c08da9792504f160d9fb777124d78",
+      "object_sha256": "996e27e786972ccf2660d03bc770c7a3b59cb1aecf6d944048f8a5a6e532975a",
+      "output": [
+        "'ElevenResidual.cert_iff_158' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ContactPerm": {
+      "source_sha256": "d30ceae2285e142047d21124ba55864183952b6ffc71e6173469b727d48e7f5a",
+      "object_sha256": "8321185e0dc5d02858742252cdf990e0916002413f62da68a9decfad01c7d20b",
+      "output": [
+        "'ContactPerm.place' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactPerm.glue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactPerm.separate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ContactTree": {
+      "source_sha256": "17283e5a5fb18c0f165e7e61883e643c9f41c6838c5ace938a76cc3245cfd1f6",
+      "object_sha256": "e5db5a64cb27d83c68f40e1bd411c6e50a4d2b0a2c00da8fdb68552401848602",
+      "output": [
+        "'ContactTree.extend' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ContactForcing": {
+      "source_sha256": "889a9eaf148a1009ab1656fba7ec48db54b79d70952f44616557c3415bf12b89",
+      "object_sha256": "00bad74c2f941f461d980644d4a7e361ab1bf5a36b1dd3df07a2f02acd4061a4",
+      "output": [
+        "'ContactTree.from_exterior_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTree.from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTree.target_from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ContactTargets": {
+      "source_sha256": "d63f65c5052965c67916c0ae84fa3a74ff110f74c56117db6162f142f4903786",
+      "object_sha256": "ccfba6f7e0d2079474e30681cf83008d19c55704f50ef3d974e6508b3c0137b4",
+      "output": [
+        "'ContactTargets.tree_in_target' depends on axioms: [propext, Quot.sound]",
+        "'ContactTargets.registered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.cert_iff_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.third' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "ContactAudit": {
+      "source_sha256": "7788b2ca51e15e176734e325c64d7e5892583ac67ff05766989fc94037158439",
+      "object_sha256": "12b515ae93abcb3ac5ef88f00518433925360d37503fa9a60d13b25c400e2e61",
+      "output": [
+        "'ContactPerm.place' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactPerm.glue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactPerm.separate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTree.from_exterior_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTree.from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTree.target_from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.tree_in_target' depends on axioms: [propext, Quot.sound]",
+        "'ContactTargets.registered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.cert_iff_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.third' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'ContactTargets.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "OddTreeGeometry": {
+      "source_sha256": "f188399efe5b6f7d11ec87b4f00fe8bc8634902c0cdab9b2a40a59eb3c746d46",
+      "object_sha256": "86492e7dbf91a5818a676887862b277e95ed0bf4c3c0f2119b02b0497baab82f",
+      "output": [
+        "'OddContact.outside_size' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OddContact.cap_all' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OddContact.cap_inside' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OddContact.cap_outside' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "OddTreeForcing": {
+      "source_sha256": "474cf9382f00f3fc3c7ca29c870128c0a61858c09e6205c83f4b2eb130f5d464",
+      "object_sha256": "bc189925b01c6bc4a65630e7c364f283d15c986dde112cf4d843b20df143ae58",
+      "output": [
+        "'OddContact.from_exterior_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OddContact.from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OddContact.target_from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "OddContactAudit": {
+      "source_sha256": "6dad413719187ad5449796f1f03ab7141caf71e91970363a3a019d3b029ef8a7",
+      "object_sha256": "49a6097abc85a8cfb6cf9eef75f56651648b9c815dfe80eae74d93a0d65c262a",
+      "output": [
+        "'OddContact.from_exterior_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OddContact.from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OddContact.target_from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'OddContactAudit.anchor_at_five' depends on axioms: [propext, Quot.sound]",
+        "'OddContactAudit.tree_at_five' depends on axioms: [propext, Quot.sound]",
+        "'OddContactAudit.four_from_general' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  }
+}
