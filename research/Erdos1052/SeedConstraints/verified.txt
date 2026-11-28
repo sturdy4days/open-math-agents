@@ -1,0 +1,21 @@
+Lean 4.33.1
+113 source modules in replay order, including 34 new modules and 2 authentic baseline modules.
+Checked 55 power-sum witnesses, 62 excluded odd primes, and the threshold 1004.
+'BinarySeed.seed_product_squarefree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.seed_prime_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.no_small_odd_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.binary_at_least_844' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.binary_at_least_1004' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.listed_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.large_prime_of_prime_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.lift_seed_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.repeated_exponent_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.seed_coprimalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.registered_incompatible_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.excluded_beyond_every_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.registered_seed_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.genuine_seed_results' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.progression_of_two_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.registered_excluded_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.prime_factor_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySeed.registered_secondary_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
