@@ -1,0 +1,13 @@
+{
+  "sha256": "416cd56e5d9a488a825b350bd112623e4c7bbcac2b74a5c5ba764b41732eb756",
+  "bytes": 81662,
+  "official_tools_commit": "fc87fb5510c8a81b12987fe40a92bf6bc6eb3828",
+  "seconds": 38.42,
+  "guard": "example : _root_.OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R1_H2_R1_H2_R1.H1 := _root_.OMA.solution",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "conditional_on_proposed_parent": true
+}

@@ -1,0 +1,13 @@
+{
+  "sha256": "4f5c1c5c1e655967e525ff946304b000876cc440b5cbb2c230ca87979041be27",
+  "bytes": 6057,
+  "official_tools_commit": "fc87fb5510c8a81b12987fe40a92bf6bc6eb3828",
+  "seconds": 12.65,
+  "guard": "example : _root_.OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R1_H2_R1_H2_R1.H1 \u2192 _root_.OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R1_H2_R1_H2_R1.H2 \u2192 _root_.OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R1_H2_R1_H2_R1.H3 \u2192 _root_.OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R1_H2_R1.H2 := _root_.OMA.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R1_H2_R1_H2_R1.main",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "conditional_on_proposed_parent": false
+}
