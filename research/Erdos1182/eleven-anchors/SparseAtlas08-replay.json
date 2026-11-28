@@ -1,0 +1,666 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "target": "EightCatalogue.lean",
+  "explicit_graphs": 1174,
+  "final_step": {
+    "parents": 136,
+    "maps": 4722,
+    "groups": 17
+  },
+  "recorded_time_seconds": 1263.22,
+  "timed_modules": 37,
+  "modules": [
+    {
+      "name": "SparseNumeric",
+      "source_sha256": "3726594fb6a3241b17b7fb07660b4e8edc6e2c5918976f7aca8a5ec4cecc2a91",
+      "object_sha256": "6934cece9683ee1a07f14625fac7b6f349ebbb535c0487c41cd818730026af25",
+      "imports": [],
+      "axioms": [],
+      "seconds": 3.91,
+      "peakRSSKiB": 1565160
+    },
+    {
+      "name": "SparsePlacement",
+      "source_sha256": "3c7e4f08cf3bd54321013202f5b51b5519e063b247edd34199312cd6ed04b2bc",
+      "object_sha256": "40c36fe23ac2d26276c2416ce470057f384d0b3b092730984aa823a91dbe286b",
+      "imports": [],
+      "axioms": [
+        "'SparsePlacement.viable_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.deletion_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.successive_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.successive_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.twelve_from_last_parent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.eleven_from_row_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.eleven_from_last_parents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.eleven_after_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.twelve_after_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.eleven_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.twelve_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "SparseExtensions",
+      "source_sha256": "c01f3d344b303339ef282d62af1831dcce317701d079b85d16bddd63bd814324",
+      "object_sha256": "2160851f138ef12838aa76f59041c58f89a65fee4099526c32844c1f1ccb5cc3",
+      "imports": [
+        "SparsePlacement"
+      ],
+      "axioms": [
+        "'SparsePlacement.graph_from_chosen_parent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.extendLabel_old' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.encode_subset' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.star_edge_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.star_degree_old' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparsePlacement.star_degree_last' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "NumberBridge",
+      "source_sha256": "432d23ed9819f8a9e14dad2aa26464e752885aa0ff8b72d9f1f17e2f34399bdb",
+      "object_sha256": "a3df317dc1373fb25105ff1e3eb973a98236a8b5a565b668e77a15067ede35f1",
+      "imports": [
+        "SparseNumeric",
+        "SparseExtensions"
+      ],
+      "axioms": [
+        "'SparseAtlas.degrees_at' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparseAtlas.degrees_sum' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "MapBridge",
+      "source_sha256": "8ba47ca5948192c022af39b1bfb74b89fe95ed508e78216f562eebe21d180417",
+      "object_sha256": "b4759af444e88c9d54fc4d4ab5d7e60e3cc07ee7982215cba8562a0e6f476de1",
+      "imports": [
+        "NumberBridge"
+      ],
+      "axioms": [
+        "'SparseAtlas.realize_row' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "AtlasStep",
+      "source_sha256": "efc361afc6ddbce63b4fa000108d818c8fbcbf8f58e8ea7ebe89fa3172214641",
+      "object_sha256": "65964f45a071827f3666c244bbf6cfdae8f0c08decd306ebed1ca9de149a2046",
+      "imports": [
+        "MapBridge"
+      ],
+      "axioms": [
+        "'SparseAtlas.realize_parent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparseAtlas.extend_classification' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "Sparse11Data",
+      "source_sha256": "ed33f137dff8b10eb47f43b3f320ae5ccbbd3c345370e0602c51de97f9299511",
+      "object_sha256": "47c1e0dcff3366f7d09caaeabc4a078867fe0037e715a85a447928bf3eed1592",
+      "imports": [
+        "SparseNumeric"
+      ],
+      "axioms": [],
+      "seconds": 4.57,
+      "peakRSSKiB": 1615260
+    },
+    {
+      "name": "SparseGrowth",
+      "source_sha256": "21f52ac1b6842183cd1bbcd785390311ff57ae5cb43ce5785a42e2c2c6499df8",
+      "object_sha256": "0adc2bc4817fdd0fdb7a7f662c67da238bcb8da3fde1ca51fb1a5b608c5f8c4a",
+      "imports": [
+        "AtlasStep",
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.grow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparseAtlas.classified01' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "To02Group000",
+      "source_sha256": "39579f07238bdb01c7afe6ada108a15f4dc85c37159abbc3bdd0e52b8f2f2c43",
+      "object_sha256": "3fcb6d3c6d1d928cbbd3296564069ec3830bbff29f6f2d10d6548550cfe27b05",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to02Group000' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 1.8,
+      "peakRSSKiB": 1518696
+    },
+    {
+      "name": "To02",
+      "source_sha256": "ced607fa0156f28f3cf19162afe55a41fb16dbd986b07a1f7d9281978a2646f6",
+      "object_sha256": "95b490db509bae30a2382140d42ffeb849079ac530dc0dfcf19ed1fe29389c79",
+      "imports": [
+        "To02Group000"
+      ],
+      "axioms": [
+        "'SparseAtlas.to02' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 1.21,
+      "peakRSSKiB": 1527052
+    },
+    {
+      "name": "Classified02",
+      "source_sha256": "29015d425093f20176ee6183ef12283e388e48011d0ff798f79c3f9ba26073ac",
+      "object_sha256": "a683e49b9f3e9921799db5eae4f86c958feee5fb5b4eb2ce7d155c50ed4c24e4",
+      "imports": [
+        "SparseGrowth",
+        "To02"
+      ],
+      "axioms": [
+        "'SparseAtlas.classified02' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "To03Group000",
+      "source_sha256": "9bbe6bbf52d33642e576da69e689fc6fccbd65d305de3845c3a3dfdc7ac32347",
+      "object_sha256": "52bb233f177a557590d32445268d513309767110390b00596f6172198936f76d",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to03Group000' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 2.46,
+      "peakRSSKiB": 1551428
+    },
+    {
+      "name": "To03",
+      "source_sha256": "ce962489460682a9e4d6ab956faa24e65b57651264c6bee8023065eb4789fb10",
+      "object_sha256": "2dafcd3434d407720cf461afaa2e2ec42172f92e707cd8cc10a9605828588891",
+      "imports": [
+        "To03Group000"
+      ],
+      "axioms": [
+        "'SparseAtlas.to03' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 1.83,
+      "peakRSSKiB": 1552852
+    },
+    {
+      "name": "Classified03",
+      "source_sha256": "e1f3aeca330a4a9b0f8bb2e73c61c247254b994ea16a838fdded3c20b949dfdc",
+      "object_sha256": "54fc2ad9fdfad31e4cfbb9d0458840025b11c9b842df6df9a06828b1ddbc1cab",
+      "imports": [
+        "Classified02",
+        "To03"
+      ],
+      "axioms": [
+        "'SparseAtlas.classified03' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "To04Group000",
+      "source_sha256": "57230f999bc49cda4f90aa77c9844a1e6cdd130f0805cd1411e0d1c1641216bf",
+      "object_sha256": "aa016fa6681003de5ed2b2a5667174a53f6b8f83e34cf40d290e0e98f0076ff3",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to04Group000' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 2.74,
+      "peakRSSKiB": 1566772
+    },
+    {
+      "name": "To04",
+      "source_sha256": "aac016c2b829bacd7b225ab721deb524ee76f1176ece0e22e40b6c2ce52fd84a",
+      "object_sha256": "d8c9767097dfe9802380a184ff69e09c8dd4c88b379f1e69d009f192a416d6a7",
+      "imports": [
+        "To04Group000"
+      ],
+      "axioms": [
+        "'SparseAtlas.to04' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 1.81,
+      "peakRSSKiB": 1500872
+    },
+    {
+      "name": "Classified04",
+      "source_sha256": "0650f59ea70b31f9b699ce1389d89f2b4bc5d7ee26f306a9d2347c5112d5eb3e",
+      "object_sha256": "f20db99ed427c6d4281c5d05b0defb3b95a108208139a54143f20182ee34afd4",
+      "imports": [
+        "Classified03",
+        "To04"
+      ],
+      "axioms": [
+        "'SparseAtlas.classified04' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "To05Group000",
+      "source_sha256": "895ca020dde444faa9aaaf674e8778906a2b53987244e7379b35720d96961c65",
+      "object_sha256": "4e7142ea99ced70d50dfaf0026e0417bb4f123a521959f0d240a339811e774de",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to05Group000' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 3.3,
+      "peakRSSKiB": 1583104
+    },
+    {
+      "name": "To05",
+      "source_sha256": "d7f2a931338649ff5f8e9f451f3b6d137083ba7f7d877756c7c90f7d40e6285b",
+      "object_sha256": "e44f1196901a12347c542cbc1ca3be6b725b1fa5a5c4301546ebc1addf0fdca0",
+      "imports": [
+        "To05Group000"
+      ],
+      "axioms": [
+        "'SparseAtlas.to05' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 2.5,
+      "peakRSSKiB": 1565752
+    },
+    {
+      "name": "Classified05",
+      "source_sha256": "8fa13408b4728bc15026a0bce8e826227f25baa18fb11b8c6d047671594b4e7c",
+      "object_sha256": "b423cb0b9e79997fe3ad3ffdb0a900881b144f95aef3f9d9092a5d537c16ced1",
+      "imports": [
+        "Classified04",
+        "To05"
+      ],
+      "axioms": [
+        "'SparseAtlas.classified05' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "To06Group000",
+      "source_sha256": "314f36f4016976229cc7db18284d13ad884270cc5ad09afb2fe939603f6262e0",
+      "object_sha256": "9d821b5bb1d80270e4cbad6d779afedfdae6decee068507c361870090b5b1b55",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to06Group000' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 5.36,
+      "peakRSSKiB": 1621416
+    },
+    {
+      "name": "To06",
+      "source_sha256": "35a48c48c686fdb59aa2c6961b216de440613cdec6ae6e811769202e782a3513",
+      "object_sha256": "71b4e2b1417a1055ac81468f19820e0cf4b302143dcfce6b7c5c2188462f5bfc",
+      "imports": [
+        "To06Group000"
+      ],
+      "axioms": [
+        "'SparseAtlas.to06' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 2.14,
+      "peakRSSKiB": 1566140
+    },
+    {
+      "name": "Classified06",
+      "source_sha256": "6cc6d56be60feda07bfd81d653eaccb2419314f65ae533ba6c1d26ec9474b9b4",
+      "object_sha256": "ded2c982ce1d3c4c5387a04b177f95c3f3489aa48110b20af267dbe69591656c",
+      "imports": [
+        "Classified05",
+        "To06"
+      ],
+      "axioms": [
+        "'SparseAtlas.classified06' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "To07Group000",
+      "source_sha256": "e6607e9d1af9d071c17f900d57d75ade85cc116410c9aa57d79471723d477e28",
+      "object_sha256": "e7c3df6a11a6b2d344a24ca6957230714c00f75a1259bbd8a76a9e631ba41517",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to07Group000' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 7.38,
+      "peakRSSKiB": 1665868
+    },
+    {
+      "name": "To07Group001",
+      "source_sha256": "6c3e7c67a4814692b3d4660e7a79a06e7413afda331820cd044afb1f0f359fc5",
+      "object_sha256": "cc8d19e155b706c19c77b801a7f89c065201f126c9bc5265349ee747c2284925",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to07Group001' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 5.43,
+      "peakRSSKiB": 1693268
+    },
+    {
+      "name": "To07Group002",
+      "source_sha256": "2379500a4b47d4318cb5a7c5ff0972c51368a28a6cb18099b05cca24433ebe09",
+      "object_sha256": "0c66fa5a6c6fb8e77126180c31c4c7de39db56f2e5ce57bc761aa1a12cd37b15",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to07Group002' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 9.75,
+      "peakRSSKiB": 1718752
+    },
+    {
+      "name": "To07Group003",
+      "source_sha256": "b5cff9be711130db0c401a2624e7617dc580ebcde231a0942ea5e027aa5b3a38",
+      "object_sha256": "0de73206af1eb9eafcf7b2749579421cc28dd74f416742c1fb4b992e853bd56c",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to07Group003' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 27.43,
+      "peakRSSKiB": 1805340
+    },
+    {
+      "name": "To07",
+      "source_sha256": "1ca996a2aa0c47f88bc004c6a77c33049b018106d8c7493240b5615e46aae88c",
+      "object_sha256": "dad0d63c9f041db0b0ad133c5cb78857decbc308fc8a631e7d83dbcdc56814c2",
+      "imports": [
+        "To07Group000",
+        "To07Group001",
+        "To07Group002",
+        "To07Group003"
+      ],
+      "axioms": [
+        "'SparseAtlas.to07' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 2.94,
+      "peakRSSKiB": 1553948
+    },
+    {
+      "name": "Classified07",
+      "source_sha256": "ffe5951e13f2b21baab990f1ddb8af4cacb1cb93f6da5a9323524854713f3fe6",
+      "object_sha256": "68fd36f171bdd90e533601a7877ed790126dd5348b3177d8501864dcb2b14e61",
+      "imports": [
+        "Classified06",
+        "To07"
+      ],
+      "axioms": [
+        "'SparseAtlas.classified07' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "name": "To08Group000",
+      "source_sha256": "e01607a62b66de4962c4b270d8762938bb6da3828bee9f0f8639f1909b870f2a",
+      "object_sha256": "9b6deba33971a0dab339c260db8394aa3adec8c6ff5f3c55aa63ac79acc3e52b",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group000' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 15.0,
+      "peakRSSKiB": 1691064
+    },
+    {
+      "name": "To08Group001",
+      "source_sha256": "c1ba22716e47e1d9ab562f08fed1dac08850f863993ddbfb80fed9fbc0df6e7c",
+      "object_sha256": "9e64e7d9ad5a96c1df7f7373b6344e7e6a821259ba867642764d7109ee96a43c",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group001' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 17.91,
+      "peakRSSKiB": 1755344
+    },
+    {
+      "name": "To08Group002",
+      "source_sha256": "32caf708a8d98f9eaa4e518480dd409720815df1934573b9152bba12333a7ea0",
+      "object_sha256": "e47b5027feb9ed83bf359c9b1801b7df01a55ac9b54195b6492709cc93878790",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group002' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 13.2,
+      "peakRSSKiB": 1797856
+    },
+    {
+      "name": "To08Group003",
+      "source_sha256": "36642c1c4e38f4b34499a1a5b03ebeacdf2ab8e8b85c1c247beccd80273141d7",
+      "object_sha256": "221f54d3b2fe91d503dcb5e9b916768927208e92e01071c1ea7a0f7a0a7667d7",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group003' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 21.86,
+      "peakRSSKiB": 2008232
+    },
+    {
+      "name": "To08Group004",
+      "source_sha256": "7cd7857b3fe1c69a884212d1005abe1915ce16fb1768b458010302798671644b",
+      "object_sha256": "cb380d84d30944ad415b98d480d82bff9aa5344e421901a60465f9fbb2e49096",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group004' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 18.14,
+      "peakRSSKiB": 2021912
+    },
+    {
+      "name": "To08Group005",
+      "source_sha256": "6ca587d2dba7a71d6ef4adc7e1666c4a488e729e4d998b3deddbbafa472fe42a",
+      "object_sha256": "8cc5b369763330c4be9cea80cf1b459ca0ba9a2966470306b9c8b47b627567d0",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group005' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 16.85,
+      "peakRSSKiB": 1741992
+    },
+    {
+      "name": "To08Group006",
+      "source_sha256": "a3542880d7867ea85fbb14542a57b23ea10a00c38b08af6f98490dae7a5c9551",
+      "object_sha256": "ae85eb28e0dd0ff66aff0cc6302c1fdd42eef0cb06355e8037fdafdde59dfca9",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group006' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 24.61,
+      "peakRSSKiB": 2044672
+    },
+    {
+      "name": "To08Group007",
+      "source_sha256": "df4ff1918e6dd22042d56d596e1d15670efcb009f3a2e7e2b4bbb9d8f0e4bbab",
+      "object_sha256": "96cb7ec5e468ce6cf46901b26ff927c440babec704f7443d0779221b4190ee01",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group007' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 42.43,
+      "peakRSSKiB": 2222812
+    },
+    {
+      "name": "To08Group008",
+      "source_sha256": "4d07d668aeeec98a5c3766d3bbdffbe869d76d5ad67937ffc26109c09b41f3c7",
+      "object_sha256": "7f5fc6c67b2d64d8ca4d1ed13d7dd05b27027b5234a0a3e3f4924c369b1de70b",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group008' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 47.71,
+      "peakRSSKiB": 2456284
+    },
+    {
+      "name": "To08Group009",
+      "source_sha256": "0c2e977d3b7fa35073ac52582f711b5a734f0daa549d0adb361ec0d25876f73f",
+      "object_sha256": "5a4d0cf81b8a7931b7cfa397c041fb34edcc0a8e61d5c88b79096af22c99b54c",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group009' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 30.05,
+      "peakRSSKiB": 2115808
+    },
+    {
+      "name": "To08Group010",
+      "source_sha256": "0c166e23effd89d12094a4ef702f089281939d6f0687c423659c4776bf25463d",
+      "object_sha256": "814c3d12c9cfaee25b9b4c620fcb41b3ec2fb584fcd806082153a7eb653275af",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group010' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 30.88,
+      "peakRSSKiB": 2166348
+    },
+    {
+      "name": "To08Group011",
+      "source_sha256": "459008826488a3bd447a9c9cd9abf82e65393cd08f651cb1b38b960abdbc08eb",
+      "object_sha256": "9277f9f413663209a5c983f8b0a8ce92292bb35b3bea5f6bd6ff2ccbfbb81164",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group011' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 89.41,
+      "peakRSSKiB": 2249016
+    },
+    {
+      "name": "To08Group012",
+      "source_sha256": "c64391d496516bab0c4dc44c7800fe8ff5f60f32cd7e4571e045019cfd6f608d",
+      "object_sha256": "42f7756a71d7fdddd446b3c3dbdfd1e51e8693cacc6611865a2f3a75f047b4e7",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group012' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 141.74,
+      "peakRSSKiB": 2364984
+    },
+    {
+      "name": "To08Group013",
+      "source_sha256": "bef1d4fff4a37f2b4e8f211c9e0542ebdf7108da325958c736197b2633c7bb70",
+      "object_sha256": "82ee002092cf13e50664cf4a8d450682edb25aafd7d3cc944c5d67e3418f0fb8",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group013' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 142.52,
+      "peakRSSKiB": 2654416
+    },
+    {
+      "name": "To08Group014",
+      "source_sha256": "9f8f52cb92e0a5fed4588a2ec4498c1f5fca27dc8a73eab72dd2b736b2d13739",
+      "object_sha256": "c08cad02268982a8860566c684a89d5564428d47edacb2903e5133697fee8eb8",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group014' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 95.51,
+      "peakRSSKiB": 2896308
+    },
+    {
+      "name": "To08Group015",
+      "source_sha256": "47a191ad0eb05e8b38fea8695e3892e5fd68ce200f0afaf210daac9e5a740f85",
+      "object_sha256": "a9f394f49c2c0de1b79efee1a9083086659f93be7365fc838e4c325a567d0be1",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group015' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 69.7,
+      "peakRSSKiB": 3185880
+    },
+    {
+      "name": "To08Group016",
+      "source_sha256": "245e4464a655b6e7aae1127de15f4d56751ed8598762aa5f3d2db172ddb4f186",
+      "object_sha256": "70eaa03410e987238cfcacb9e71686f9b291e847865d7d4be3245a0bbc1ba3c1",
+      "imports": [
+        "Sparse11Data"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08Group016' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 306.35,
+      "peakRSSKiB": 3763884
+    },
+    {
+      "name": "To08",
+      "source_sha256": "e8003272442cae563ab5370f2774255839b1e758a6bd5cb6fc1bc132d67d5e57",
+      "object_sha256": "7327dc23ebfdc212e7ebcc3be048420db22589c43477990f905867e77a3a33a2",
+      "imports": [
+        "To08Group000",
+        "To08Group001",
+        "To08Group002",
+        "To08Group003",
+        "To08Group004",
+        "To08Group005",
+        "To08Group006",
+        "To08Group007",
+        "To08Group008",
+        "To08Group009",
+        "To08Group010",
+        "To08Group011",
+        "To08Group012",
+        "To08Group013",
+        "To08Group014",
+        "To08Group015",
+        "To08Group016"
+      ],
+      "axioms": [
+        "'SparseAtlas.to08' depends on axioms: [propext, Quot.sound]"
+      ],
+      "seconds": 3.22,
+      "peakRSSKiB": 1543588
+    },
+    {
+      "name": "Classified08",
+      "source_sha256": "e296db1597b678e6754c47a70937a303224bb34da1ba1bdab885cf773a347b02",
+      "object_sha256": "3e25e05b1b1702c5d31287c7155de0a44719874200861c5ed1dd7687a7893687",
+      "imports": [
+        "Classified07",
+        "To08"
+      ],
+      "axioms": [
+        "'SparseAtlas.classified08' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "seconds": 20.04
+    },
+    {
+      "name": "EightCatalogue",
+      "source_sha256": "0e0f6845d3dadfc6ac65223d6c891c97f4e4d7a810488abbaa9fa553defc2953",
+      "object_sha256": "d1cdca159e74c526be17d034f8348657525952e2738aaebebb2fa37cb7c8a9f0",
+      "imports": [
+        "Classified08"
+      ],
+      "axioms": [
+        "'SparseAtlas.catalogue_eight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SparseAtlas.eight_catalogue_size' does not depend on any axioms"
+      ],
+      "seconds": 29.53
+    }
+  ]
+}
