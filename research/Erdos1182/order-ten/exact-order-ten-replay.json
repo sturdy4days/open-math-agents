@@ -1,0 +1,30 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "built": [
+    "Capstone",
+    "FiniteClassification",
+    "TenthFrom18",
+    "SharpThreshold",
+    "TerminalArithmetic",
+    "FinalValues",
+    "Reached18"
+  ],
+  "reused": 2351,
+  "resumed": 0,
+  "verified": "FinalValues",
+  "axiomAudit": [
+    "'FiniteTen.complete18' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FiniteTen.classification' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FiniteTen.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FiniteTen.values' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FiniteTen.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "archiveSha256": "5eb8865fe8c392c11c0b6fc95a2606ba2df455c2c3bb7aecf8cbab57eef516da",
+  "archiveBytes": 5880059,
+  "sourceModules": 2358,
+  "allObjectsMatch": true,
+  "priorFingerprint": "376b24c1ca991085cea505f85e9efe08e5fb05d6356418253e13bd063ecdd013",
+  "sourceOnly": true,
+  "cleanBuild": false,
+  "elapsedSeconds": 57.9
+}
