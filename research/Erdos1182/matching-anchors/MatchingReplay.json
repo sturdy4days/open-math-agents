@@ -1,0 +1,57 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "archive_sha256": "02c9ff90efbad400e89f62a39cb430b9d758d8173075582913db198a810a3993",
+  "modules": {
+    "ContactPerm": "d30ceae2285e142047d21124ba55864183952b6ffc71e6173469b727d48e7f5a",
+    "ContactTree": "17283e5a5fb18c0f165e7e61883e643c9f41c6838c5ace938a76cc3245cfd1f6",
+    "ContactForcing": "889a9eaf148a1009ab1656fba7ec48db54b79d70952f44616557c3415bf12b89",
+    "ContactTargets": "d63f65c5052965c67916c0ae84fa3a74ff110f74c56117db6162f142f4903786",
+    "ContactRangeGeometry": "dd02f957f8edeb98fdce3e4d01170918f42533c2a0015e685d775f1e80a21d06",
+    "ContactRangeForcing": "a789c24b20395419c2a6d4d907003650993aa6d66f397be3e85bb0b901e98840",
+    "ContactRangeAudit": "8fa20f94497506bf9a5560f84f9d34657d6a3b62ff9a45e1011387438d973478",
+    "MatchingContacts": "4525d928724ec94b09dc48a9dbc0efcf9c3ab57ec0f4d22b961bab66ba51f693",
+    "MatchingTree": "871a748197ea9884285b1c2be31cc8fb5914a55c5452d41a88067f2569080923",
+    "MatchingForcing": "9e8709f515ce85c9fa982a4c659a3d6ccace47b8a4898f5489dabb251932515c",
+    "MatchingTargets": "48547d2a83c1cb90f9b37786018422fa121c20fcf13455a94e6fc31614655d7a",
+    "MatchingAudit": "81b21585fa3075f437a091d29de7e74e83bbfa50cc04ce90eb0b277424203b6a",
+    "CycleDissociation": "63a2a6c8e35bb755203cfdaf5543e2fff6b75f9103b9f18d60c85565d6bc7077"
+  },
+  "audit": {
+    "ContactRangeAudit": [
+      "'ContactRange.from_exterior_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ContactRange.from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ContactRange.target_from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ContactRangeAudit.anchor_at_five' depends on axioms: [propext, Quot.sound]",
+      "'ContactRangeAudit.tree_at_five' depends on axioms: [propext, Quot.sound]",
+      "'ContactRangeAudit.four_from_general' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ContactRange.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ContactRange.all_orders_size' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "MatchingAudit": [
+      "'MatchingContacts.split_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingContacts.double_count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingContacts.orient' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTree.extend' depends on axioms: [propext, Quot.sound]",
+      "'MatchingTree.from_exterior_edge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTree.from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTree.target_from_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTargets.tree_in_target' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTargets.registered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTargets.common_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTargets.cert_iff_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTargets.first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTargets.second' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTargets.third' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MatchingTargets.fourth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "CycleDissociation": [
+      "'CycleDissociation.triangle_free' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CycleDissociation.upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CycleDissociation.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'CycleDissociation.no_matching' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "clean_replay": "All thirteen modules rebuilt in manifest order from an extracted copy with no prebuilt packet objects."
+}
