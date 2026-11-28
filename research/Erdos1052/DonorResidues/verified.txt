@@ -1,0 +1,11 @@
+Lean 4.33.1, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+45 Lean sources in replay order, 667 certificate rows, 20 shared exclusions.
+'DonorTrace.excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DonorTrace.excludes_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.order_in_fixed_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.SeedParity.prime_valuation_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.SeedParity.three_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.SeedParity.unique_seed_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.SeedParity.single_spare_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independently verified exact rows 667 {5: 348, 17: 177, 257: 142}
+1f339969b7287ba1b75a28b3da9eab3dcc04b1301e74b562ee64396f13c6f893  DonorResidues.zip
