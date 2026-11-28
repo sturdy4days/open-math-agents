@@ -1,0 +1,17 @@
+Lean 4.33.1
+FormalConjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+54 transitive Lean sources.
+'Min5Cells.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Min6Cells.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Min7Cells.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+cert5r.json checks 21 nodes; c>151,874
+cert5s.json checks 678 nodes; c>18,498,526,874
+cert6r.json checks 85 nodes; c>5,572,810,884,374
+cert7r.json checks 451 nodes; c>5,919,463,028,121,818,164,171,874
+Verified relaxed witness at 151,875
+Verified relaxed witness at 5,572,810,884,375
+Verified relaxed witness at 5,919,463,028,121,818,164,171,875
+Verified relaxed witness at 18,498,526,875
+Archive SHA-256 7dc2642775456143ee23bc9bb1611fed9d5075dfe301d37755910b6d35b91668
