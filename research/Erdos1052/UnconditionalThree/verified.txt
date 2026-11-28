@@ -1,0 +1,26 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+All 31 Lean source files passed in an isolated replay. The original upstream declarations include open conjectures. Their temporary axioms are absent from the final theorem.
+'UnitaryCost.cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryCost.local_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryCost.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryCost.lower_two_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryCost.lower_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.full_leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.high_leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.small_check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.four_support_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.no_four_supported_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.eleven_support_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.no_supported_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.no_supported_unitary_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.repeated_prime_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.four_repeated_of_exponent17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.two_repeated_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.five_repeated_of_exponent17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRank.no_repeated_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeRank.three_repeated_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+7 11 287/720 4689375/2567257 1.826609100686063
+11 13 199/720 21258500/10653929 1.9953671551593783
+Archive SHA-256 3e594115e041577b85e8f4062e0e055f35cf295c09839fea538c9c0054defdad
