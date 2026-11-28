@@ -1,0 +1,10 @@
+Lean 4.33.1
+FormalConjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Registered reduction sources from upstream ae74d681f20a258a607e279cb020a95707125fe0
+Four extension modules checked. The complete archive contains 96 Lean modules, including the signed rank-six proof and three authentic registered reduction ancestors.
+'CompletionRank.three_mem_of_small_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompletionRank.three_sources_of_small_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompletionRank.supplier_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompletionRank.completion_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Archive SHA-256 4d42b479b8566523395d117340b78c8b6787ad9e5df99646f5587ff3475af7d7
