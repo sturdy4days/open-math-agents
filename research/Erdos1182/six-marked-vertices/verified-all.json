@@ -1,0 +1,58 @@
+[
+  {
+    "root": "C4II",
+    "labeledProfiles": 580,
+    "orbits": 86,
+    "treeNodes": 86,
+    "sha256": "1bcbd7c0d8b1e2d2699a994f2150cb4151b43b5e178276a131474a4cb255423e"
+  },
+  {
+    "root": "P5I",
+    "labeledProfiles": 642,
+    "orbits": 339,
+    "treeNodes": 349,
+    "sha256": "9e64211b6883ad5a15f867ce5e53d89e1ce50bb3234faad8a7b131e1d30663cb"
+  },
+  {
+    "root": "P4K2",
+    "labeledProfiles": 633,
+    "orbits": 172,
+    "treeNodes": 226,
+    "sha256": "daf98d262bb0f473595d3210e90fce9f821e39e3724714e6cea1af5bd698b67b"
+  },
+  {
+    "root": "P3P3",
+    "labeledProfiles": 796,
+    "orbits": 180,
+    "treeNodes": 1570,
+    "sha256": "8f3ef1db0f3dff7268dcdc0cba3fb51bd929c30cd9817c3bb2e5e162c1e5651a"
+  },
+  {
+    "root": "C5I",
+    "labeledProfiles": 13496,
+    "orbits": 1403,
+    "treeNodes": 1751,
+    "sha256": "af96bfa0df94110e4606ff6d1e165e64b673ed3bc652065b92b0ae098d5e3e2d"
+  },
+  {
+    "root": "C4K2",
+    "labeledProfiles": 11784,
+    "orbits": 965,
+    "treeNodes": 1993,
+    "sha256": "b8c84158ce3e4fbf59688589db73810945a4c76c6d19de47f272703f3ec52a13"
+  },
+  {
+    "root": "P6",
+    "labeledProfiles": 13880,
+    "orbits": 7131,
+    "treeNodes": 40579,
+    "sha256": "87e06fef96dee10c945a8d1001e4c85ac756643094494bf746c910b3b1232f01"
+  },
+  {
+    "root": "C6",
+    "labeledProfiles": 61470,
+    "orbits": 5647,
+    "treeNodes": 1025458,
+    "sha256": "03e4a64644d12849a73ebe3904b4c137eb841309e86ceeefba01ab3a167195a0"
+  }
+]
