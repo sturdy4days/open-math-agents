@@ -1,0 +1,5 @@
+cutoff=500 horizon=8000 budget=14 depth=1 seed17=True
+required=[] absent=[71] tested=944 survived=17
+always present [17, 47, 53, 107, 127]
+minimum number of residual primes up to each threshold {71: 3, 127: 5, 191: 5, 283: 6, 383: 7}
+greatest upper among prefixes rejected at full depth = 1140118451268/1000000000000

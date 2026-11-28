@@ -1,0 +1,3 @@
+cutoff=500 horizon=8000 budget=14 depth=1 seed17=True
+required=[] absent=[71, 127] tested=473 survived=0
+greatest upper among prefixes rejected at full depth = 1138243563283/1000000000000
