@@ -1,0 +1,46 @@
+{
+  "archive_sha256": "e3b7a7a11320772c6a5e6227d1ca4cd39666b1ce43878fc78bfbc55d0a7b3694",
+  "independent_replay": "verified",
+  "report": {
+    "targets": [
+      14855280693082744087392632874,
+      4951760378943817067685560330,
+      604831853708092460023990,
+      40564825856395375891792278241302
+    ],
+    "checks": [
+      {
+        "missingStarEdges": 2,
+        "profiles": 5478,
+        "targetIndices": [
+          1,
+          2,
+          3
+        ],
+        "blueEmbeddings": 16434,
+        "certificateSha256": "b8fdb52cf4a0cbc64d1477cb147e98316e012223479f14e0922d68a948a56470"
+      },
+      {
+        "missingStarEdges": 3,
+        "profiles": 6128,
+        "targetIndices": [
+          1,
+          2,
+          3
+        ],
+        "blueEmbeddings": 18384,
+        "certificateSha256": "17a92e617f969a5bb06eef46b9fb260a5c6ea4bfb35deb5384556d743ff74a19"
+      },
+      {
+        "missingStarEdges": 4,
+        "profiles": 6321,
+        "targetIndices": [
+          2,
+          3
+        ],
+        "blueEmbeddings": 12642,
+        "certificateSha256": "a2aa0b8f3a962e160a57f6fd087ecb6d4b2cf9c99c3b282b2da905c37e4a60a8"
+      }
+    ]
+  }
+}
