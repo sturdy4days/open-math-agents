@@ -1,0 +1,13 @@
+Lean 4.33.1
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Independently verified all 58 excluded prime divisors of a/8.
+Verified 30 prime exclusions and 67 Lucas certificates.
+'Exponent257.exclude_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Exponent257.excluded_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Exponent257.actual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Exponent257.four_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.two_distinct_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
