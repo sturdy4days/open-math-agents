@@ -1,0 +1,67 @@
+{
+  "cutoff": {
+    "target": 15410754980292215,
+    "edge_count": 37,
+    "root": 15445939352381047,
+    "number_of_contact_multisets": 3003,
+    "exceptional_cycle_types": 3,
+    "certificates": [
+      {
+        "scene": "eight",
+        "n": 19,
+        "input_rows": 2708,
+        "rup_steps": 9241
+      },
+      {
+        "scene": "pairs",
+        "n": 19,
+        "input_rows": 8767,
+        "rup_steps": 47221
+      },
+      {
+        "scene": "c5",
+        "n": 19,
+        "input_rows": 4006,
+        "rup_steps": 15710
+      },
+      {
+        "scene": "ring7",
+        "n": 21,
+        "input_rows": 4317,
+        "rup_steps": 24616
+      }
+    ]
+  },
+  "final": {
+    "initial_clauses": 23546,
+    "positive_rup_steps": 156546,
+    "positive_hints": 5595361,
+    "origins": {
+      "alpha": 167,
+      "anchor": 36,
+      "common": 965,
+      "cover": 3,
+      "eight-lift": 135,
+      "four-pair": 2603,
+      "map": 12914,
+      "matched": 3,
+      "protected": 12,
+      "saturation": 202,
+      "sort": 54,
+      "sort-00": 46,
+      "sort-11": 49,
+      "sort-start": 5,
+      "tri": 481,
+      "unmatched": 6,
+      "witness": 5865
+    },
+    "variable_domains": [
+      210,
+      60,
+      3990
+    ],
+    "extra_derived_variables": 0
+  },
+  "ramsey_number": 21,
+  "target_edges": 37
+}
