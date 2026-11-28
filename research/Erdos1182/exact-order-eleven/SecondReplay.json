@@ -1,0 +1,14 @@
+{
+  "target": "second",
+  "matrix": 9444734656926049394710,
+  "edges": 41,
+  "levels": 21,
+  "parents": 87106,
+  "isomorphisms": 284396,
+  "blue_placements": 3149645,
+  "last_level": [
+    57,
+    0,
+    6374
+  ]
+}
