@@ -1,0 +1,25 @@
+{
+  "target_matrix": 2722259097666408896408169566640439609366,
+  "edges": 44,
+  "neighbors_of_vertex_eleven": [
+    2,
+    4,
+    9
+  ],
+  "star_profiles": 212,
+  "graph_axioms": 6588,
+  "axiom_classes": {
+    "tri": 243,
+    "anchor": 41,
+    "red": 3,
+    "ordstart": 5,
+    "ordpositive": 30,
+    "ord": 35,
+    "ordnegative": 18,
+    "map": 6213
+  },
+  "deductions": 22554,
+  "hints": 525400,
+  "payload_sha256": "4fd98177b9bf4b1d3348a252074ddde52f12cce574e8936dbd5abfc221c5b1b0",
+  "star_sha256": "47454113987db8845b192b9ad1bbd765e74629532a26e2c83f8e36367bf74363"
+}
