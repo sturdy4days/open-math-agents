@@ -1,0 +1,25 @@
+2026-11-28T21:06:05.761886+00:00
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Source archive SHA-256 20a09cf221a021ccfb28c58ba38301fa50e37537870183d4bf715a955aa1b9d5
+Independent clean directory replay returned 0 for all 15 Lean files.
+The upstream open-conjecture file has its existing sorry declarations. The checked endpoints use only these standard axioms:
+'ThreeFree17.no_supported_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryCost.cost_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryCost.local_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryCost.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryCost.lower_two_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitaryCost.lower_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.no_supported_unitary_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.full_leaf_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.repeated_prime_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeFree17.four_repeated_of_exponent17' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Independent finite calculation:
+Rectangle: (8, 3, 2, 2) with 96 distinct values
+Eligible primes: 23 [7, 19, 31, 67, 79, 127, 199, 271, 463, 1087, 1279, 1699, 2719, 3943, 4639, 9859, 39439, 46399, 63103, 108799, 185599, 631039, 1577599]
+Product within box, rounded up to 6 places: 1745197 / 1000000
+Exact missing reciprocal mass: 1177/25984
+Uniform bound on all simple-prime chains: 19/10
+Uniform abundance upper bound for a >= 10: 4263467/2145536
