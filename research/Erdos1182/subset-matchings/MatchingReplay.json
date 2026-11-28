@@ -1,0 +1,15 @@
+{
+  "partitionCases": 97,
+  "truncatedShapes": 43,
+  "maximalComponentTuples": 173,
+  "outcomes": {
+    "i": 91,
+    "c": 1,
+    "t": 81
+  },
+  "pentagonProfiles": 80,
+  "pentagonPlacements": 320,
+  "payloadSha256": "95bf7e6da54edc41e0e56717b02f259a1c0fb77bb082c6d548b8d3b276bb7157",
+  "baseSha256": "824b82bfb9278fd38aed08e68cf4dd725d27488f681154e507b15e60e2a6ef48",
+  "archiveSha256": "40618fa3e8a6dca02fa00f2e231776514fc337287b20855d4d26a9972f14e3b9"
+}
