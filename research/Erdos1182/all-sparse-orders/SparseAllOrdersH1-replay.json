@@ -1,0 +1,171 @@
+{
+  "reduction": "Erdos1182.erdos_1182.variants.small_values.R2",
+  "merged_reduction_sha256": "a39b5a5695c95f51d95605e13c3079e323a015e65f3b8c226f05f2a9b58dc745",
+  "formal_conjectures_source_sha256": "ca6f8c9ba81e1e2894b27163f77c0d9a36dac8178fe4dd2d9070a6de98f1e998",
+  "source_modules": 536,
+  "audited_parents": {
+    "Submission": {
+      "source_sha256": "a39b5a5695c95f51d95605e13c3079e323a015e65f3b8c226f05f2a9b58dc745",
+      "object_sha256": "40632ace437839564c8b4c2684eb79f4f03af0c4a45014a519fd07515c99ea3b"
+    },
+    "OMAReductions/R_Erdos1182_erdos_1182_variants_small_values_R2": {
+      "source_sha256": "239175fe9907a272f0b9816f700dbc310b5b3e33ffca567fde220339d93ffa70",
+      "object_sha256": "2a1bc7eae6c2b85a98363604054647c0c1a1fc2ff5a335802c081c80349053b4"
+    },
+    "Residual": {
+      "source_sha256": "2624365b9532cc07b7147e9c65e502b814ca11446f9fae779c3f24f9aa2792f0",
+      "object_sha256": "f17b6bc326c3e3c6d8150e7ef11d18a3aef725dc44dcb90994bf96651685eb79"
+    },
+    "OMAReductions/R_Erdos1182_erdos_1182_variants_small_values_R2_H1_R1": {
+      "source_sha256": "924c06799f13e28b5425c49054dc322d7065d268f3732ee392a6af860578adea",
+      "object_sha256": "f513d6488bd5f581077a4fa199432625d4a19f75f3913ffc90a704bb9f8b6781"
+    },
+    "TenProof": {
+      "source_sha256": "79a836133e42cb79009577de46b88d93727bb22280cf15869e1c99abe21a05af",
+      "object_sha256": "3ad5879d627395547ce75396f63088b401adc1ffda89464ec1ef3a2a07f0f209"
+    }
+  },
+  "exact_endpoint": {
+    "module": "ExactSparseH2",
+    "source_sha256": "45475943088e1bea7e5f78e01e52e5122e4974a28c9626aed4dc1f079d7e713e",
+    "status": "verified",
+    "lean": "4.33.1",
+    "exit": 0,
+    "wall_seconds": 15.71,
+    "cpu_seconds": 6.86,
+    "peak_rss_kib": 7298108,
+    "messages": [
+      "'SparsePlacement.exact_sparse_H2' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'SparsePlacement.full_sparse_requirement' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "object_sha256": "bf6eefb4e3fcc97fe9f6cf8ddb5a663d92cad25cf80e9d04f11c5dd27e5dc705"
+  },
+  "eleven_twelve_source_archive_sha256": "77a5082f212322a6473e3bdbaba468a65819a854604a5a3d252c4fdf82043e57",
+  "eligible_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "separate_parent_replays": {
+    "merged_reduction": {
+      "sha256": "a39b5a5695c95f51d95605e13c3079e323a015e65f3b8c226f05f2a9b58dc745",
+      "bytes": 385838,
+      "axioms": {
+        "OMA.R_Erdos1182_erdos_1182_variants_small_values_R2.main": "propext, Classical.choice, Quot.sound",
+        "OMA.R_Erdos1182_erdos_1182_variants_small_values_R2.from_census": "propext,\n Classical.choice,\n Quot.sound",
+        "SmallCover.Six.placed6": "propext, Classical.choice, Quot.sound",
+        "SmallCover.Seven.seven_sparse": "propext, Classical.choice, Quot.sound",
+        "SmallEight.eight_sparse": "propext, Classical.choice, Quot.sound",
+        "BBHFinite.covers": "propext, Classical.choice, Quot.sound",
+        "BBHFinite.template4": "propext, Classical.choice, Quot.sound",
+        "BBHFinite.template5": "propext, Classical.choice, Quot.sound",
+        "BBHFinite.template6": "propext, Classical.choice, Quot.sound",
+        "E1182Ten.ten": "propext, Classical.choice, Quot.sound",
+        "OMA.R_Erdos1182_erdos_1182_variants_small_values_R2.upper_ten": "propext,\n Classical.choice,\n Quot.sound",
+        "FixedRamseyHosts.families_free": "propext, Classical.choice, Quot.sound",
+        "OMA.R_Erdos1182_erdos_1182_variants_small_values_R2.explicit_hosts": "propext,\n Classical.choice,\n Quot.sound",
+        "BBHFinite.certificate_of_universal": "propext, Classical.choice, Quot.sound"
+      },
+      "warnings": 5,
+      "steps": [
+        {
+          "module": "FormalConjectures/ErdosProblems/1182",
+          "exit": 0,
+          "seconds": 5.16,
+          "peakRSSKiB": 4020972
+        },
+        {
+          "module": "Submission",
+          "exit": 0,
+          "seconds": 634.76,
+          "peakRSSKiB": 11812524
+        },
+        {
+          "module": "Audit",
+          "exit": 0,
+          "seconds": 21.21,
+          "peakRSSKiB": 7032464
+        }
+      ],
+      "official": true
+    },
+    "nine": {
+      "bytes": 149583,
+      "sha256": "2624365b9532cc07b7147e9c65e502b814ca11446f9fae779c3f24f9aa2792f0",
+      "parentSha256": "a39b5a5695c95f51d95605e13c3079e323a015e65f3b8c226f05f2a9b58dc745",
+      "steps": [
+        {
+          "module": "SyntaxProbe",
+          "exit": 0,
+          "seconds": 9.4,
+          "peakRSSKiB": 7225708
+        },
+        {
+          "module": "Residual",
+          "exit": 0,
+          "seconds": 507.17,
+          "peakRSSKiB": 12292008
+        },
+        {
+          "module": "Audit",
+          "exit": 0,
+          "seconds": 20.95,
+          "peakRSSKiB": 7066188
+        }
+      ],
+      "axioms": {
+        "OMA.R_Erdos1182_erdos_1182_variants_small_values_R2_H1_R1.main": "propext,\n Classical.choice,\n Quot.sound",
+        "SmallNine.nine_sparse": "propext, Classical.choice, Quot.sound",
+        "SmallNine.numerical_stages": "propext, Quot.sound"
+      },
+      "lint": {
+        "file": "reductions/Erdos1182.erdos_1182.variants.small_values.R2.H1.R1.lean",
+        "type": "reduction",
+        "problem": "Erdos1182.erdos_1182.variants.small_values.R2.H1.R1",
+        "hypotheses": [
+          "∀ G : SimpleGraph (Fin 10), G.Connected → G.edgeSet.ncard = 18 →\n    ∃ m ∈ ([618970019714747783169716278,72057645653176374] : List ℕ), ∃ e : Fin 10 ↪ Fin 10,\n      ∀ i j, G.Adj i j → m.testBit ((min (e i) (e j)).val * 10 + (max (e i) (e j)).val) = false",
+          "∀ t : Fin 2,\n  let n := t.val + 11\n  let masks := (![[158495020111019088292975255562,9444734656926049394710],[14855280693082744087392632874,4951760378943817067685560330,604831853708092460023990,40564825856395375891792278241302]] : Fin 2 → List ℕ) t\n  ∀ G : SimpleGraph (Fin n), G.Connected → G.edgeSet.ncard = 23 →\n    ∃ m ∈ masks, ∃ e : Fin n ↪ Fin n, ∀ i j, G.Adj i j →\n      m.testBit ((min (e i) (e j)).val * n + (max (e i) (e j)).val) = false"
+        ],
+        "module": "OMAReductions.R_Erdos1182_erdos_1182_variants_small_values_R2_H1_R1",
+        "ok": true,
+        "kind": "known",
+        "polarity": "proof",
+        "theorem": "OMA.R_Erdos1182_erdos_1182_variants_small_values_R2_H1_R1.main",
+        "imports": "OMAReductions.R_Erdos1182_erdos_1182_variants_small_values_R2",
+        "errors": [],
+        "needsReduction": "Erdos1182.erdos_1182.variants.small_values.R2"
+      }
+    },
+    "ten": {
+      "sha256": "79a836133e42cb79009577de46b88d93727bb22280cf15869e1c99abe21a05af",
+      "bytes": 345184,
+      "steps": [
+        {
+          "module": "OMAReductions/R_Erdos1182_erdos_1182_variants_small_values_R2_H1_R1",
+          "exit": 0,
+          "seconds": 7.23,
+          "peakRSSKiB": 7078652
+        },
+        {
+          "module": "TenProof",
+          "exit": 0,
+          "seconds": 152.65,
+          "peakRSSKiB": 10538876
+        },
+        {
+          "module": "Audit",
+          "exit": 0,
+          "seconds": 17.71,
+          "peakRSSKiB": 7053836
+        }
+      ],
+      "axioms": {
+        "NeighborhoodChecks.population_correct": "propext, Classical.choice, Quot.sound",
+        "SmallTen.numerical_stages": "propext, Classical.choice, Quot.sound",
+        "SmallTen.ten_from_stages": "propext, Classical.choice, Quot.sound",
+        "SmallTen.ten_sparse": "propext, Classical.choice, Quot.sound",
+        "OMA.solution": "propext, Classical.choice, Quot.sound"
+      }
+    }
+  }
+}
