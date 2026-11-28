@@ -1,0 +1,26 @@
+{
+  "archive": "lower-38-eleven.zip",
+  "sha256": "6ac2b054969f30ac94a8379b2e7660e9389c8c40c856d2135374a25c4df34c1c",
+  "bytes": 5308346,
+  "notes_sha256": "b67e1170abc6e0bbd8bfd81e3dd5f50eed9700d92cdb3bf8112dbea153ae5278",
+  "manifest": {
+    "Lower38Eleven.md": "b67e1170abc6e0bbd8bfd81e3dd5f50eed9700d92cdb3bf8112dbea153ae5278",
+    "c521-15340386236114551.origins.json.gz": "500117a29f6c3b580a1ffe6214391c43d743735f04983ab1867369d1d2bc9ea8",
+    "c521-15340386236114551.trim.json.gz": "4026003b4e7ba0aa97ad6ba57896cae376fb37848077de4c2889d3c1248a8e12",
+    "canonical-contacts-hall-warm-saturated-lift-cover221-15340386236114551.origins.json.gz": "2f34943fa8455cf605464bc1552d24638f73ef524cdad4e7e65697e4bcaef291",
+    "canonical-contacts-hall-warm-saturated-lift-cover221-15340386236114551.trim.json.gz": "dcc4bbbbe9a681aa182da47cd2ceff8127eb08c760a192ba2620efaa6d6bef81",
+    "exterior-ten-trichotomy.origins.json.gz": "ea1f39882bcc5231fea943586ec9002aeb8cdc25adf5981c3c1c5cd7131ebc6f",
+    "exterior-ten-trichotomy.trim.json.gz": "3943edce5f6d3b63a55f276855ed397a272889983fe3f4db84e000b6cf4587a5",
+    "exterior_trichotomy.py": "cf0cc7df8f78c43b9f4a931c829a65005f5dde176c8f0601c429d34b8dd4eb44",
+    "pairs17-15340386236114551.origins.json.gz": "7ae91b86d54b00cf4022b26795b60b991e89d2b07591b24f7dfdc19039c9c000",
+    "pairs17-15340386236114551.trim.json.gz": "3e1776e031fa6aa1f1b56a0c4730bf3c5d7f2566f7373e8a421bfa142689954d",
+    "replay_lower.py": "ad7c35012f7b79b4bd8e2aa5ff7fa316265d4b6a935e27eab47b9e3c33a6f2e5",
+    "verify_scenes.py": "97dc132c758c488a0285b45b8778a1925ef70b904a04e1fd81f03d5988eec70a"
+  },
+  "checked": [
+    "verified exterior trichotomy {'inputs': 6339, 'RUP': 18027}",
+    "verified graph refutation pairs17-15340386236114551 {'scene': 'pairs', 'n': 17, 'input_rows': 11177, 'rup_steps': 82613}",
+    "verified graph refutation c521-15340386236114551 {'scene': 'c5', 'n': 21, 'input_rows': 2519, 'rup_steps': 14631}",
+    "verified graph refutation canonical-contacts-hall-warm-saturated-lift-cover221-15340386236114551 {'scene': 'cover2', 'n': 21, 'input_rows': 12406, 'rup_steps': 25159}"
+  ]
+}
