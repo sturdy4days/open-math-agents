@@ -1,0 +1,35 @@
+{
+  "complex_witness": [
+    "0",
+    "2 + 2*I",
+    "-2 + 2*I",
+    "I",
+    "0",
+    "-8*I",
+    "-40",
+    "-64 - 24*I",
+    "320*I"
+  ],
+  "mixed_log": -5,
+  "real_h": "z**3 + 3*z**2 + 7*z + 15",
+  "real_remainder": "654240*z**2 + 6655120*z + 10854240",
+  "real_quotient": "36*z**8 + 438*z**7 + 986*z**6 - 2316*z**5 - 15004*z**4 + 11250*z**3 + 123582*z**2 - 127524*z - 690048",
+  "root_endpoint_signs": [
+    "-6",
+    "5/8"
+  ],
+  "remainder_endpoint_values": [
+    "-3222960",
+    "-1694560"
+  ],
+  "terms_general": 174,
+  "degrees_general": [
+    4,
+    6,
+    8,
+    10,
+    12
+  ],
+  "top_degree": 12,
+  "parameter_correction_max_degree": 10
+}

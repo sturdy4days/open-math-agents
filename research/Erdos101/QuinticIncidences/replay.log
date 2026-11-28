@@ -1,0 +1,101 @@
+QuinticCount
+'QuinticCount.triple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticCount.at_most_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticCount.weighted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticCount.quadruple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticCount.quadruples_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticCount.four_lines_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicWitness
+'CompleteCubic.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CompleteCubic.not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChartCertificate
+'Erdos101QuinticAudit.divided_difference' depends on axioms: [propext, Quot.sound]
+'Erdos101QuinticAudit.chart_expansion' depends on axioms: [propext, Quot.sound]
+'Erdos101QuinticAudit.bezout65' depends on axioms: [propext, Quot.sound]
+'Erdos101QuinticAudit.no_chart_roots' depends on axioms: [propext, Quot.sound]
+TopForms
+'QuinticTop.complex_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+AffineForm
+'QuinticAffine.affine_of_totalDegree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+AdditiveChart
+'AdditiveChart.separated_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdditiveChart.along' depends on axioms: [propext, Classical.choice, Quot.sound]
+EuclideanLines
+'QuinticCount.euclidean_four_lines_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuinticNormalize
+'QuinticNormalize.affineEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticNormalize.weighted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticNormalize.normalized_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticNormalize.point_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticNormalize.onLine_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+Plane
+Plane.lean:32:0: warning: automatically included section variable(s) unused in theorem `QuinticPlane.swap_xz`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Plane.lean:33:0: warning: automatically included section variable(s) unused in theorem `QuinticPlane.swap_yz`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'QuinticPlane.no_affine_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeadingCalculus
+ChartRatio
+'AdditiveChart.regular_chart_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+GeneralQuinticLines
+'QuinticNormalize.euclidean_four_lines_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Surface
+'QuinticSurface.eval_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticSurface.surface_ne_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticSurface.degree_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+CubicOperator
+'QuinticTop.cubic_divisibility_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Irreducibility
+'QuinticSurface.irreducible_surface' depends on axioms: [propext, Classical.choice, Quot.sound]
+FullQuintic
+'QuinticTop.exact_degrees_of_lower_perturbation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticTop.quintic_exact_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticTop.all_lower_perturbations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticTop.quintic_numerator_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuotientFormula
+'QuinticChart.graph_separated_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticChart.mixed_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticChart.numerator_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuinticGeometry
+QuinticGeometry.lean:29:60: warning: This simp argument is unused:
+  pderiv_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (config := { decide := true }) [quinticSurface, H, Pi.single_apply, pderiv_one, pow_succ] at at0 at1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuinticGeometry.lean:29:72: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (config := { decide := true }) [quinticSurface, H, pderiv_mul, pderiv_one, pow_succ] at at0 at1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+QuinticGeometry.lean:29:89: warning: This simp argument is unused:
+  pderiv_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp (config := { decide := true }) [quinticSurface, H, pderiv_mul, Pi.single_apply, pow_succ] at at0 at1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'QuinticTop.quintic_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+ChartConclusion
+'QuinticChart.regularAdditiveAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticChart.additive_chart_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+RegularWitness
+'QuinticTop.quintic_regular_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticTop.quintic_regular_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuinticGrid
+'QuinticGrid.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuinticAdditiveObstruction
+'QuinticChart.no_regular_additive_chart_avoiding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinticChart.no_exceptional_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 22 source modules.
