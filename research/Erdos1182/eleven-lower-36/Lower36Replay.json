@@ -1,0 +1,36 @@
+{
+  "target_matrix": 317067392601185368880596673590,
+  "edges": 36,
+  "neighbors_of_vertex_ten": [
+    3,
+    6,
+    9
+  ],
+  "target_in_dense": [
+    3,
+    1,
+    2,
+    0,
+    8,
+    4,
+    5,
+    7,
+    10,
+    9,
+    6
+  ],
+  "graph_axioms": 3689,
+  "axiom_classes": {
+    "tri": 206,
+    "anchor": 33,
+    "red": 3,
+    "ordstart": 5,
+    "ord": 34,
+    "ordpositive": 31,
+    "ordnegative": 16,
+    "map": 3361
+  },
+  "deductions": 12581,
+  "hints": 264551,
+  "payload_sha256": "0bce60206160f47ad494656559292e9eea55ccfc3cfd23b58fb9626a6cee8a4e"
+}

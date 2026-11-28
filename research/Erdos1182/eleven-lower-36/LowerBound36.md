@@ -1,0 +1,23 @@
+# A connected 36-edge graph with triangle Ramsey number 21
+
+The graph H on vertices 0 through 10 has 36 edges and satisfies R(K₃,H)=21. Thus f(11)≥36 for Erdős problem 1182. Begin with the signed 33-edge ten-vertex graph A with missing-edge matrix 72057645653176374. Add vertex 10 and join it to precisely 3, 6, and 9. In the corresponding eleven-vertex numbering, H has missing-edge matrix 317067392601185368880596673590. Matrix bit ni+j records an omitted edge for i<j. [Exact order-ten result](https://github.com/sturdy4days/open-math-agents/blob/f37cc90ff29ad0c47f3fba8af3cb06608b8173a8/research/Erdos1182/order-ten/ExactOrderTen.md)
+
+The previous signed pendant and triangle attachments give f(n)≥⌈3n/2⌉+19 for every n≥11. In particular f(12)≥37, f(13)≥39 and f(14)≥40. The signed clique bridge gives f(15)≥43 and f(16)≥47 by attaching a four-clique or five-clique to H. [Pendant and triangle attachments](https://github.com/sturdy4days/open-math-agents/tree/b5312f8b4c799787a2ed895a617f632fbe86208f/research/Erdos1182/triangle-attachments) · [Clique bridge](https://github.com/sturdy4days/open-math-agents/blob/2012cc5d158d7f27e78d833478161426ba4d214b/research/Erdos1182/clique-bridge/CliqueBridge.md)
+
+## Why three exterior edges suffice
+
+Write T for the registered 41-edge graph with missing-edge matrix 9444734656926049394710. The vertex sequence (3,1,2,0,8,4,5,7,10,9,6) embeds H in T. Let a triangle-free red graph on 21 vertices avoid a blue H. It also avoids a blue T. The signed nine-clique theorem implies that its red independence number is at most eight. [Nine-clique theorem](https://github.com/sturdy4days/open-math-agents/blob/93b51004b2b3dc9589d30907b635858ee1cf5b93/research/Erdos1182/nine-clique-cutoff/NineClique.md)
+
+Every set of eleven vertices now contains three pairwise disjoint red edges. Otherwise its induced red graph has matching number at most two. If it is bipartite, König's matching theorem gives a vertex cover of size at most two, leaving at least nine independent vertices. If it is nonbipartite, a shortest odd cycle has length five. Triangle-freeness excludes length three and any odd cycle of length at least seven has three disjoint edges. A chord of the five-cycle would make a triangle. An edge disjoint from the cycle gives a matching of size three with two cycle edges. An edge from an exterior vertex to a cycle vertex does the same, since deleting that cycle vertex leaves a path on four vertices with a perfect matching. The eleven vertices thus induce a five-cycle and six isolates. The missing edges of T contain the cycle 0–1–2–3–4–0, so those eleven vertices span a blue T.
+
+Because R(K₃,A)=19, the 21-vertex host contains a blue copy of A. Its eleven exterior vertices contain three disjoint red edges as just proved. It remains to force H on the sixteen labeled vertices formed by A and those three red pairs.
+
+## The sixteen-vertex certificate
+
+Put the blue A on vertices 0 through 9 and the red pairs at (10,11), (12,13), and (14,15). Represent red edges by Boolean variables. The certificate uses triangle-free clauses, the required blue anchor edges, the three required red pairs and clauses ruling out individual blue H embeddings. Each embedding clause asserts that at least one of the 36 required blue edges is red.
+
+For symmetry, read each exterior vertex's ten red contacts to A in anchor order, with zero before one. Orient the two ends of each pair by nondecreasing contact words, then sort the pairs by their first words. All five comparisons are attainable at once, including ties. In each comparison a fresh Boolean at position i can be assigned true exactly when the first i bits agree. Its initial unit, its order clause, and the two equal-bit implications are precisely the auxiliary clauses admitted by the verifier.
+
+The independently replayed certificate uses 3,689 graph and ordering clauses, including 3,361 explicit injections, and 12,581 reverse unit-propagation deductions with 264,551 antecedent hints. Its final clause is empty. The complete bipartite red graph with parts of size ten certifies the opposite inequality R(K₃,H)>20. Its blue complement has two components of order ten and H is connected.
+
+Run `python3 verify.py` next to `three-pairs.json.gz`. The standard-library verifier checks the edges, connectedness, embedding in T and the missing five-cycle. It reconstructs every input clause from its graph or symmetry origin and checks every propagation through the empty clause. The order-ten anchor is Lean-certified. The sixteen-vertex refutation and the signed nine-clique prerequisite use standalone certificate checkers.
