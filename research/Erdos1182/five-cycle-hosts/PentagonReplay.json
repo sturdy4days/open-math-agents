@@ -1,0 +1,56 @@
+{
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "archive_sha256": "cfae5f4a1fa2433fb82865c3de6f47e2f88306c40d59ad0b2e7319d0a528698d",
+  "modules": {
+    "ContactPerm": "d30ceae2285e142047d21124ba55864183952b6ffc71e6173469b727d48e7f5a",
+    "ContactTree": "17283e5a5fb18c0f165e7e61883e643c9f41c6838c5ace938a76cc3245cfd1f6",
+    "ContactForcing": "889a9eaf148a1009ab1656fba7ec48db54b79d70952f44616557c3415bf12b89",
+    "ContactTargets": "d63f65c5052965c67916c0ae84fa3a74ff110f74c56117db6162f142f4903786",
+    "MatchingContacts": "4525d928724ec94b09dc48a9dbc0efcf9c3ab57ec0f4d22b961bab66ba51f693",
+    "MatchingTree": "871a748197ea9884285b1c2be31cc8fb5914a55c5452d41a88067f2569080923",
+    "MatchingForcing": "9e8709f515ce85c9fa982a4c659a3d6ccace47b8a4898f5489dabb251932515c",
+    "MatchingTargets": "48547d2a83c1cb90f9b37786018422fa121c20fcf13455a94e6fc31614655d7a",
+    "CycleDissociation": "63a2a6c8e35bb755203cfdaf5543e2fff6b75f9103b9f18d60c85565d6bc7077",
+    "PentagonClasses": "bb1e8f95049ea336168e22410418ee34a5ce82943a96d384da05aed2cc01406d",
+    "PentagonRectangle": "884a4789a864a218bd8cdb5ebc71a367d70467912c61e871bd1b3831a30a0cdb",
+    "PentagonTargets": "635ca67a38afbc0f4b05864c0e080bd8901009e6292bc92c7e45a893cac0a77f",
+    "PentagonAudit": "c0279decd21194b3c03e0f6958287fe49166516e29145352d1730af83231550d",
+    "Capacity21": "e5e8730140707fc2c4ccec56c9e8c2d3ec95eb0a265ec3473fed9930c6ba56da",
+    "Pentagon21Sizes": "2d809a7d1fd0d711266dc2baf8e33b164a52e0e8667c1946dbc633e39e131fff",
+    "Pentagon21Rectangle": "5fe660ac114fad019bd0c2c31c5c58b2e842bb15589e63d5d3dd95778b5528cb",
+    "Pentagon21Targets": "4ba69e28760d39c362b64b2fb927d5b8c28c631c7f56898420691ede0d95f4fc",
+    "Pentagon21Audit": "a558f1b25cc16c6ddf7b107f3f9df8e91b9fc17df8ad3f56c6422c7b38ea579b",
+    "PentagonSharp": "71147e849bdc02831c973404abd424003560f0b690d99306990cdfd860ef136e"
+  },
+  "audit": {
+    "PentagonAudit": [
+      "'PentagonClasses.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PentagonClasses.quota_embed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PentagonRectangle.triangle_free' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PentagonRectangle.from_hom' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PentagonTargets.in_rectangle' depends on axioms: [propext, Quot.sound]",
+      "'PentagonTargets.from_hom' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PentagonTargets.standard_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PentagonTargets.from_cycleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PentagonTargets.balanced_host' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PentagonTargets.cert_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PentagonTargets.cert_iff_both' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "Pentagon21Audit": [
+      "'Capacity21.cover' depends on axioms: [propext, Quot.sound]",
+      "'Pentagon21.sizes' depends on axioms: [propext, Quot.sound]",
+      "'Pentagon21.from_hom' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Pentagon21Targets.in_rectangle' depends on axioms: [propext, Quot.sound]",
+      "'Pentagon21Targets.from_hom' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Pentagon21Targets.from_cycleGraph' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'Pentagon21Targets.cert_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "PentagonSharp": [
+      "'PentagonSharp.sharp23' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'PentagonSharp.sharp21' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "clean_replay": "All 19 modules rebuilt in manifest order from an extracted copy with no prebuilt packet objects."
+}
