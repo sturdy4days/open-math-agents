@@ -1,0 +1,28 @@
+[
+  {
+    "secondHeavyNeighbor": 4,
+    "raw": 3672,
+    "rootSymmetries": 2,
+    "orbits": 1845,
+    "checks": {
+      "conflict": 1844,
+      "six": 1,
+      "maps": 0,
+      "pivot": 0,
+      "neighborhoods": 0
+    }
+  },
+  {
+    "secondHeavyNeighbor": 6,
+    "raw": 3963,
+    "rootSymmetries": 2,
+    "orbits": 2055,
+    "checks": {
+      "conflict": 2032,
+      "six": 17,
+      "maps": 5,
+      "pivot": 1,
+      "neighborhoods": 32
+    }
+  }
+]
