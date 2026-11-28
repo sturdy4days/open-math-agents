@@ -1,0 +1,16 @@
+Lean 4.33.1
+Factor-cover base 8923f0bad91fc76b8557b30c229c9824e120c9ea
+Authentic upstream main c7ffad9b7e5d5341b55813cfb3b6d16b163fcf41
+PASS OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1.lean   upstream blob dd8a4a6af2d243cac340f70e7afbbe40cb9192bb   sha256 6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef
+PASS OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1.lean   upstream blob 4773c03daf4e3ee4f9685d4beee7aaaa88a02629   sha256 db938a8f01a743c26d9bce37f2dcc9348366e2a905f53cf64882f02231c98716
+PASS OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1.lean   upstream blob 35898a9f4d157704f5e0d0c00fa07295f55b3f8b   sha256 17a5e828a42f69ba4e5207ca66ab3128c6398b4a930fe0acc64d0d74f4983ed4
+PASS RegisteredSplit.lean
+PASS RegisteredAudit.lean
+OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1.H1 : Prop
+ElevenSplit.registered_split_bound (two_of_three : ∀ (n : ℕ), ElevenSplit.Eligible n → ElevenSplit.TwoOfThree n)
+  (missing19 : ElevenSplit.Missing19) (missing23 : ElevenSplit.Missing23) (missing31 : ElevenSplit.Missing31)
+  (allThree : ElevenSplit.AllThree) : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1.H1
+'ElevenSplit.registered_h1_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ElevenSplit.registered_split_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RegisteredCovered.lean
+'ElevenSplit.registered_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
