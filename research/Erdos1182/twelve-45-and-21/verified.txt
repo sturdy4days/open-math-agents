@@ -1,0 +1,6 @@
+atlas checked [74276, 237872, 1262555]
+sparse21_3 checked [905, 3142, 3286]
+sparse21_4 checked [2099, 7362, 12812]
+sparse21_5 checked [847, 2910, 3194]
+sparse21_58 checked [537, 1651, 1259]
+Covered all minimum-degree-two graphs at the 21-edge cutoff.

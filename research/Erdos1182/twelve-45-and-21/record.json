@@ -1,0 +1,72 @@
+{
+  "targets": {
+    "atlas": {
+      "graph6": "KQjVVU]t}nj~",
+      "edges": 45,
+      "totals": [
+        74276,
+        237872,
+        1262555
+      ]
+    },
+    "sparse21_3": {
+      "graph6": "K??????~FFz{",
+      "edges": 21,
+      "totals": [
+        905,
+        3142,
+        3286
+      ]
+    },
+    "sparse21_4": {
+      "graph6": "K??????~FFb~",
+      "edges": 21,
+      "totals": [
+        2099,
+        7362,
+        12812
+      ]
+    },
+    "sparse21_5": {
+      "graph6": "K??????~fr[{",
+      "edges": 21,
+      "totals": [
+        847,
+        2910,
+        3194
+      ]
+    },
+    "sparse21_58": {
+      "graph6": "K?`@F?kUckEK",
+      "edges": 21,
+      "totals": [
+        537,
+        1651,
+        1259
+      ]
+    }
+  },
+  "archives": {
+    "atlas-00-16.zip": "673ee2615bfa07087d3746011dbbfa95f52e38fe4dacc42ffc89f3327809139e",
+    "atlas-17-17.zip": "b7bc848cd48b71016a722fed7a4fac633848f2318c36097607ccb2018a9f8139",
+    "atlas-18-18.zip": "fb3971b898a75257dedf8d57bfb33e462093fc3a90c707877423317c7b891351",
+    "atlas-19-23.zip": "a4e414427e43a9a1905166fdf075a7a5f9610e8f0ca807e67f26faafd7b32d1d",
+    "sparse21_3-00-23.zip": "a61769adf0e23e64793c8224a16ba79865d23f61a1788696704a988a09deca28",
+    "sparse21_4-00-23.zip": "4b9833beea300a47ce2bb617a72a0c82275bc051a558a5efc5e2ed8bc497696c",
+    "sparse21_5-00-23.zip": "0c95a45a4677311e4296908f2d7c08ea7ca710c9bc37580a4c28a48d64ca7ef2",
+    "sparse21_58-00-23.zip": "0b3b182206c17ac6fcf31a7644ea8b3ef7ca871d12d55551f7368120c8608aab"
+  },
+  "sparse_transcript": [
+    "n 2 parents 1 extensions 2 maps 0 reused 0 isomorphisms 0 children 2",
+    "n 3 parents 2 extensions 5 maps 0 reused 0 isomorphisms 1 children 4",
+    "n 4 parents 4 extensions 12 maps 0 reused 0 isomorphisms 5 children 7",
+    "n 5 parents 7 extensions 29 maps 0 reused 0 isomorphisms 18 children 11",
+    "n 6 parents 11 extensions 68 maps 0 reused 0 isomorphisms 48 children 20",
+    "n 7 parents 20 extensions 294 maps 0 reused 0 isomorphisms 228 children 66",
+    "n 8 parents 66 extensions 1803 maps 0 reused 0 isomorphisms 1469 children 334",
+    "n 9 parents 334 extensions 10561 maps 0 reused 0 isomorphisms 8839 children 1722",
+    "n 10 parents 1722 extensions 147147 maps 93 reused 69 isomorphisms 113934 children 33051",
+    "n 11 parents 33051 extensions 4037015 maps 382392 reused 3629372 isomorphisms 17833 children 7418",
+    "n 12 parents 7418 extensions 946474 maps 65098 reused 881376 isomorphisms 0 children 0"
+  ]
+}
