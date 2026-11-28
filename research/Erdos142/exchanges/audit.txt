@@ -1,0 +1,41 @@
+Unrestricted exchange search around the one-based public bit mask 310849302114372954170374888707774710, translated to sites 0 through 116.
+
+For each t, "extend" counts configurations examined after the previously introduced progressions have been hit. "cover" counts calls that test or branch on these progressions. Program: exchange_search.cpp.
+radius 0 extend 1 cover 0 witnesses 0
+radius 1 extend 5 cover 10 witnesses 0
+radius 2 extend 56 cover 161 witnesses 0
+radius 3 extend 696 cover 1465 witnesses 0
+radius 4 extend 5236 cover 9256 witnesses 0
+radius 5 extend 36653 cover 66270 witnesses 0
+radius 6 extend 294563 cover 531850 witnesses 0
+radius 7 extend 1983012 cover 3438784 witnesses 0
+radius 8 extend 12387020 cover 21138367 witnesses 0
+radius 9 extend 75737390 cover 128847814 witnesses 0
+
+At least three added sites in the sparse class (modulo 5, residue 2).
+radius 7 extend 1 cover 7308 witnesses 0
+radius 8 extend 340 cover 57661 witnesses 0
+radius 9 extend 19697 cover 485836 witnesses 0
+radius 10 extend 517527 cover 4274621 witnesses 0
+radius 11 extend 8732439 cover 37677421 witnesses 0
+
+Independent old-site-first enumeration. Below, "max-eligible" ignores progressions using more than one new hole. Complete candidate checks include every progression.
+0 removals 1 subsets max-eligible 0 candidates 0 trials 0 solutions 0
+1 removals 68 subsets max-eligible 1 candidates 0 trials 0 solutions 0
+2 removals 2278 subsets max-eligible 2 candidates 0 trials 0 solutions 0
+3 removals 50116 subsets max-eligible 3 candidates 0 trials 0 solutions 0
+4 removals 814385 subsets max-eligible 4 candidates 0 trials 0 solutions 0
+5 removals 10424128 subsets max-eligible 5 candidates 0 trials 0 solutions 0
+6 removals 109453344 subsets max-eligible 7 candidates 10 trials 10 solutions 0
+
+Independent pigeonhole triple split, then old-site enumeration for unrestricted t = 7,...,9; a qualifying old deletion mask can be visited under multiple possible triples.
+radius 7 triples 1800 removal leaves 5679099 candidate leaves 273 complete free sets 0
+radius 8 triples 946 removal leaves 51676860 candidate leaves 4142 complete free sets 0
+radius 9 triples 946 removal leaves 876326268 candidate leaves 55434 complete free sets 0
+
+Independent triple split for t = 7,...,11, requiring at least three sparse additions.
+radius 7 triples 1140 removal leaves 1 candidate leaves 0 complete free sets 0
+radius 8 triples 1140 removal leaves 389 candidate leaves 0 complete free sets 0
+radius 9 triples 1140 removal leaves 36797 candidate leaves 1 complete free sets 0
+radius 10 triples 1140 removal leaves 1776149 candidate leaves 53 complete free sets 0
+radius 11 triples 1140 removal leaves 55028593 candidate leaves 2551 complete free sets 0
