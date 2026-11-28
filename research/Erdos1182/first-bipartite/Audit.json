@@ -1,0 +1,98 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_archive_sha256": "7c31afb9fcf99a8e386e5bdafc44412f5f47783ff6feb085196f77c4f67b5e9b",
+  "source_modules": {
+    "BipartiteData": {
+      "lean_sha256": "9a550f4a71705271764425d7e4cac47596daf769a5be13d18837b59d6773795b",
+      "olean_sha256": "153b553cec0bfe7e5f2cd6851e25855e6e7c5aea0508af712aeef440c45d7cfe"
+    },
+    "BipartiteCore": {
+      "lean_sha256": "06f1767bdcc0f1a5d16d374b731332ba6567ab0a0762c88afdbb6e6ec0a47c50",
+      "olean_sha256": "75562c172035d9fec0e8f7227ef45a5faa5cb6af9bac90e58df6eb439d732c99"
+    },
+    "BipartiteLower": {
+      "lean_sha256": "7503e9b36dfe68e13ab12c0545657f50ffe35b5c694179dddafae225d7d8cfd9",
+      "olean_sha256": "1b352168d49f0817e2fd5d59df24d55a0290892c7a91e2a97ebebe04af959a6a"
+    },
+    "CliqueEdges": {
+      "lean_sha256": "99bcea17618b6993edecbd62264114c874f301bf6a6258ed327c30e75234ef07",
+      "olean_sha256": "828e4d27a4a132610649b5ab351ae35c62b39d81fdf52f0261bcf003d2f4838d"
+    },
+    "BipartiteCross": {
+      "lean_sha256": "dfe9fb5c14851185e39405898675a7e3309c95a03917d0604b56b07a4904c5ed",
+      "olean_sha256": "2ef5c913f487ed014f51cdc872730cd63806ca0224a9364535e7c7ccb478ea38"
+    },
+    "BipartiteExtras": {
+      "lean_sha256": "c69e39e386b52aa3e3ecd2845eec0963bb932000e26fb841ccfe8dbf57bb5ab6",
+      "olean_sha256": "40323a0a8c356d5abbcdf2021a089b3bef8ebb404d551cd888a399aa4ff9b7d8"
+    },
+    "BipartitePage0": {
+      "lean_sha256": "74394d7ca81de5031744c302cda27e6ebe495784923dde6563ad44d1b5a24f0b",
+      "olean_sha256": "c1bb181dbf8a396c8116bd07e7339f1fb51f6bd5eb6971d61e6974feba421ee4"
+    },
+    "BipartitePage1": {
+      "lean_sha256": "25507e15bacd1911cb018d906deaa367993f9fba937e703e2e727f7e3da3e81f",
+      "olean_sha256": "f4158dc3090c5217b1fda7758555d1effe6fc49ff832e0894e7baaa8b713b4ae"
+    },
+    "BipartitePage2": {
+      "lean_sha256": "ea6fcfc5eea3b7d77d350109dc1c7571acb7ce3420ccb77dfae5ef914ecc7c5f",
+      "olean_sha256": "f04d2dea9c3a126587048ce06ad82942c2413ac349615794236f1137f647917a"
+    },
+    "BipartitePage3": {
+      "lean_sha256": "fc901c1fc6a5ce18f191d6b74d7424d03c1b109d0550f78ca65fd4757e8312f8",
+      "olean_sha256": "10348af5649147185d36251c64ac31bd486d6024fc32f3905f2b1b5cfa7ed46f"
+    },
+    "BipartiteCombined": {
+      "lean_sha256": "8da31903d2f7ccb657e6bdc15184aab5abcb1747f266852f5f86f581f3fd153c",
+      "olean_sha256": "47c7ebc92ace20e5582da9f2533866b8be67d431ad3d3c9a62255decbb766626"
+    },
+    "BipartiteCirculant": {
+      "lean_sha256": "78f1a82562a20e51e0da2c25d4c09a18c72f666e3b61af6f9334006981b22b16",
+      "olean_sha256": "4496e9b7457c5aa4a559b58a8ddddbee84f29c67eadb6a2eddc4df250c3872e4"
+    },
+    "BipartiteExtremum": {
+      "lean_sha256": "48a9891b7a1c9a7a51355efb2000858b52b91cb5f34651d78a8892d4a402f23e",
+      "olean_sha256": "f3ed57d4a1a0cf86073f06ef5563687525321179315632bd916056407145ff99"
+    },
+    "RegisteredFirst": {
+      "lean_sha256": "bc532a38ef0a1e49119985d18a9183532e524bb0874650b24d7ca310d20e0962",
+      "olean_sha256": "9f0b9e466c615925f96a34b51621e869d5d2a489803e706c795f4870dc15b1b1"
+    }
+  },
+  "kernel_endpoints": [
+    "'FirstBipartite.lower' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FirstBipartite.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FirstBipartite.equality_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FirstBipartite.cuts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FirstBipartite.avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FirstBipartite.exact_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FirstBipartite.exact_clique_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FirstBipartite.registered_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FirstBipartite.registered_at_least_fifty' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "python_verification": {
+    "bipartite_cut_certificate": {
+      "ordered_cuts": 2048,
+      "exceptional": 2,
+      "one_by_six": 976,
+      "two_by_four": 858,
+      "three_by_three": 210,
+      "empty_side": 2
+    },
+    "cyclic_classification": {
+      "sets": 252,
+      "affine_orbits": 9,
+      "avoiding_sets": 80,
+      "avoiding_orbits": 2
+    },
+    "order21_root_codes": [
+      51,
+      598,
+      9796,
+      140868
+    ],
+    "order21_refutations_sha256": "98514cb2fb18d6cf55462c4b40d2d5f54b69fe12cb1b3432bafaa39eb5caa2a9",
+    "order21_refutations": "fresh Python standard-library replay of every graph-origin clause and RUP inference"
+  }
+}
