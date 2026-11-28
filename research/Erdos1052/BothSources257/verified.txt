@@ -1,0 +1,9 @@
+Lean 4.33.1
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+'Exponent257.core_root_stride' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.every_core_seed_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.both_seed_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.small_prime_supplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified all 544 indices before 3348481: {'composite': 430, 'shared': 66, 'square': 47, 'order': 1} and all five exponent-level witnesses.
+Checked all 124 candidate triples below 2071393 and every obstruction: {'shared': 74, 'square': 50}
