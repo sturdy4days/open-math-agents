@@ -1,0 +1,19 @@
+# A blue nine-clique forces the second eleven-vertex Ramsey target
+
+Let T be the connected 41-edge graph on eleven vertices with BBH missing-edge mask 9444734656926049394710. If a red-triangle-free coloring of the complete graph on 21 vertices contains a blue clique of size nine, it contains a blue T. In particular, every remaining host for this target has red independence number at most eight and maximum red degree at most eight. The red neighbors of any one vertex form an independent set.
+
+The argument below uses the previously Lean-certified claw-plus-edge anchor, a 13-vertex Boolean refutation, and explicit embeddings for star forests. The Boolean proof and embeddings are independently checked by the accompanying standard-library Python verifier. The complete 21-vertex Ramsey assertion is still open in this formalization. [Signed claw-plus-edge theorem](https://github.com/sturdy4days/open-math-agents/tree/c233006ab4d3a04f3688610c21816ded3aa3a94b/research/Erdos1182/eleven-anchors)
+
+## Reduction
+
+Fix a blue nine-clique S. The other twelve vertices form a set X. For x∈X call its red neighbors in S its contacts. If some x has at most three contacts, S together with x contains a blue K₁₀ minus a claw and a disjoint edge. The signed anchor theorem gives T. We may therefore assume that every x∈X has at least four contacts. For every red edge xy in X the two contact sets are disjoint, as a shared contact would complete a red triangle. The two sizes, in increasing order, must be (4,4) or (4,5).
+
+Suppose first that a red edge xy has contact sizes (4,4). On eleven vertices the induced red edges are exactly xy, four leaves at each of x and y, and one isolated vertex. The other ten vertices form a blue clique if they contain no red edge, giving the previous anchor. Otherwise take one red edge among them. The resulting thirteen vertices satisfy the hypotheses of the Boolean certificate. It proves a blue T using 273 graph-origin clauses and 292 reverse-unit-propagation deductions. Each initial clause records a fixed edge color, triangle-freeness, or a forbidden blue copy under an explicitly checked injection.
+
+We can now suppose that every red edge in X joins four- and five-contact vertices, and that its endpoints have complementary contact sets in S. If two four-contact vertices share the same contacts, they are blue to each other because they have a common red neighbor. Together with S they contain a blue K₁₁ minus K₂,₄. The missing-edge graph of T contains K₂,₄, with centers 2,4 and leaves 0,3,5,6 in the original zero-based labels. This forces T. Consequently each five-contact vertex has at most one red neighbor in X. Any two of its red neighbors would share the complementary four contacts. Vertices with more than five contacts are isolated in X. The red graph on X is therefore a disjoint union of stars and isolated vertices.
+
+The component sizes of this forest form one of the 77 integer partitions of twelve. For 76 of them the certificate exhibits a blue copy of T in X itself. The remaining partition consists of six pairs. Each pair has complementary contacts, so any one vertex of S sees exactly one endpoint of each pair in red. The certificate exhibits T among those thirteen vertices. This proves the claim for every coloring containing a blue nine-clique.
+
+## Verification
+
+Run `python3 verify.py` in the same directory as `geometry.json.gz`. The verifier reconstructs all 41 required edges from the rectangular BBH mask, regenerates every annotated clause, checks each deduction through the empty clause, independently enumerates the partitions of twelve, and checks every injection against the original graph. Its output is recorded in `GeometryVerification.json`. The compact certificate contains the data and its verifier, with no solver, compiler, external library, or network dependency.

@@ -1,0 +1,10 @@
+{
+  "target_mask": "9444734656926049394710",
+  "local_inputs": 273,
+  "local_deductions": 292,
+  "local_hints": 8112,
+  "partitions": 77,
+  "direct_forest_embeddings": 76,
+  "matching_apex_embeddings": 1,
+  "payload_sha256": "ea137b1822410b4ab9ab7e47fd469b45c21f18f0df198f54544804f0dc02e250"
+}
