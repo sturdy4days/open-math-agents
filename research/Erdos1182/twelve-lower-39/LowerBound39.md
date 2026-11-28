@@ -1,0 +1,25 @@
+# A 39-edge triangle-good graph on twelve vertices
+
+Let A be the connected 37-edge graph on vertices 0 through 10 with missing-edge matrix 317067392601185368880596672566. Adjoin vertex 11, with exactly two neighbors, 3 and 9, to form H. Then H has 39 edges and R(K₃,H)=23. In the registered matrix convention the missing-edge mask of H is 2722259178815853748435723649976539596854. Bit 12i+j records a missing edge for i<j. Thus f(12)≥39 in Erdős problem 1182. The signed theorem for A proves R(K₃,A)=21. [Eleven-vertex anchor](https://github.com/sturdy4days/open-math-agents/blob/e82d3bd76e600fe33ed2d713ef4f47ade50aca9e/research/Erdos1182/eleven-lower-37/LowerBound37.md)
+
+Repeated triangle attachments and one pendant edge when needed give f(n)≥⌊3n/2⌋+21 for n≥12. The same inequality at n=11 follows from the anchor. For example f(14)≥42. Attaching a five-clique to H by a bridge gives f(17)≥50. [Triangle and pendant extensions](https://github.com/sturdy4days/open-math-agents/tree/b5312f8b4c799787a2ed895a617f632fbe86208f/research/Erdos1182/triangle-attachments) · [Clique bridge](https://github.com/sturdy4days/open-math-agents/blob/2012cc5d158d7f27e78d833478161426ba4d214b/research/Erdos1182/clique-bridge/CliqueBridge.md)
+
+## An independent ten-set
+
+Let G be a triangle-free red graph on 23 vertices, and suppose it contains an independent ten-set S. If its thirteen exterior vertices are independent, they contain a blue H. Otherwise an exterior red edge has disjoint neighborhoods in S. Choose an endpoint x with at most five neighbors in S. On S together with x the red graph is exactly a star with k leaves and 10−k isolates, for some 0≤k≤5. Its center is x, also when k=0. If the twelve vertices outside this star and its isolates form a blue clique, we are done. Otherwise choose a red pair among them.
+
+Label the star center 0, its leaves 1 through k and its isolates k+1 through 10. Label the new red pair 11 and 12. Each old vertex meets at most one new endpoint. When the center meets one endpoint, name it 11. Enlarge the red graph by joining every leaf to 12, then assigning each isolate to one endpoint while preserving every existing contact. When the center meets neither endpoint, leave it disconnected from both and assign each leaf and each isolate to an endpoint. Permute leaves and isolates separately, recording how many touch 11. These cases give 212 labeled red graphs. Each has an explicit blue H placement in the accompanying file. Every enlargement preserves the old red edges, so each placement also works in the original graph.
+
+## The eleven-vertex anchor and the twelve exterior vertices
+
+By the Ramsey theorem for A, G contains a blue A. Consider the twelve vertices outside that copy. If their red graph is bipartite and has no matching of size three, König's theorem gives a vertex cover of size at most two. The remaining ten vertices are independent and the preceding argument applies.
+
+If this exterior graph is nonbipartite and has no matching of size three, a shortest odd cycle has length five. Triangle-freeness excludes a triangle and every larger odd cycle contains a matching of size three. A chord of the cycle would create a triangle. An edge disjoint from the cycle would give the third edge alongside a matching of size two on the cycle. An edge from outside the cycle to a vertex v on it would serve equally well, since deleting v leaves a four-vertex path with a perfect matching. Thus the exterior consists of a five-cycle and seven isolates. The red five-cycle can be placed on the missing H edges 01, 12, 23, 34 and 40. The twelve exterior vertices span H in blue.
+
+## The three-pair certificate
+
+In the remaining case label the blue A by 0 through 10, with red pairs (11,12), (13,14), and (15,16). Give each exterior vertex its binary word of red contacts with the eleven vertices of A in anchor order. Orient the ends of each pair by nondecreasing words, then sort the pairs by their first words. This realizes all five ordering clauses simultaneously. An auxiliary variable at position i can be set true exactly when the compared words agree on their first i bits.
+
+The verifier reconstructs 2,774 input clauses from red triangle-freeness, the blue edges of A, the three red pairs, the contact ordering and individual injections of H into the seventeen vertices. Each of the 2,509 injection clauses says that at least one of its 38 required edges is red. From these clauses the verifier derives the empty clause in 12,672 reverse unit-propagation deductions using 232,595 antecedent hints. It follows that G contains a blue H. The opposite inequality follows from the red K₁₁,₁₁ on 22 vertices. Its blue complement has two components of order eleven, whereas H is connected of order twelve.
+
+Run `python3 verify.py` alongside `starfive.json` and `three-pairs.json.gz`. The standard-library verifier checks connectedness, the entire star-profile classification, an embedding in the registered target of missing-edge matrix 604831853708092460023990, and every step of the seventeen-vertex refutation. The linked predecessor supplies the complete checked proof of the eleven-vertex anchor.
