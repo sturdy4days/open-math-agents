@@ -1,0 +1,104 @@
+import PrimeRows
+
+/-! Check the rounded bounds for 200 blocks of one hundred integers. -/
+namespace UnitaryCost.Cut14
+
+def scenario : Scenario := ⟨false,true,true,true⟩
+
+def values : Array ℕ := #[
+  1000000000000, 1480494867386, 1539440890308, 1576031121969, 1597724343178, 1621443374898, 1632857849905, 1647241602056,
+  1659635214141, 1666908611061, 1674483810037, 1683008909563, 1688396350083, 1695531418884, 1699862307654, 1705425635852,
+  1710131080542, 1714706437143, 1718548886153, 1722337985916, 1724891334860, 1727001774182, 1729431364172, 1732063729324,
+  1735993090487, 1737764385921, 1740306410211, 1742041512328, 1745463523704, 1746873296396, 1747798149536, 1749172013835,
+  1750948589475, 1752491217120, 1753986526470, 1755071185827, 1756678227485, 1758514268629, 1759312016100, 1760153440701,
+  1760882056573, 1762432620487, 1763178932793, 1764794134686, 1765482099056, 1765791351056, 1766640892604, 1767750232507,
+  1768513961818, 1768792967415, 1770323267866, 1770756340231, 1771694697405, 1772358028447, 1772513734887, 1773582651724,
+  1774329032920, 1774913492011, 1775485729302, 1776470514335, 1776592778105, 1777376777128, 1777932331484, 1778450140626,
+  1779317058529, 1779699940959, 1780252892610, 1780879112226, 1781402243365, 1781826036478, 1782405628761, 1782569073020,
+  1782889231687, 1783270315059, 1783730030721, 1784153790150, 1784507683996, 1784851973818, 1785187610431, 1785325092254,
+  1785506534153, 1785814761004, 1785985661911, 1786496220891, 1786993843146, 1787214543215, 1787364905515, 1787833129903,
+  1788115005305, 1788364281016, 1788516963844, 1788770472556, 1789105052247, 1789326410789, 1789529280678, 1789640865473,
+  1789640865473, 1789936161506, 1790321131815, 1790512611953, 1790786058347, 1790786058347, 1790873103397, 1790957883655,
+  1791208208007, 1791290001798, 1791371016050, 1791449536941, 1791526933243, 1791678042404, 1791900029861, 1791900029861,
+  1792254993532, 1792254993532, 1792392332816, 1792458610759, 1792523600176, 1792652154374, 1792715723627, 1792839604539,
+  1792899950306, 1793076528230, 1793134364852, 1793304133756, 1793415521625, 1793633963619, 1793846914274, 1793951835336,
+  1794054084259, 1794253603556, 1794253603556, 1794349137865, 1794395590898, 1794486531650, 1794576019256, 1794663470663,
+  1794706545480, 1794872793351, 1794913783535, 1794913783535, 1794992049436, 1795030246605, 1795104044170, 1795139985935,
+  1795210402278, 1795279470946, 1795346291184, 1795379046377, 1795411103809, 1795473448409, 1795503940709, 1795592544755,
+  1795649916874, 1795733370187, 1795814713829, 1795840833149, 1795840833149, 1795915992099, 1795940344704, 1795987409417,
+  1796033619648, 1796077805500, 1796098944886, 1796119511857, 1796179433753, 1796199033526, 1796217603690, 1796271598735,
+  1796289082029, 1796289082029, 1796321316629, 1796367805309, 1796367805309, 1796410707048, 1796437750676, 1796450881754,
+  1796476018450, 1796476018450, 1796510329734, 1796520974036, 1796541457351, 1796570454319, 1796597741832, 1796632261290,
+  1796656702516, 1796671595390, 1796692864471, 1796699434118, 1796711156534, 1796711156534, 1796716019050, 1796725088063,
+  1796729119487, 1796736071080, 1796742154972, 1796752145713, 1796753993075, 1796755784334, 1796758086657, 1796760466067,
+  1796760466067
+]
+
+def w (j : ℕ) := values.getD j 0
+
+set_option maxRecDepth 20000
+set_option maxHeartbeats 8000000
+
+def verifiedRow (j : ℕ) : Prop := runList scenario (w j) (primeRow j) ≤ w (j+1)
+
+instance (j : ℕ) : Decidable (verifiedRow j) := inferInstanceAs (Decidable (runList scenario (w j) (primeRow j) ≤ w (j+1)))
+
+theorem band0 : ∀ k : Fin 10, verifiedRow (0+k.val) := by decide +kernel
+theorem band1 : ∀ k : Fin 10, verifiedRow (10+k.val) := by decide +kernel
+theorem band2 : ∀ k : Fin 10, verifiedRow (20+k.val) := by decide +kernel
+theorem band3 : ∀ k : Fin 10, verifiedRow (30+k.val) := by decide +kernel
+theorem band4 : ∀ k : Fin 10, verifiedRow (40+k.val) := by decide +kernel
+theorem band5 : ∀ k : Fin 10, verifiedRow (50+k.val) := by decide +kernel
+theorem band6 : ∀ k : Fin 10, verifiedRow (60+k.val) := by decide +kernel
+theorem band7 : ∀ k : Fin 10, verifiedRow (70+k.val) := by decide +kernel
+theorem band8 : ∀ k : Fin 10, verifiedRow (80+k.val) := by decide +kernel
+theorem band9 : ∀ k : Fin 10, verifiedRow (90+k.val) := by decide +kernel
+theorem band10 : ∀ k : Fin 10, verifiedRow (100+k.val) := by decide +kernel
+theorem band11 : ∀ k : Fin 10, verifiedRow (110+k.val) := by decide +kernel
+theorem band12 : ∀ k : Fin 10, verifiedRow (120+k.val) := by decide +kernel
+theorem band13 : ∀ k : Fin 10, verifiedRow (130+k.val) := by decide +kernel
+theorem band14 : ∀ k : Fin 10, verifiedRow (140+k.val) := by decide +kernel
+theorem band15 : ∀ k : Fin 10, verifiedRow (150+k.val) := by decide +kernel
+theorem band16 : ∀ k : Fin 10, verifiedRow (160+k.val) := by decide +kernel
+theorem band17 : ∀ k : Fin 10, verifiedRow (170+k.val) := by decide +kernel
+theorem band18 : ∀ k : Fin 10, verifiedRow (180+k.val) := by decide +kernel
+theorem band19 : ∀ k : Fin 10, verifiedRow (190+k.val) := by decide +kernel
+
+theorem compressed (i : Fin 200) : runList scenario (w i) (primeRow i) ≤ w (i.val+1) := by
+  apply of_ten_bands (P:=verifiedRow)
+  intro j
+  fin_cases j
+  · exact band0
+  · exact band1
+  · exact band2
+  · exact band3
+  · exact band4
+  · exact band5
+  · exact band6
+  · exact band7
+  · exact band8
+  · exact band9
+  · exact band10
+  · exact band11
+  · exact band12
+  · exact band13
+  · exact band14
+  · exact band15
+  · exact band16
+  · exact band17
+  · exact band18
+  · exact band19
+
+theorem verified (j : Fin 200) : block scenario j (w j) ≤ w (j.val+1) := by
+  have h := compressed j
+  rwa [primeRows_certified j, runList_candidateBlock] at h
+
+theorem certificate : (43/40 : ℚ)*(∏ p ∈ Finset.range 20000, donorBonus scenario p)*charge^(limit scenario) < 2 := by
+  have bound := join_blocks scenario w 200 (fun j hj => verified ⟨j,hj⟩)
+  change (1000000000000:ℚ)*(∏ p ∈ Finset.range 20000, donorBonus scenario p) ≤ 1796760466067 at bound
+  have ratio : (∏ p ∈ Finset.range 20000, donorBonus scenario p) ≤ 1796760466067/1000000000000 := by linarith
+  calc (43/40:ℚ)*(∏ p ∈ Finset.range 20000, donorBonus scenario p)*charge^(limit scenario) ≤
+           (43/40)*(1796760466067/1000000000000)*charge^(limit scenario) := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ratio (by norm_num)) (by norm_num [charge])
+       _ < 2 := by decide +kernel
+
+end UnitaryCost.Cut14
