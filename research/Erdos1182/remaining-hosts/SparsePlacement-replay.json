@@ -1,0 +1,22 @@
+{
+  "elapsed_s": 162.68,
+  "peak_rss_kib": 7712408,
+  "source_sha256": "3c7e4f08cf3bd54321013202f5b51b5519e063b247edd34199312cd6ed04b2bc",
+  "source_bytes": 40390,
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "axioms": [
+    "'SparsePlacement.viable_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SparsePlacement.deletion_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SparsePlacement.successive_eleven' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SparsePlacement.successive_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SparsePlacement.twelve_from_last_parent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SparsePlacement.eleven_from_row_cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SparsePlacement.eleven_from_last_parents' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SparsePlacement.eleven_after_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SparsePlacement.twelve_after_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SparsePlacement.eleven_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'SparsePlacement.twelve_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
