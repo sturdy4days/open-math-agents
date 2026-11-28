@@ -1,0 +1,42 @@
+{
+  "all21": [
+    "mode all21 sources 1118436 tested 1118436 saturated-base 8106 edges 51 to 63",
+    "target 0 changes 6536 searches 5987",
+    "target 1 changes 6574 searches 6087",
+    "edges 51 4",
+    "edges 52 70",
+    "edges 53 717",
+    "edges 54 5167",
+    "edges 55 27289",
+    "edges 56 97249",
+    "edges 57 219623",
+    "edges 58 307464",
+    "edges 59 267374",
+    "edges 60 142741",
+    "edges 61 43923",
+    "edges 62 6484",
+    "edges 63 331"
+  ],
+  "extend22": [
+    "mode extend22 sources 191 tested 43153 saturated-base 18 edges 60 to 66",
+    "target 0 changes 23063 searches 2678",
+    "target 1 changes 24238 searches 3125",
+    "target 2 changes 22876 searches 2235",
+    "target 3 changes 567 searches 351",
+    "edges 60 1",
+    "edges 61 6",
+    "edges 62 30",
+    "edges 63 60",
+    "edges 64 59",
+    "edges 65 25",
+    "edges 66 10"
+  ],
+  "min23": [
+    "mode min23 sources 102 tested 102 saturated-base 0 edges 49 to 49",
+    "target 0 changes 69 searches 28",
+    "target 1 changes 32 searches 22",
+    "target 2 changes 63 searches 22",
+    "target 3 changes 26 searches 24",
+    "edges 49 102"
+  ]
+}

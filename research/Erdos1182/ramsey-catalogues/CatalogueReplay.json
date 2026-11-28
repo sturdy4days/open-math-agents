@@ -1,0 +1,41 @@
+{
+  "data_sha256": {
+    "r37_21.g6.gz": "8a81020633122d1f811c8e9913614e060db9ba1bb9404b38a4061bc34ade33ab",
+    "r37_22.g6": "228d886ee01b3003d90c768af57804954f7adccbca901a3eeb3c69ccc020e8c5",
+    "r38_23_e49.g6": "c948bf85257e1265d573957e41ee18f2897ff5615c4a95efe37e80488091fa7b"
+  },
+  "all_3_7_21": {
+    "hosts": 1118436,
+    "targets": 2,
+    "individual_placements": 2236872,
+    "placement_changes": [
+      6536,
+      6574
+    ]
+  },
+  "one_vertex_extensions_3_7_22": {
+    "hosts": 43153,
+    "targets": 4,
+    "individual_placements": 172612,
+    "placement_changes": [
+      23063,
+      24238,
+      22876,
+      567
+    ],
+    "source_graphs": 191,
+    "all_independent_neighborhoods": 513438,
+    "edge_maximal_source_graphs": 18
+  },
+  "min_edge_3_8_23": {
+    "hosts": 102,
+    "targets": 4,
+    "individual_placements": 408,
+    "placement_changes": [
+      69,
+      32,
+      63,
+      26
+    ]
+  }
+}
