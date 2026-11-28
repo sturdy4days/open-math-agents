@@ -1,0 +1,1988 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "fresh": [
+    "Triple38GraphCore",
+    "Triple38Final",
+    "Triple38Graph",
+    "Alpha38",
+    "H38Global",
+    "Star38Final",
+    "Alpha38Certified",
+    "Exterior38Label",
+    "Subset38Model",
+    "Subset38Host",
+    "H38Value",
+    "AuditH38"
+  ],
+  "reused": [
+    "Triple38Rules",
+    "Triple38Scene",
+    "Triple38Db0",
+    "Triple38Db1",
+    "Triple38Db2",
+    "Triple38Db3",
+    "Triple38Db4",
+    "Triple38Db5",
+    "Triple38Db6",
+    "Triple38Db7",
+    "Triple38Db8",
+    "Triple38Db9",
+    "Triple38Db10",
+    "Triple38Db11",
+    "Triple38Db12",
+    "Triple38Db13",
+    "Triple38Db14",
+    "Triple38Db15",
+    "Triple38Db16",
+    "Triple38Db17",
+    "Triple38Db18",
+    "Triple38Db19",
+    "Triple38Db20",
+    "Triple38Db21",
+    "Triple38Db22",
+    "Triple38Db23",
+    "Triple38Db24",
+    "Triple38Db25",
+    "Triple38Db26",
+    "Triple38Db27",
+    "Triple38Db28",
+    "Triple38Db29",
+    "Triple38Db30",
+    "Triple38Db31",
+    "Triple38Db32",
+    "Triple38Db33",
+    "Triple38Db34",
+    "Triple38Db35",
+    "Triple38Db36",
+    "Triple38Db37",
+    "Triple38Db38",
+    "Triple38Db39",
+    "Triple38Db",
+    "Triple38Learn0",
+    "Triple38Learn1",
+    "Triple38Learn2",
+    "Triple38Learn3",
+    "Triple38Learn4",
+    "Triple38Learn5",
+    "Triple38Learn6",
+    "Triple38Learn7",
+    "Triple38Learn8",
+    "Triple38Learn9",
+    "Triple38Learn10",
+    "Triple38Learn11",
+    "Triple38Learn12",
+    "Triple38Learn13",
+    "Triple38Learn14",
+    "Triple38Learn15",
+    "Triple38Learn16",
+    "Triple38Learn17",
+    "Triple38Learn18",
+    "Triple38Learn19",
+    "Triple38Learn20",
+    "Triple38Learn21",
+    "Triple38Learn22",
+    "Triple38Learn23",
+    "Triple38Learn24",
+    "Triple38Learn25",
+    "Triple38Learn26",
+    "Triple38Learn27",
+    "Triple38Learn28",
+    "Triple38Learn29",
+    "Triple38Learn30",
+    "Triple38Learn31",
+    "Triple38Learn32",
+    "Triple38Learn33",
+    "Triple38Learn34",
+    "Triple38Learn35",
+    "Triple38Learn36",
+    "Triple38Learn37",
+    "Triple38Learn38",
+    "Triple38Learn39",
+    "Triple38Learn40",
+    "Triple38Learn41",
+    "Triple38Learn42",
+    "Triple38Learn43",
+    "Triple38Learn44",
+    "Triple38Learn45",
+    "Triple38Learn46",
+    "Triple38Learn47",
+    "Triple38Learn48",
+    "Triple38Learn49",
+    "Triple38Learn50",
+    "Triple38Learn51",
+    "Triple38Learn52",
+    "Triple38Learn53",
+    "Triple38Learn54",
+    "Triple38Learn55",
+    "Triple38Learn56",
+    "Triple38Learn57",
+    "Triple38Learn58",
+    "Triple38Learn59",
+    "Triple38Learn60",
+    "Triple38Learn61",
+    "Triple38Learn62",
+    "Triple38Learn63",
+    "Triple38Learn64",
+    "Triple38Learn65",
+    "Triple38Learn66",
+    "Triple38Learn67",
+    "Triple38Learn68",
+    "Triple38Learn69",
+    "Triple38Learn70",
+    "Triple38Learn71",
+    "Triple38Learn72",
+    "Triple38Learn73",
+    "Triple38Learn74",
+    "Triple38Learn75",
+    "Triple38Learn76",
+    "Triple38Learn77",
+    "Triple38Learn78",
+    "Triple38Learn79",
+    "Triple38Learn80",
+    "Triple38Learn81",
+    "Triple38Learn82",
+    "Triple38Learn83",
+    "Triple38Learn84",
+    "Triple38Learn85",
+    "Triple38Learn86",
+    "Triple38Learn87",
+    "Triple38Learn88",
+    "Triple38Learn89",
+    "Triple38Learn90",
+    "Triple38Learn91",
+    "Triple38Learn92",
+    "Triple38Learn93",
+    "Triple38Learn94",
+    "Triple38Learn95",
+    "Triple38Learn96",
+    "Triple38Learn97",
+    "Triple38Learn98",
+    "Triple38Learn99",
+    "Triple38Learn100",
+    "Triple38Learn101",
+    "Triple38Learn102",
+    "Triple38Learn103",
+    "Triple38Learn104",
+    "Triple38Learn105",
+    "Triple38Learn106",
+    "Triple38Learn107",
+    "Triple38Learn108",
+    "Triple38Learn109",
+    "Triple38Learn110",
+    "Triple38Learn111",
+    "Triple38Learn112",
+    "Triple38Learn113",
+    "Triple38Learn114",
+    "Triple38Learn115",
+    "Triple38Learn116",
+    "Triple38Learn117",
+    "Triple38Learn118",
+    "Triple38Learn119",
+    "Triple38Learn120",
+    "Triple38Learn121",
+    "Triple38Learn122",
+    "Triple38Learn123",
+    "Triple38Learn124",
+    "Triple38Learn125",
+    "Triple38Learn126",
+    "Triple38Learn127",
+    "Triple38Learn128",
+    "Triple38Learn129",
+    "Triple38Learn130",
+    "Triple38Proof",
+    "Triple38OriginCheck",
+    "Triple38Origin0",
+    "Triple38Origin1",
+    "Triple38Origin2",
+    "Triple38Origin3",
+    "Triple38Origin4",
+    "Triple38Origin5",
+    "Triple38Origin6",
+    "Triple38Origin7",
+    "Triple38Origin8",
+    "Triple38Origin9",
+    "Triple38Origin10",
+    "Triple38Origin11",
+    "Triple38Origin12",
+    "Triple38Origin13",
+    "Triple38Origin14",
+    "Triple38Origin15",
+    "Triple38Origin16",
+    "Triple38Origin17",
+    "Triple38Origin18",
+    "Triple38Origin19",
+    "Triple38Origin20",
+    "Triple38Origin21",
+    "Triple38Origin22",
+    "Triple38Origin23",
+    "Triple38Origin24",
+    "Triple38Origin25",
+    "Triple38Origin26",
+    "Triple38Origin27",
+    "Triple38Origin28",
+    "Triple38Origin29",
+    "Triple38Origin30",
+    "Triple38Origin31",
+    "Triple38Origin32",
+    "Triple38Origin33",
+    "Triple38Origin34",
+    "Triple38Origin35",
+    "Triple38Origins",
+    "Triple38Excluded",
+    "BridgeHigh",
+    "Star38SatDb",
+    "Star38SatProof",
+    "Star38Rules",
+    "Star38SatOrigin",
+    "Star38Model",
+    "Star38Ext",
+    "Star38Host",
+    "Match38SmallDb",
+    "Match38SmallProof",
+    "Subset38Rules",
+    "Match38SmallOrigin"
+  ],
+  "modules": [
+    {
+      "module": "Triple38Rules",
+      "source": "5507ec5caf1df075c5af91eeef07624558b7ea76629765bb5c8c78b2b2c72baf",
+      "object": "54a81fa3907b8fde79229078673a6fdf2ce26db6f32bd7dd73af8e570e5516ec",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Scene",
+      "source": "b406d286ddbead4e64999487c51f21abeaca63cccb67bd61789a79706f3b2458",
+      "object": "6cd851f784021895bd86c04d75b6cd2b056133cce11be1e1502b9d6d584a53c4",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38GraphCore",
+      "source": "c64bb0aa1f06d8949bec084be3fe6242e30ba724a8572f28b88c439887cd7a7c",
+      "object": "29fdc8eeea5e5a851bd41cc424bce17a0cab6846ccfcb7777c7576bc63f596d3",
+      "action": "compiled",
+      "seconds": 11.68
+    },
+    {
+      "module": "Triple38Db0",
+      "source": "7de20f2c97e6dfabadb025212e9279b301c84e8e9606467a7ef5a07fd9cadb42",
+      "object": "b7d69222b89ed00d0e8d936b49a5ae99510140d6f8be16dc545c9fda7ce078a1",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db1",
+      "source": "fc00a60e06d375c97f1b133b8f57e8ed81cdb44029a7c1ee77e05c4750a97b39",
+      "object": "5350aa54c38235f10df2cc7c1516d4a54572e7f70659b4250f4121c199e6b667",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db2",
+      "source": "8daca0d3d8bc3ff90650d393662bb332360b6653c4c76c3bb207868fc19f5dea",
+      "object": "019dd86e6ff4a2b7de91c25e79a539f3ebc9c98c5e869ef31b03a68d613ca231",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db3",
+      "source": "5e8b5cbed3e465c3c7d9112e995d917befdd4a56da6087ad759f285ff39ca4e1",
+      "object": "13e82e3d0f5d266b230d1c093af81755958073c7971edc1ff39c0c8a26c1548c",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db4",
+      "source": "07135d54c9fcfe2432701d4e592b7d4cba8bf2ea4a758b307a0527e8a54582cf",
+      "object": "ad380498e7b0a089b41989b0ecb6571915b193e7a1db40b17d7e66bf5e92e719",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db5",
+      "source": "1c15a4345ba48db7b409fba82f165c5644c58a0339f2a7e33cf617711087ffff",
+      "object": "76d00c3f154812c7a0cf69619f1e6d2efa985f039789005d45cde518b16a4d07",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db6",
+      "source": "ecfdd4cc77c85b73fffe37b5d21dbde53c444b5ed0bbb4098b7f28732bf675af",
+      "object": "4fd603308f575f3d8614e5dea9f8fefa3fc4c5e182efb7bf4ef2c05fe462a683",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db7",
+      "source": "11e89e23e7c42091474e89e8fcac74514d6f6cb86c517c55c202ce2a24757fd6",
+      "object": "5800fbc6dd803e73af6bc3be89d2807681d8ac1f57da521159698e380a24e9b4",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db8",
+      "source": "795cefeef906e876c6914c1eeeaba2bdb2a0eeb246b798ca2b51a3883915b17a",
+      "object": "d0b498ce984733b05e09a7c9b4c2f8392663adf4c2a2429e5b47fd36daae024a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db9",
+      "source": "24a020601d92f3b3c3f8d530d14fd34de2f6a8282b4f4fae2c2e801de6654d0f",
+      "object": "906fbb7c9506400ebf811f2bacbb6b2b1a3259ea23d9ca0fb649531344965ce2",
+      "action": "reused",
+      "seconds": 0.01
+    },
+    {
+      "module": "Triple38Db10",
+      "source": "b98e36ab32e9615cf30355a3e84d04fe2c6a41a9722607d340374d036117c6b9",
+      "object": "5605efff0835ae5f6f7aa8ed5b398ef15dc4a850d7d5316274efe30311ebe7c8",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db11",
+      "source": "47bfc15559f8e4021a4c080ce077f31fe9dec2dcf1c3832a77160f410218f676",
+      "object": "726ddda31515a0ab66b81cbba001e4db2e122572964a885d62ff8d2d2f2e2e15",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db12",
+      "source": "8613c4345fbac45355fa5dea9ed826e2b5a1be0e4e9fe0bca2804813006fbc75",
+      "object": "8a710854f70556141fc6c66df68f07bdd4dbaef8c93bcc620149e70d84add3b4",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db13",
+      "source": "224a67b1cbc9f8a1c82d85eba45307310200931305bcba6c78b2614cbbb01600",
+      "object": "17be1fc4f6f51b2cd027976a79e79eda21cf5c50b16a5a8ab2ae69103da0abd4",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db14",
+      "source": "29d4f4abf62eebb172516aa7867c8165a151d02a9b594742d9714ff103488365",
+      "object": "45c0ecfafd87a0bfdd2c69e453657dfde7f435c3df431ec9ecf4abc7a90aa221",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db15",
+      "source": "f1a98313aa738ccc7d470da10c33dc45a6382f7f12d37c84c31e198698d33b76",
+      "object": "87ef13b9025da530d3530cc246b29fd764b18976271363c5146e97e07e01fb13",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db16",
+      "source": "43febe606847e521e809fcd56b4836cfb714d4634f773837fe91ef0421aaa0bc",
+      "object": "ffc907dee23910d0912224ee55cf46e074d8c87781d6c0fdec7f6e27d61261ff",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db17",
+      "source": "45e73c8ae09715308781ace587c53408f1ba7181c2a1623dcdc89a62908cffc9",
+      "object": "07fc3c38547e339af1c835c5cc41176d3a5e591505f0373238104fb360f31b8a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db18",
+      "source": "c9e5016375240c51b90c0d8094950460f23624a1372cb6d2849da9c9ccd5f43f",
+      "object": "1130198fab285e7ba0edd4901bd0b869e0b251b911b117f1aa502378a4238f31",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db19",
+      "source": "17a824a658b485dc83df7525c0a10aa1fa41cab35fefbbb7e1d0fcfee989cf3d",
+      "object": "27e72771928cb2b65278c98f00770eff39b1d2ff717196aaceb6af109d40253b",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db20",
+      "source": "578a9957cfb6e61f09325ed3deb729834b5b76a21344ee2fd8b83b6f06178f52",
+      "object": "13278072260a529af1f75b699568e90060dab3b96a8908a1015e0e22b8b529b6",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db21",
+      "source": "f7ca4cdb4a81a164215b3bc5da59e85914695914c4802480824d8c8fa5a79134",
+      "object": "71cf7a913ba0ea20fecb6bbda40a619bcf81a872ec487b719bc4db104ebbcb2b",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db22",
+      "source": "e93ebbb672efab08cd4a461aef66ee8c5ca7c8f661d30e8e92052a27de4c6eda",
+      "object": "7891b4be7e00585d6ae07462a10ac2afef0a832b8b91c48b466410dd82b5deb9",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db23",
+      "source": "d3ed48546705686350a21320bc0ea97a84469cb3cbeba04c0ec6a0c587c3dee1",
+      "object": "d20803a1c00bf9fa2824ae2eceabd659dcdd3ffe5710b4182807acf0cd9604bc",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db24",
+      "source": "90a3a1380d1b6c70dee29f0a5172178cc773144a359604781196a77b860446c9",
+      "object": "b7160d2471dc37a2efcd719080c1bd4bbd750e962a2f869d25c956447a0838d2",
+      "action": "reused",
+      "seconds": 0.01
+    },
+    {
+      "module": "Triple38Db25",
+      "source": "07929be30f690db7c39956350aa908b44a48ac1243b18b34e912d75aeeda7a54",
+      "object": "ae8bb50e482b10a16e6762d3a690e82e8b44c727c143cf2932b02be7135efd53",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db26",
+      "source": "20b5ffad4ea16a6b35f54028e0facec58d868d08eda30123af203ba667636cd4",
+      "object": "a5136c6651f14a619584414f5212595334173bcc743507942a9a6448e0772506",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db27",
+      "source": "761d06bc246c13ee17bde045c86abfbdac6fd7c0df3797fd19134ab712d3afa8",
+      "object": "2fcec205e8b3736fb58f72acb2583bfd36d81a54b78e3bab91865d4650472541",
+      "action": "reused",
+      "seconds": 0.02
+    },
+    {
+      "module": "Triple38Db28",
+      "source": "80cef374e2a7d55147703f7073f182058ba452f3ff951b697ee69fed68c6e40d",
+      "object": "e9ea991a96cfe2a69fc766de420ea99b8f78a091e2db2c9387ad14891eaab414",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db29",
+      "source": "3af6ecf30cf819cbed1d11cceccdba48274c0a7c6fcc8687e4683f5b61213462",
+      "object": "577119801fa3f8d54d748091c266fadf799b40254c3bcfdd386d142a0fc162be",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db30",
+      "source": "e47462cddbe6c9830dd2bb36e6afeea62be52dfdfccfaabdd71b8c3c5151b3c7",
+      "object": "2c7969b5c1cf882fd9722fc9b8ffc1f3ef6ca09cabbb644bea5e3e24c27885cb",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db31",
+      "source": "35b6c9419e6e88603fc10ae58bb79921247b7332031f9fddcda7d85d14e83d4a",
+      "object": "f112ae2967ac6cd573dec5f3a45425c98bef3e03fd9fca488c31be07636de84a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db32",
+      "source": "d29c3072ef91135dc554407d094d5b81594442a1031c5679d3237c80aaba0f8b",
+      "object": "55b51509d0d0210d47b51c6d994426962833096d1282b1d8072fa7ee1785bbd5",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db33",
+      "source": "bff330c8e1563f15a5809675e7bbfdd70b408732b519e3d0d88f6085b6cc6604",
+      "object": "2beecc7b09201f5e31e2b21cd6aa3e1ff39fe026804a091154085fe597867b7a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db34",
+      "source": "482b55d4dd1ae5a075e9310a72669a835af649590a41caa0e549f77e41f69345",
+      "object": "d3ae16c31b22012bac7a75a868f9082b0ab5912ddb1582b33853984e434fac44",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db35",
+      "source": "454b4c1f42ff8d9eb909253d511d431fc7a20d66c566444404eb66a06fa1d6cb",
+      "object": "881b0834eae5d8dcd5faa3323203b58f22d41d13907860079388a45d2d220c04",
+      "action": "reused",
+      "seconds": 0.01
+    },
+    {
+      "module": "Triple38Db36",
+      "source": "793049d8da86c33f08c8355464eec29f8c30c75fba9a8226b7d01b6f488c41a4",
+      "object": "8edd8c21e20482186a6a3e9376d19d56d52b4630397a048de1ddaa0e147165d9",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db37",
+      "source": "6cccaa62c1f639c7c0479e79b819e562d072ed74321a4d494950737031e76d4a",
+      "object": "4245ae9a2a1c6232de91d190152879cb58b1a9a2d3a55e3da6430a8b0ce9a053",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db38",
+      "source": "3c2228e29b4881903fc1ec0f384925f279c5773527235d6bf88abd8823e82066",
+      "object": "91e596c3417a43d76dffeea47a171dde9aa28e97247fe75b52d056fefc56264d",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db39",
+      "source": "e9a4304011c38cc0792b4903eb4015ef155c22f1b1546974acb56622cdb6890a",
+      "object": "a51537cd66d5f0a77eb22f91d2d02c9b0c57792e22c83e18a8f0453251620ef5",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Db",
+      "source": "e7cc2aaa7489597168c3f60ad7347e787d416e3884803d3f8a8136f2dea4a2e6",
+      "object": "d7fee390d6e8968fda35d93d3c837fcc3d80cdc9bff9a42747e902e4e2ebb169",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn0",
+      "source": "1cceda531ae8eb13c458d17a61a74cc6481557d2bd8ffa96e9e34625be6a17f4",
+      "object": "3959e1244848468c29569009c8f34f5dc3be32b4e84b7040f2b52e6f64b6993e",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn1",
+      "source": "cc674990e1d54cf47abe9fc3b70aeb9fc7906a28aebe3c6f4e526a672e22355b",
+      "object": "c891839c5f976f3cccc6b513d6c58ff0d0242c788f45493c8757344cc14713d9",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn2",
+      "source": "462c83ec742c03d50abe7df81ccfddd371282b98d4ceee430d3f576bead298b1",
+      "object": "0ff245315f277d0fcbf0980966fb9ce1ab22400de7e0a96cbc918223ff60e0b2",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn3",
+      "source": "302e08a341b2f758c68cdb19d86c96b36e5f452748970bf9ca99a605fb2159be",
+      "object": "f65ef9b7af98a22efe36bac918ae1282c8f1eb730a8a1f225edce89a56789d3d",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn4",
+      "source": "1088f094133451dadbae130ccd504c4ab9d19876576003f7b21d04fe60715b42",
+      "object": "7fd4d4a6ad69c8a15de8cdb4aa27920e128c4e85eb9e61c9fbfdcbd2d114c9c9",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn5",
+      "source": "a2ab80eb8afa1cc967b26e61955fc6532283ed46c5c005bcbe764d13f658032a",
+      "object": "bebb6183fad29d7a07e5d47a6bdb31fc8813ade2c4bfc0db9d3220766c35883f",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn6",
+      "source": "2d463e3600dad8cc11871d6f5cc97544ec128bcac62c9129feaa5f9599df3ca1",
+      "object": "da878c76a7d7b27086eb61d8de9c535f8be70cd8de333db748287f53747fcd83",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn7",
+      "source": "7dc1efd425d50a8d34be3a03afa09ae50df985cd648d7a77a78f36e3ca3ec60e",
+      "object": "9d1118a626621bc49bb91615bf660f9ddbc4ffea6d96e1e2f9ee42efd4aac9ce",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn8",
+      "source": "acc2d5c0f2ba34a8c14e29f552903727d5220dcbec690939b5eab5ccac9165bb",
+      "object": "f6a21bc83d5c249f9c18a44f5df68bfd7f34acf18f2bb39983a7adc29f992ea9",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn9",
+      "source": "6b00fedf750b718cdbeb722f215aa3915129a2fe43790d1fdbf0ff31a12f10d3",
+      "object": "2615a14e8404f39736ae14e1407a661b5bf30cf4c2b65eedf52adee1a420ee6a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn10",
+      "source": "cea730688264d24b71ba99d17fe4aa067e88cacf573adb26c649a2d67de7df1c",
+      "object": "1272b7a5ac60ed6b71659f4bc902c3fc4eaaaa9471030dc615e879c02ea28a2f",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn11",
+      "source": "c96488ddbf51d7208fe802302f58890e477193a6b98fc602aee62ea6c8a6bb7c",
+      "object": "bc9a4e7c4b998479e5356b9a1fb4f81d675ed6c693ce192b21fdf38105372174",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn12",
+      "source": "dc03a7165a9063f3da2cfb9679bcfbe95326e1e82fd4048d7250a2cf8dfec542",
+      "object": "091ea6a818ea4ec6510f9f31c16835be06e1ade72ae979c60d9234dfb36fb3a4",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn13",
+      "source": "7b2043395133ab6d93fc1af91b7455bc2ca4ee916a128fd26acf3673e659d127",
+      "object": "8ecc39a1ef229f0cfb17a5e962fd3d301e3c5c4f556a8c5913fd09ab6a8d4b8d",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn14",
+      "source": "ea653ca992f4c79349195c102407413a80ffee3202e10641b065f4fb13a4c669",
+      "object": "c9c28f727b57bc9d6f176be9171445928f90d5a058129d1556ad5ec6bef520df",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn15",
+      "source": "97aee9f00ed290755e9bff82be9cd3cf435d6f5b88c21548fea66e59b2c93dbc",
+      "object": "af3a5a29fd1c61c08b102a74b92f57b4225dd207374d48b05cd15c7af6feeeb4",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn16",
+      "source": "800f6c461ceb29ccbe60eb8f355947b6ab5d2b305772ac833d8466116fc28a3e",
+      "object": "e73603eca0badc874e10bf523fd4b653abd621d9a30d065e8bb253c6cd8ff758",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn17",
+      "source": "918c416068ad3d48100651ffae1d9c31f52e33213a2fdcc1574930d2eb49388f",
+      "object": "ae0b30916acc590f4e62e349c6db76e9d7870f81d2ff76306c519978390c21fc",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn18",
+      "source": "6c19b0556851b709cd7ef65a0418cb961e5d24f10f7c36a1cac5f080f1d84579",
+      "object": "4a99a2ea7c28078a922ed0b30ec4e31df9a011ecc0464ee54d71d599cd7c0f2b",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn19",
+      "source": "f832d1db2188db4fdf08509f1c58718165771d1716e87164329cf833279d27ef",
+      "object": "40aaa233abc628b68f4b2a4baa88009eea58e3f1b6c17daa81212e400a137383",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn20",
+      "source": "5c07aeb2ad0c165120e8527f5aabf8e494f219c4240f23c5188172552dac3ff7",
+      "object": "2d394d96e64aa2d0beb1eccfd0abbbe3cb43d7de8df94655e77d59dcfde0b132",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn21",
+      "source": "4f50932d0e8902cd2e233beb6639c012cf7ae840253b3bd9a04947b11edaba2e",
+      "object": "f8a38047aa2a84ef17bfe3bebddbd39e66300031b8848536ac3ceb90480eef47",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn22",
+      "source": "4900fdfc2f724090aaaa760bfa33364582a603336ffcaf3ef41e88e988c21d93",
+      "object": "ec459678599edcaa17501f5540791d11b081a0612b05dc279b6563899dbac7e0",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn23",
+      "source": "c874ed565d4816e7da95680bcff3d4dd670cd2cfe0d9082b881a88919873b2a3",
+      "object": "b921cb2374458d08848a430041b4a39843637de8463e94a1d127c82140217827",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn24",
+      "source": "228980601a62aae867e395e9f252731f3c4345e0a1932c7f94aa981b6c12c197",
+      "object": "906ac0e41aedaf940140a931483d793c9cfd9e141f110c6ee00a7bc34e9fb6a4",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn25",
+      "source": "4e123c67f19d43d0976f2d7f8a2bb47652ec0e33e0a185690824f782721662ed",
+      "object": "6f4d0368fa3c9677f916feb410264501fd0a48ccab7c423f1c72abe0eb2ddb2c",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn26",
+      "source": "5d3c0fdfda29b7a313f70a311d6bbe872ea1a8c49cdafa2742b6117a7fe4de88",
+      "object": "26531af795c105b95bac55dc2c8b5943474a9a8e964e2a29a28501e9c2137bf2",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn27",
+      "source": "0a831bb3745e5c5f614999fc38b081021f260a3cd50334b37d6dd4ca5df74fc2",
+      "object": "0d4075f8b541437b658d45be253c4ebb2af276c3a8bfe71fc73bbfb4709b215d",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn28",
+      "source": "45e4827ed13be1a262e18d7d5568320c57909e2a6f4141129e843c0717682502",
+      "object": "5bfd907436d1d204443950be2ee358aa0ad1e525e4860e54b905ba39d2dea267",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn29",
+      "source": "ba6c27149eba624e6e8de1eda4d8636b8884b40e03c10c1d6fd8fbce2da7e16a",
+      "object": "1ff6f7b52f3224e2331779e608cc89bda872b32de3fc9380f9b5f61e4547d5a7",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn30",
+      "source": "75ef4751d8eb71fff961bea21eaf78cbd53f264c870dea1a259d7655da5dd217",
+      "object": "d1e179a7b1ce8a4aea8902ca8ba8ed98e5738ef30fb70c9e383004165ec309d7",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn31",
+      "source": "61d406f317bdc18dc948dd8494c40b0505082422266adfab313b754206a96615",
+      "object": "e49d9ee73f262b3a891c074c24452c7f81ce608118e334a1f631c0346fe8a959",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn32",
+      "source": "0a0d369889a9c7d683422512e8598700f078fd164ea49e059bfd044c9b101703",
+      "object": "536759d8a9cbd9d87150e983d1a6e2acab6e7f9e65c40348f10ce59bed8ef6fd",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn33",
+      "source": "541deae1472a89dc1c9c166f671d42bde7cf90f6c956cca9cba3a567cc6b4a8f",
+      "object": "fe6e8a06733e48f284bb635f03a99656d101e42b5d8aeffd89de9bb229684a7d",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn34",
+      "source": "5ff4ee949c87cd1a39c69f4e688404c312ba1b38b1c159f59b4a3c0f3d982ceb",
+      "object": "60368e306f30a81ed8d5a2b7e49043007dde1eb077d37c20f66fc42584ba14ab",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn35",
+      "source": "479bb47715c95cc8c451ca6e7c28a9160c764f029b77303000504ff2fecb05ff",
+      "object": "fc095bfb3605938c227d751d2c1128b52c38c7bb5055af3ba2f3d269de17dfa9",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn36",
+      "source": "c54ff9bbbef001315de0889c595c41b87a4955e7679e7a559524b0942aa52380",
+      "object": "e2ffbd44962383bf1486914e86e7193c34df0155ef589c227977ec9a9ecba9be",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn37",
+      "source": "7463e8824cd9e22158df3132cb005698151e47d0d8dbb2a1327e9ed32c7511d0",
+      "object": "e4ce41d0292d1612576fd90a92cfe4ba234bc090035accf1db5b365f3560680c",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn38",
+      "source": "c1e1f28f82f7cfa489102dc7957b96d3f67a40a4ffe3d0b2207416a25e9b329d",
+      "object": "ea4074dbdbba6adf3aedfacc6b3ef9e840481483a1dfd49a887804b65bddadf6",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn39",
+      "source": "cdc867406505c2e311d53909fbd623c3228b47586aebb292c86fe9d6c76a9517",
+      "object": "e3e35e1ef02c07827990b6e28b62a33553429a3556ca0e2658728b07183421de",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn40",
+      "source": "394238b68f848f1129b6f0ba0fb7926b5d1fac1b28ef6d70441b882f8c63440b",
+      "object": "27f7838d1c40e610f30d43e82d01e3e12b6e417af0d4e4aad30e9ab201d648cf",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn41",
+      "source": "c5e00073b4420f97c1225a64aee13f8164b7025b7bd4c3be8bcdb12f638c6fa4",
+      "object": "b80e047545caee965dbc89ab6f853e82943bfeb096ae2cf163b8727605f4722a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn42",
+      "source": "529fcfdaf3a74c61b18fcfd9a336aa6456451ad2d93431f93947ff263163656d",
+      "object": "47d2d76f49d86f84cfbf601fad8292648ad93eeab3e7f0f747a1fb2d989238ac",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn43",
+      "source": "26d21ddc8e6f34836cdd6d4d9a50282de169e179dbe21570e9ff7e9c7910259a",
+      "object": "78d922e9ba2050fb326f9052b2cadb41198df976de11345d9156734822442287",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn44",
+      "source": "f48d9a5da71620b0a19a66e5559151dbb35b6ded20f75f93bb8058633102980d",
+      "object": "006955b2cc21da01fdf233cdba5d90aa4a8df8a2e944210f5c85b2bbcba9a5c8",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn45",
+      "source": "02cdb23fc349be8b5e9a78b19f23edc77a5d0e96a67f5eb851815acd79b33a7d",
+      "object": "1273d6c8d13942ad428ef34f67daee97db8f989b993acffb98bc021ad11cfeea",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn46",
+      "source": "6f5d5219f1a0dd074c3cff24fdc5f27b7bec6dc49b22c3c4e75fd41b4d88a74e",
+      "object": "3d58d8345ae473d0e43bd8926c9709cb6d77f9257f5abe75a44d74ec775701fa",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn47",
+      "source": "4bdd454e988fa52268d70459b15bc0f796e5d5fa659aa63520a86504b477d4b7",
+      "object": "e8e092587674de0c273e5718b0c31979334329accced68699dc17d4461d1ce94",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn48",
+      "source": "fd224d985860f8d0eb54efafc45058fdc48c6112d39a5949957fdf8017da253b",
+      "object": "b15245014e5d9dc479520f2372f4373e62326d8a2df0e924643f04a85b8f85f3",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn49",
+      "source": "8cfea475748c22fa476329b9c86eb1d10f6b8e0e060b4101a63bf54423dce073",
+      "object": "6de11b0a4a3198964bcbc5c65877fb6cd6f0268b7d4df12725d73d7e7132341a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn50",
+      "source": "798688e1116fec1ef39edec82bb1690b9e3c9336c77f9621bebd723e671dc025",
+      "object": "632496eb519200a0d698b5c2f190e4faa0c7aa5ed55d88ed1fdce7327c2bc0ae",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn51",
+      "source": "9d24b0947f7cbdfca3f410a939f039d68a9abd784b0562062e5f7fa537c4308f",
+      "object": "6e1eeb503f90243f4f0d117482296132dbf8b49b3c90ecbeb94b226df15efa7b",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn52",
+      "source": "62d37391d3e4414ab0969f122f82e2fee5d00704d6a897125a5f5211591eaeda",
+      "object": "8c9b8009bb0341a8919f805180998e2625f2f89e281c577cc8835e24d5e294f4",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn53",
+      "source": "a2ed47bf7b56cdfa45d0dfaf3e949064c784cff40288bca169f30ab1203abaa1",
+      "object": "dd89028fa403799f47dca44e2e379fac132608063eace5dfb79d1ad377c122b9",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn54",
+      "source": "3456895670634d1b42c724fed0776d7f2cb7a03ee7f0218e39b40349e4d5bd73",
+      "object": "14af4df2e7d2bb78393abcd9536e586d9ecf295530f5de302bc3dd89fe4f6747",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn55",
+      "source": "85276b0dfb5bf750a6ebba4792ae5145b5d65b97ced365f95821b3c8b527833b",
+      "object": "bf6bf4f9b01b4e4caaa68023cfc053b5777286fae8600a4cad52ba01e4a54ec3",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn56",
+      "source": "74074f80a1361c24024b8a74e86c4923c04c52d67fd3304c110e0c3aefeb9304",
+      "object": "fef30e933978e3596432161f377d5d8b37038a0b5f01562fba7d6a7dd9ece292",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn57",
+      "source": "071ddf836257962dac79bc55abc94a555d6811ed75aa1fa7733d1f1f60e04da3",
+      "object": "c184b79d7fcc26bedf6d3f2ac75cd882de1dc6ee1e284a324817aca9f6594475",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn58",
+      "source": "33ca262def2e4c88c34cd797c9c0ef9595124d65e4a773c3242d487905fa6ccc",
+      "object": "78fc9e298ad321441df6846a3a7b134a3b0fe4394121ae0f41475c5d7a1219fd",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn59",
+      "source": "8e69e43b2682a4b2515fb020d50cdb007ae015570aeabb6cdbc74ecd5ace6457",
+      "object": "a5b9b90732989a5fdc7b60205eac9bc5ff96c9452c74a608e7bf7f1b900aaf20",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn60",
+      "source": "1497cfb9b434dab00f79f82edaa28127f94c1e1449925d43d0030fb173b7fe04",
+      "object": "1edfbbb14075aaa37d63543f92cf6c00c23da5e2dd15d41963d06eb3d12570c1",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn61",
+      "source": "ee5463c8920c6822d6aab50dca35b2c39bf55e4f20afabaaa8237fcd2316330e",
+      "object": "6d1f563001b5e574c8719a58762cd6fdfb5fe2925971f487a4c90210b910745d",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn62",
+      "source": "4cba99533ea824becf3172619052350b99414f1fad0011ec0137817359f7a7ad",
+      "object": "555494bb7b6f234dabb52962bbfa47e4fefbf70fbfc1f735e86343a5adf225ca",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn63",
+      "source": "fd1993a704fbe9886809024fa28b74880576f16335a879063e300f0789ad5876",
+      "object": "37fb6a51b73cc27a2f4c0078de62716efa50950204da18a7c7f2739023edac41",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn64",
+      "source": "c8c2444ec01a8646b543b1e4f6b2e061551342133858294882a175e5111b2bb8",
+      "object": "87927407329533ef421b44d1fa6094c2f0ceb14ca0568ab8e7f87f9e2bc317ed",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn65",
+      "source": "370759977be79f5792a20aa75fcf3f32b96ba248608ebeeb730433ee410f94aa",
+      "object": "66da617e1f425a0e2b5f0a3da35fd4a29e7199a2ec865ef28bfdb8c8ca96e4d6",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn66",
+      "source": "dc9c70f9145a83c92380c62032388d8ff22479c5bfcf47f514d507e62ca92085",
+      "object": "7e10d1198f7a90e2c0d8de468e0b5c5a44404f37c36a832dadc384742a7fd3f4",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn67",
+      "source": "0c88e651d234a691a417f7ceb98e7dc2c6b1e12baacf56ee5b4c5ff209401d2f",
+      "object": "9b605275ea05e43301d8eb459242a3c1dc058327a3de46df503b03bc5a5da427",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn68",
+      "source": "aeadd2016f76cbe836946902e820bbbabd541be64c580d08e8f474e4551c4f62",
+      "object": "34690ffd13f12f4cb86c4b4ded606c0c9b848ba674b58139763c8805351f58f7",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn69",
+      "source": "6a6811f67aca05b9dd4f9005b03f37236a99b0d322d409cffb399dffe2919c64",
+      "object": "e32fe947dca5ea39fc0f7c7ab59be53e1d71e31d3797f8b6b640cd50e7467bc8",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn70",
+      "source": "41c641f38d9cf97462147e1e029451e812fc99f8dbe9575a7f5132a7eb7b6263",
+      "object": "02f6aaca154068025a288ad580446a3cb3bbe68f8c05864a11a0ad3ecee90fc6",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn71",
+      "source": "38acd29e02562fdd9df430972bfe72078fae454ce476879b365f2d1e29177c34",
+      "object": "86ba3ac3e048dd0bdfe15c93d274df10f8874535fccdc7836c5b28d48c6810df",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn72",
+      "source": "bff97670cdc6a68c0059042faf3e31d6e9feb36e6c82bbc85be0aebc51f91ebd",
+      "object": "935e5c66de345a053bdd2ec6038bab8ae1bce5b30b99699e72a91bc2d4d969f8",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn73",
+      "source": "3b029d1bea5d8fd27db9b4d67a8863bde84f680839133b76ac8e804c9c2d8786",
+      "object": "ef67d9ac195927e24bcde315d77e4dd93e776c451bf1ab39565b6668ac782c73",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn74",
+      "source": "fc29c2e10a76527c541cfc445b4d9c3c9c4d87cebb8413a032522d99dfcf2f72",
+      "object": "26222dd8dd98715e43cad5505dc9a68effc1402e0154feac906a26e8ca1ba11a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn75",
+      "source": "de0826b4c56c8fe2043ae844ca0d6b407058a7eae1273601ddbf2a70b0e7739b",
+      "object": "95582383f1916c272d66686e204c670ae481fb40316a92dd0a3490f60d391dfd",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn76",
+      "source": "5960804fb3078b7c6c43c8f3b09a30612638760ce554e1db8c3b1cf0069989a6",
+      "object": "638980df29eda0708fa80679a514ebf876fe0451e8390470c0f8f584fc99fa4b",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn77",
+      "source": "ec8c9f3b03198d3b353f23450f4cc6c37fd0eb1b617afe636d4a285eddaae2f9",
+      "object": "b83d25c4b059841c5d44ca3d641e4ae0d0c533a554316da3d8d774944724468b",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn78",
+      "source": "63e95f2a71c15e1fe50119ca8cc6d30764ef9717947fc58304bfc610338bd362",
+      "object": "0b6a97da830f64bb3a0366f6a8307dadfb6a9c48a732769420c6ebe1e3f5b4a3",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn79",
+      "source": "481e72918945dec46bdcf668fd41401677a5c8eee377400b61f10e5e6bd8481c",
+      "object": "9bdbe58d2ff7e85d8c9acc1c0020b53d142a3492e6a5853ea64d7fff35281ea5",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn80",
+      "source": "7f49fb5bb5ccf20875d94888e1c9a3058f134daf4363534f1eed4290a842ee78",
+      "object": "3b7820789ceea74216548629581a6249419b4669328c9dcaa3ccc560ffc2bb5a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn81",
+      "source": "a5744aae4b3f81a9c42be4c07a45d40c6168e484e8543411723c5fa6526d5cd8",
+      "object": "7470e8c53c0ae8baed17096bb0c8cf1d8046d2a7502e73e3c208fcf8ce476bbb",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn82",
+      "source": "8e488a4874d7c2888807e7d3191f4f5a7ddd801f860d5749e4746872a8d67170",
+      "object": "ea6d306a48bf02bd50815def533d77e9f960d0fe62dbbc335fb68b9350341d4c",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn83",
+      "source": "da2d7b7be2d1b42ae4c6937693ad87f4dbec8ed3505b4e1a6a3f3ac3a12cf893",
+      "object": "218e1132f9cf5fdfb87e41353e6dc7b1e33713b26808ac7091ef1ec1a6aa79c6",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn84",
+      "source": "bafe40effa11f86aa179dec8789e905dff0e3f404e05bd8006b02bbdb0cbf841",
+      "object": "8f919f614a0fffb9699032d8ac60eee43180008e649687c55f58c7d9ba5a02c9",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn85",
+      "source": "1b11dfcb2803e99a2d19af6a9f33e961e3172fa463dc7b93a18ce96c2427db2a",
+      "object": "ba81a4f719f6e3a868f1e08618212ba90b12603718cb44fb9aa411546e9fadcf",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn86",
+      "source": "04205c5ed080d7c247b46d31ded89582c42558ba267c31476d85b8fbb60580d9",
+      "object": "9d7efea8e3783aa8277c4883a0cfda66bc3b7ee86f86f708b7c08d7b3dd9097e",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn87",
+      "source": "4132e7085e07091740a625633c17d102978ede57a35a93fbd0afdaa4a2e698ec",
+      "object": "2f33738bc40a07e0c16f259178fb9eb251a287353785cb95fcd74427dc653db5",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn88",
+      "source": "2c90b36946c0040f519bd34a41f5d74fdc8ade1881d3ecaa605d7f9781907c81",
+      "object": "6d23ca52c4dbb4826801a2a9b725e7058430c474539d406e32b8ddbba82940e0",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn89",
+      "source": "a0bbb1bdff7f61f57ad02a6285bb62d14a48b378b33ac4ba8d0d45349720cb61",
+      "object": "56c60e606c86637971f77e3ca509a14b51becb0b4b04b23ed45e5a487cf21ea6",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn90",
+      "source": "dec8d5fff4f01638aa71ffd836a54a33568bff25380bcc49d91816c659798572",
+      "object": "4cae53bff3bf561c0d8777904568f7a221d90d16632d0acb109c02207ee3f03d",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn91",
+      "source": "1a73d63c18d88bd8eacc67e288189e3bf4ce7e3e9b88387bd3e02b4ac30d3da5",
+      "object": "ec3ac0eca03ef74205a99d56dc9f1d79dad4a3ab35b625ae11bdf1c76938e76b",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn92",
+      "source": "1d8ec9079e38c0770bb3dc1c869bae2d0663104b07e83ed4cd1ca6056fcbf50d",
+      "object": "e8bd7e7d4b3990150e720a9c5b2d10928b682033b4901fd47d863c5c01ba16cd",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn93",
+      "source": "fcaa4fabbb95dfb8178ab8df5c503a54bbba8a9fd3f9f1f0c1a13260baf4acb2",
+      "object": "626ae2b8693e5aa746069dbd1ab447519815d697720b8dca923e21838ce07c97",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn94",
+      "source": "8984562a4c6b4ec8e0e99ca59c66f054436276cdd1e74354e96796cf431f478e",
+      "object": "b413390be91f3bb893a09d8d93934959c252b2024ff9337bdc5852cbe2c5065f",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn95",
+      "source": "b256dcc3004f641af4b99e399119dc652b355acf0c54c221e9475133fe547398",
+      "object": "25e2dae65eff88fde31af7f06a54238846c24c2970d25430aea0cdc2f0aac8d2",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn96",
+      "source": "784c94d3cbba40d2f6c96f2753f0ebd5eb5ae24e874f22424babf00f0c764ae5",
+      "object": "946e0643fc0881f56acb14853ab7a9b94479f59c182d91f98913ddc25d65c5ee",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn97",
+      "source": "13dfcc32fa9afa76b20a667f5e2360a87f64c390a431d74dec6384f97748fccd",
+      "object": "0090ee3e8ef50cbed12f9da8accb77682622a0b338868e1a8670ca0cd9672e5a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn98",
+      "source": "1511d58c38108504c63a0c3f664e7af8c47457203baf490ef490f402a61605c4",
+      "object": "1b50961e8a71ab3de44cc29d5e54e799fef8aa3a924ef3e877e71fd449db4574",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn99",
+      "source": "74d80223f9efcb335e487b9b454e55c6a185afedfe760a70c274a3b3b3688b25",
+      "object": "ae900da5ff33c421a9a88854204c249426a7b73df02688e3d4127b3b6f440f9a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn100",
+      "source": "ce66cc00a88976bb07b8296a2176db100320d32827211b940e08b8d2d087deae",
+      "object": "2982c4427eaf67b8bf895e21c6ca32bf337db59c72ecb78be1ff3406cdfdf8fe",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn101",
+      "source": "e35c19b4ed246fe6299359da97648345751d839c8f0d940240916a244c5cf2ac",
+      "object": "2ca33b6db941678d5e332f3caff3fcfeb2673cc15c11aa027dccec3c2666598f",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn102",
+      "source": "d22eeaf52f0c9b455f06f5ce75257585220f9f1a8204af64a1e1b63c783a9b2d",
+      "object": "b64357c2381cbccae2b3558a1301db0c660e06b44b6ca9ece93b6b8459393b1d",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn103",
+      "source": "f96aae71d377b04c709e593f33f3939bb9d4b51e0b49f60ae1aed304383f717e",
+      "object": "66c76efca78b92f716dd04160f88b5e8a131cb0dd5cdec50c8f63ea8d7cb14ac",
+      "action": "reused",
+      "seconds": 0.02
+    },
+    {
+      "module": "Triple38Learn104",
+      "source": "a927a5b36c224e7da6fe12b5daea4213b6df98ae1ec69e5c2a90c6eaa65ee0cb",
+      "object": "b758cc044ef2f3e807b86f36f94142bbbe3b68c354ef5e152472a11e4326b76c",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn105",
+      "source": "777368d4335cd43979033a7831d8e1ff9576c620bf98de13eeb3c3073ac0f489",
+      "object": "792b341bb42787b236a846a0a3fa253781fd1467ff3f51972852510ee3cea23c",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn106",
+      "source": "794b8983ede4cbcb0875cb6ee8f736bbd06be83680e3cbae735ab511abbfdc5e",
+      "object": "fc993c7fbbfbadf4e99ff65bafbb4ccbbd32674f4ce4e2973266bf9f1511ec27",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn107",
+      "source": "4333efba8876935e9d8e04dc63daf24ddceb5c638baff87d0fb7373b7736d30b",
+      "object": "4362ed3722aaca4bb86ea7f76855baae81748f7bb0c8bcc1eb09b05584c3c4ad",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn108",
+      "source": "e85dddf28987de9a0e80a8c2e12e651b5023d2d1870d166a559e30491d03a5f5",
+      "object": "64c765ba96d6d521cbe4f2b59fda6bbb9252c7230b24dc992703506830f395f7",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn109",
+      "source": "ed7953897bc3f2edd631d56df450023102d5032cc051b9a108eee87a5ebe384c",
+      "object": "8bf27774b197578494f8977bdd036e006dd46129602bd2c63b0a929773086b2a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn110",
+      "source": "734446fe37f3378f0df85dd6c4c143b343dad5cede562a689f6617024b11727d",
+      "object": "cf6e57f28cb43f6e1d5fd2785f799c65d85d22193f7d5caab1d38a42690f2c64",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn111",
+      "source": "2e7baf8aad52ce5cc8e095418243298a5caa9e66fdbba6b958ffe87f780830d2",
+      "object": "95280fd516c1bf987fdaa1901622ee8c4c082c79c4df71c7d103233eafac7f72",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn112",
+      "source": "ab224bb3b20ed77b4ecb8f8156e0d15c10e319e41cb10e9cdd4a8b5b06204e58",
+      "object": "e02fa347f1ea1549b847d87a870828172f4510430657a7461ee63a0155e1e341",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn113",
+      "source": "f86bf627baf27dd916cde7b129224bbaf073ec580638f878466b78a3b477be27",
+      "object": "e4091a2a1791db6aaa3ed3faa10dc11a240e90903c9dc5a3b80c0d371eedebd7",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn114",
+      "source": "4ec619824b56b1f9ab7d68ada8c30b76154780102eeea6343ba3f353dbc4bedf",
+      "object": "15176cbc7040815e36d9a0a936bb6e45acf9152c088aeff396272fca56429394",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn115",
+      "source": "43753fce0ae65b6857bb995d15b4a051bd10fc52f3f51be146ffc3666a1b82b5",
+      "object": "a6cca7ea6dbc6a054f64420e8c373c11cdf3031a7929a11e65f05d9049608623",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn116",
+      "source": "9a7268189f1cf5fcca506a92dd3c1b9fac687d3da0a86952edc0c29394817676",
+      "object": "6b99fdad52279a2165b5a426c39855a80ce18821b0bdc5b90a1f8fd0ef36d70c",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn117",
+      "source": "fabadfc32967024c71081c0a792eb79f26b05ef56ebc42caba5dae71516cc1cf",
+      "object": "fd324c91e68510c8dc43b29a851fa099e9b8eccaf5abec184d1159b269cf3e4d",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn118",
+      "source": "8c61cad6e5dbc75862cdba89707f5efbf10f6a5b70d895cd9a1dfa816ac2908b",
+      "object": "efc0026f43e20de90ce7b7ba3ac89119362c0756b9cdbab3ef6f3b5738c03782",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn119",
+      "source": "2fab18758570e43a3e2661e5d27c6161fabf49e55ca1d69d279edc6df043b62e",
+      "object": "ac41e72e57ce07f2eb6507f7d5ea606d62ca32a06b42ddcb7d05313404ca3d5f",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn120",
+      "source": "4881173cafbdc1dabe9780565338203776f76706a0fb374b08eca09c457107dd",
+      "object": "7545e23cbce3070b88988e0cb094b981a1ba997dda0161744831ccd0b57ef981",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn121",
+      "source": "6f146d943550023e02badc570d4ea9a989377c75b435dd178c7e47172a01c614",
+      "object": "f3fc7e6b27bef7252a8ffbbb43d8d7b8c9cc4d75344a341598f8b4e2ef879bfe",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn122",
+      "source": "66cd02a5ef1ccd67c070f65ea0c829ff7c3631942b18b0a5e6c68b601e3e5c9d",
+      "object": "612351798bb28c17454a0d238b5bcb477c71f45d5595846909bb4dfca4c555f6",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn123",
+      "source": "09783aecbd94f8292869418cbfe5b8c619e99a9f978fac6222b1323b787ec1ae",
+      "object": "2ab1dffd1e41b6fa5123b2f590a65cf6c443f967f4cbf9da125d09a6b30eeb1c",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn124",
+      "source": "b268e1bff33a3a548101c458a22324748e6e897c2f34e90289584d006a4d5bf9",
+      "object": "c38c200c6e30f1ceb0f502e2bec769e112312b81cf6270c8601a3d0841b04fda",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn125",
+      "source": "040d4e49783e9cb0dd875b8dcff104198280cb716b179298d6bdbcc516c49af6",
+      "object": "d1e3e2530d6dc351ff4e0e3bb4ea2ccc2692047fd3d59fdffdda3dcc1bb65528",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn126",
+      "source": "ba2c9d5bab7d54178958e26cfb69b4b55e3bc6fc68a72f5e7c9b998bc5b23832",
+      "object": "2de495426eff189c0f8ffb011e246341422f8433ea02fecd53189aaac0d9d70c",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn127",
+      "source": "99dfd76337b322c88bfaaa2e9c975b55efcebda272211e0f28a28bd437904079",
+      "object": "78af36bcf074b724006652b31fd50bb75678e7f6600e1c316ec03cec8e570aa2",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn128",
+      "source": "895578f5377d95efa955e5878d413998828fc869d9b7e66ba6933095418e6d4d",
+      "object": "1baf875709318b8699b6a7b5782ec80d380f44f097400e86e6c87401ffdf801d",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn129",
+      "source": "1d02b7cb868d9d05cc1a00e5fef5e0f55f05713bc1072968e0f5c20b17a52791",
+      "object": "78258436c98be659a4939cd2200c84022a082a406dc795ec41436b7863519ce5",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Learn130",
+      "source": "1705bacf552a703636244de4e2e009f46360e9e14eedc2dda58693a3a87fe92e",
+      "object": "432eb3f5fcb0a7b4c294e6609b9978b3ca6a328664b8fd597f51d965c03bccbc",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Proof",
+      "source": "4f3d114585c37d2ae0513ca2b52315c21f85306ad2359f72ca3c943be09c7ed0",
+      "object": "57e1d1324e45f4f4e67bd279c1dc60df44f6648d28e192a8d0848955cb82aa93",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38OriginCheck",
+      "source": "2077e84e549c8d6904eed00be137c647ef82207b7dcc2d109fd04d6b89d66463",
+      "object": "8a03e7a97a3391a96008bb2d29ee164d5f59155728a33f61e4c4ea9225e20124",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin0",
+      "source": "4f12b93e5c8606519f3da89f67e56f3c18066cc8665921768ec441fd1d87d411",
+      "object": "6ec5d11096147e87a4404c22eff60b18ae2af1aad8a2b17806829d61033aa4e2",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin1",
+      "source": "5036473b52649360f0d721db81bd208b6cb2003a1e1668daee640d4e40a160f6",
+      "object": "ede2a11640e062359fa4958275ea14dab7a786f98c6d606ce55d131410940bc6",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin2",
+      "source": "c2fdd7cf165338fa06ecf25bf6e3b8038d1c616159840de7046245a58f135a01",
+      "object": "99faa3fc890175ff59504f6fcc52eaccb6ee334c4a2a1b2cea41e391261441e9",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin3",
+      "source": "70cd1fcca4f6f48aaf384aa4a7b99e42ed620fd68a52b01db8840ed55c6f1cd4",
+      "object": "b36d6bc9547abb2a1a8931ec2e600c6817c626ec0a55535184b8f35bedfaafad",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin4",
+      "source": "4f4d1cbbb1d0a539dbfffc3a3a94e0bd45279940546617932b67f333365ea524",
+      "object": "2fe709e5c8cd5a00be5dcd1fcfd4ef47ca166e01e13c0c36cadbc107d0c82b5f",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin5",
+      "source": "b00282d60a619c627b49189ef28cb0a3a0924c87ac9ae7d04fd8c11732ab592a",
+      "object": "cee992b0a06d58875f1382a62d2f419bee9fb3cec4ec6cd1639b58751bfc5bed",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin6",
+      "source": "cc343d7deaa67056f761ba43e26054fc0bd2d041ba91098e161f47d5aef4d70e",
+      "object": "a6039e017484bf0ca2d187e2c14dd92151cf694d01889668672f631f42ba7128",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin7",
+      "source": "492ec8da27106e85dd99948108b0ce7223fc8440f38bfb7c234b7d1caf221731",
+      "object": "4c74879d634be2c5b07d6ea29c14ee655e14c8271f0da27ac6d3bef39d5289bd",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin8",
+      "source": "ec6947890c45808060c94c3b8b7a210e0105fb6ca3a4e9f037ffa3b07f2eecc1",
+      "object": "a5f4072349155de06d923a90f4a4bea568e376d35d1c6df00641b07727c415c2",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin9",
+      "source": "94b3274b99a0f458eb3496067604215e273a28d72e76c81a3de656a6e45d2fb3",
+      "object": "49bf5a8471fe4ea810ee5bea431f83fdd6ae584a87d0d7465fda201b0af8ac5f",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin10",
+      "source": "51d7e92d0b6e4e38addf16d62b435a2b28a90495710375c72474bba289f92156",
+      "object": "aec540c813c9678811753c2480c6234feceecc97502bad74b0bd722ee4bfcca5",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin11",
+      "source": "cea2f410a70734db2dc4e43a037fe506516478f1474051e768f33a36593dee8d",
+      "object": "e8a516d024976284d2e3faf9f41ec8660bd64895fc163a3920dbe9377d571c47",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin12",
+      "source": "a2199d5defa477269d0107753d909b6b648ffaaa30aec1f2dc4d922d6bbc59b7",
+      "object": "5e564bafcd1991a99b02d921f1010ca3fe8d8a58427fa169f1528cfbc2747987",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin13",
+      "source": "9fc74ec393607e3caac25ae49f05af4b837bf634acdba4c508829b697d1a1e1b",
+      "object": "c0dfc932515405d8a27e204127af2cf6db652c3bb240d6a36522b294df4caff2",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin14",
+      "source": "b6c3c9f38fac96966501a234e5c80f4d3d78f458a7d6bb51a944ce175ca489dd",
+      "object": "40fc718888926b1310f1fb2a41aa56572ebd2de07346a145b62af9bcd60d30ac",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin15",
+      "source": "869749bf1b337741b13d015c9ef1fb9f212a652b885686377628acd82ff69168",
+      "object": "04d8537b0ecbc4700876b40a22b118140020a434daff1cb70efaaf5508dcc43a",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin16",
+      "source": "3aba107744e6dc8bc82402308b582841828de30f2d1a8eafc8d62de2ab5cb00a",
+      "object": "174410b279464368d777f004b3b7d9ba3d8430f5b0a248a518ad183579993a34",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin17",
+      "source": "4d0c1b389fb9ef7fdf1668a72a06c720c11923072a1b9aa40f9fd0ff79acb6a9",
+      "object": "61faa6a5d67c25fd6343917e3212b3c42d2c4182573f66a91bf549a81e100782",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin18",
+      "source": "b6df6c8b99c7704b33c3d7926666ef8aa8a99ff41a60921d8a64e9848ad090a8",
+      "object": "ef4c64d903be72bfb7968c482a8354f01249af0348c75e1e16d69e9e37440af2",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin19",
+      "source": "5c5ea5eeedcba2b493b6612af149d72eb5f95f7277fdfdd7742df7856c242e19",
+      "object": "ef0b258c28f14f187e91c48b67227da7db768b873ee7773829b97dd3ccef8e83",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin20",
+      "source": "1c1dd2c600ca302c4f311375d6e11689d5805880b431b96c769b3413638ab81f",
+      "object": "4856633566bce9421ff86c76176f48a8c40ab5dff6a3580e5c0e39c627c455c1",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin21",
+      "source": "2184658626fb9310b82c72ac7eb2d91c3b2b8ae7321a8c38846423c75fb8ebd7",
+      "object": "c5da4b77dcb268fede2eaddaff01fdb22a7ecca8f0ce5f18b0d1b711af986dfc",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin22",
+      "source": "32ff8efc44fbd47b199ff10c02c3fbfb108c1a103cd4b499d4ba563355099593",
+      "object": "fb088c3120b8ff284acf8bd20534a53d2b13c11acf01045dcce144fac641ad30",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin23",
+      "source": "a6b516d96fec90420bdf07b9f527e11f0472463edb2c49b1258373e7200f1266",
+      "object": "3971f5ff015fcf591332dc167a36501948fa806a956d664bbf215dc0da2ce647",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin24",
+      "source": "0b80b18113b79154f7b0e51177d1eb34b36efb9ecbff719ef96a16d6e60a698d",
+      "object": "2338f3a65af7fa28f837f7df1c57033f93ce79f11c48b952c076778a24fdaeca",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin25",
+      "source": "98527f403a25aec7abf25ed82780ea29bfa3dcd0876531597085b9788e19afeb",
+      "object": "4d3e8a0f19136d9e778f294ebc9c090af31f5be946b048f290239799bb3fa6e0",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin26",
+      "source": "f89104f66b5f3f21c543713cb682f20c65e9b94bc7a060a3644072fb9258a127",
+      "object": "6b35c414ecc5b37b2cd59f8997575e1cae332ee9733c6478740f994f178b8ad3",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin27",
+      "source": "88d194a76c3cef86f650bd16cfecfa97e9db1288591e3d9a3e3bfab7d3087c17",
+      "object": "39e381f7584593107f418b8b283dfcfb793bb1990fac9b6a142e9dcce209e7d2",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin28",
+      "source": "2e26b05bd8a4e83a8eb833b4a9533206a54cd80e712c1fda5b0a21fdb9460c57",
+      "object": "3e96961814382c86a79618ac61c5a13ea92bc338089c6010965ea3e2874e0622",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin29",
+      "source": "e90d4ddae360f2f7e0a1054edd9be6a49aae38846d437e349a38814ae8bbc29e",
+      "object": "414f4c0ddd961bd9cbdcd06072c6800a5848301292338acbcbe17de2b8f159fb",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin30",
+      "source": "82d715e2f05458bf0e7db61f0413ce5cdfd33d918900b0aca5e4c2beac07bf75",
+      "object": "a1a13344fa77592bce808650e623eb2a0bb0b504a66cb8eaae810e4c9f3e5667",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin31",
+      "source": "968dbad432b6eb78a35c7d9e32e99d801dedf91bf5c5f3b9381d5054509681b3",
+      "object": "ff0a88a048b6a7466c549fa3f833547a4817c6be48c28579d0a152c12afb8af5",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin32",
+      "source": "f1dae68681ffc1e82c2ea5e4d7a451eb41610efe2d63e8890891dfd734cfbe22",
+      "object": "5db8bfa0c0d9cbc5c01d14e8e643191e755e34f68e8f374d594f0adf14f03961",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin33",
+      "source": "eacc7a6cd3a25d4fedfc92d2a85fdf953978c3c7460f22566a31fead3a28b06e",
+      "object": "33392814adce7c03da826898b3a4c85842792f98639aaf7bcb15b70e0c84d603",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin34",
+      "source": "4477e05a9482d0b05b9614da9a245841d597ad5ebd2f5aad990c24807fd6c30a",
+      "object": "d7af052b3cbc57ed92e1f5068b9caecac6bd2cd96c31560eaa00cc9addfc5320",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origin35",
+      "source": "244df0c24a9e0044fc71a109e65f9e45edeb3a24a6ba37ec8cc160a555f5453f",
+      "object": "da69d3efec682a637947f0ca91fd496ccc37e6ca6c50781f339a093a84520afb",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Origins",
+      "source": "e480e3432c85db36d93afd32948c295ff07bbf7aaa2145c4261063228f72b320",
+      "object": "13bb188096ae4b2235e2e735587c96f4938227a35f8f0120064d48e6c41b2506",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Excluded",
+      "source": "27e6473f37850c04449882dddb57ee1374a6544df9663ad0fdc90be314ac6cc1",
+      "object": "a906e9a7ef12052ba9f9680410759968e925c2fcf7b017b2e735963fc2a668d0",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Triple38Final",
+      "source": "d3d60f8025e2e3c9ac3290214f2db62088c10942d7a12c0ffd50e2fd5529584f",
+      "object": "95ce1733df076eaf920a8d667fedd5c8b58ef01ff7b9ff5b1ab29a1bf9737331",
+      "action": "compiled",
+      "seconds": 1.56
+    },
+    {
+      "module": "Triple38Graph",
+      "source": "e64420a33139be78427459c01262d4ccaa68410fe56e1c699a29ad7e68ee559d",
+      "object": "51672fae7d5dee5171e008b834692f94279dcacd4e9b4e029398f721db4b4bf7",
+      "action": "compiled",
+      "seconds": 8.92
+    },
+    {
+      "module": "BridgeHigh",
+      "source": "90014925574de933bb9494a5b996fe7e3f42c5034a9e60e6ff25a4e64a4def83",
+      "object": "851349ec0b88dd77d754153484a33860d312d18def36ab55bff6b827966362dc",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Alpha38",
+      "source": "5d05622cfec73068bb459d724a0ff96bc9ce29d7bdf6baa006138dd66ff3bd6f",
+      "object": "1e1bd7faccb835445a76b53fe81ffa3e2cbbe1bfd99669c066972bba3b6b3389",
+      "action": "compiled",
+      "seconds": 15.28
+    },
+    {
+      "module": "H38Global",
+      "source": "2b3bfafcb4f7a8f9b6f1ed40fa982bda11b1a6c42087df998a1670ffcadc914e",
+      "object": "cc820d011868b4a928867ee99a7c85e531e0231c0b1997219ab99bf0b7a8057d",
+      "action": "compiled",
+      "seconds": 14.44
+    },
+    {
+      "module": "Star38SatDb",
+      "source": "9b7940ded42c3ab5dd81f0f49ad4c8c83392794b852c38db7d668bea203013de",
+      "object": "8e8427bef1dbd6be469270194b2ad5030c9317d89ec2e130dd4b78e7f585f837",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Star38SatProof",
+      "source": "9cdffb9bcea87b0cfa7e3d2ff12a167f0909ab7618603da569a5aca825452a80",
+      "object": "2b9a595163ce1c8c337c71cfa40eede302dce1eb31d7c0b5b20ad7735eb15f48",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Star38Rules",
+      "source": "83b1b713e4bfc33c8c667675de4e53eefa79ed01375a023ca946113fbf2c71de",
+      "object": "1dc06e990ead0b877f43900d207a3e85311b35c8d5f48bbdf1627f9e132ff0fd",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Star38SatOrigin",
+      "source": "29a18a680b7a3d23b82d15c3485482f27e6ed40400b0968ca4e6168b540cba88",
+      "object": "7c4c4e927a1660bf5aeb41813a126ad0f271620a1843cf5c5297cee6203fda3b",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Star38Model",
+      "source": "dd357357477f5e210c3943c6b06db77efc732486167427a90f6ad90f9779987e",
+      "object": "d67190565d0ad39d559b6a2189939ff68fc91b85a321642ab40fd621d3068c5e",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Star38Ext",
+      "source": "a784aa11307e61b5616ac70041be759490ddcb8bd5876229ef6c65b41296aa7d",
+      "object": "ad3f09ac2e6a15acce2c50b99edb2e0ed7f945963f8a4d223a8a83c9b1b09339",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Star38Host",
+      "source": "9d9b82134726b668a22587faf4e1f154869d3b368dd7a1833742ddfceb4c4afb",
+      "object": "10b8f30d258d5937282b47875fd18f5f7f90ab76c8fd7a4e8f912aae698b1171",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Star38Final",
+      "source": "58d34d4d964260d695d35eebc01f2d84fa111a528bf589dcdb73159031cf7b99",
+      "object": "2fd62936176a3ec5de818aece7577de4e219bfe28fad2d24fb048ee766d51f51",
+      "action": "compiled",
+      "seconds": 8.57
+    },
+    {
+      "module": "Alpha38Certified",
+      "source": "6a595a0a989b2d16ee1285f84ed52e08f62982ffbe2cd91a21b016529ddb68a2",
+      "object": "33dc64b9bb311101d67189fc2d6472cd49d85abee88b80fe50defffa3288c7f5",
+      "action": "compiled",
+      "seconds": 12.44
+    },
+    {
+      "module": "Exterior38Label",
+      "source": "0fe06402affbcb53703c7a8b237ee4086438501ebf9f0ca8ee96a696a78990ae",
+      "object": "7fbcb49306f320224fccbf9c65f60bdd3ab48a5b034b8ee68dd28997f8040cef",
+      "action": "compiled",
+      "seconds": 4.15
+    },
+    {
+      "module": "Match38SmallDb",
+      "source": "865e0df496b0ff923f5ca77db5060f6b3c11f4ff55bc2fe16b4bc3821a16cfb6",
+      "object": "3c30818bdc49a8a60a605527b115aca75be8575e8ab2b5d476d3f1243f630523",
+      "action": "reused",
+      "seconds": 0.01
+    },
+    {
+      "module": "Match38SmallProof",
+      "source": "38040b5b65a23ee8041cb32468e92e1d6a27d9d66070de57839237c09011a39c",
+      "object": "9c20b277b15b73827588a6ef9a810bca122fbe84037d52731518bdf4a5226f80",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Subset38Rules",
+      "source": "b0b1750ce8f74a45566345868c2a1b594af7817aa5b80ac3aede7e7db3ddc7c2",
+      "object": "1fb9a913e38796fcb8d8ee1e635871b47c3e8c5638f00ba313402d701a815ae5",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Match38SmallOrigin",
+      "source": "a6b2655ca50c4fbdbd6cbcbf48b85e1a22470bf6e1b1ace525bbee26e4ddb220",
+      "object": "c62596c186938870ce656b3b48c3f3c6af379952234bd5bede28e0fed79d2a4c",
+      "action": "reused",
+      "seconds": 0.0
+    },
+    {
+      "module": "Subset38Model",
+      "source": "3d2140311b2c1965f54797c30db7ade58144ec2043c68ee089f13f1e455d364f",
+      "object": "83b1802e0e0ffc9c7d99cc9f9f30b06514301a92dee4c4ac911e38e67c00d214",
+      "action": "compiled",
+      "seconds": 10.37
+    },
+    {
+      "module": "Subset38Host",
+      "source": "83d606e3bcebd7a150cf95db2f7c6a99f8547d3581d61a95cf4e5a9ad0574764",
+      "object": "5e7267c0824d8b2ac93acafb6d22d1255c11613331a525fed9dfa791b2e696e0",
+      "action": "compiled",
+      "seconds": 9.3
+    },
+    {
+      "module": "H38Value",
+      "source": "fb83be52dd4cade23babc6695886fd1385d2b09a844c32b71af21d18cc116af8",
+      "object": "aaad914117212396250043ec33701666bb1f32647715783ee7acf4acf75dde6a",
+      "action": "compiled",
+      "seconds": 12.04
+    },
+    {
+      "module": "AuditH38",
+      "source": "c6a44e7b589c0bdaa46a280f2539ec9886c359981541e72d8f108141aa0ed6e7",
+      "object": "b1c42a9bfd846bb58a0780aabb3e149d0a82338e33088eeab366208266eb0ca4",
+      "action": "compiled",
+      "seconds": 10.18
+    }
+  ],
+  "axioms": [
+    "'Triple38.no_scene' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Triple38Graph.from_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Triple38Graph.target_of_matching' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Alpha38.anchor_from_ten' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Star38Sat.anchor_forces' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Alpha38Certified.independent_ten' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Alpha38Certified.degree_ten' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Exterior38Label.cases_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Subset38Host.alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'H38Global.host_of_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'H38Value.host' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'H38Value.arbitrary_host' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'H38Value.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'H38Value.exact_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'H38Value.edges' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'H38Value.density' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'H38Value.growth' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "archive_sha256": "da5ebdafb57f09cae498a81a6f9479ebb34f4a156af47e94c97ef960b0545efe",
+  "archive_bytes": 1117736,
+  "source_modules": 238,
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "article_source": "ca6f8c9ba81e1e2894b27163f77c0d9a36dac8178fe4dd2d9070a6de98f1e998",
+  "registered_r2_source": "a39b5a5695c95f51d95605e13c3079e323a015e65f3b8c226f05f2a9b58dc745",
+  "elapsed_seconds": 119.65,
+  "matching_reference_objects": 237,
+  "differing_rebuilt_objects": [],
+  "source_only": true,
+  "prerequisites": {
+    "upper": {
+      "commit": "1a08bcf2ca9c68ffebb9cc7e1e1b8c7fa721cc15",
+      "file": "research/Erdos1182/erdos1182-upper-sources.tar.gz",
+      "sha256": "cfc6d68aca90787681d706f326c09f79af49d6912f4b15af0a86d87b98cffdf6"
+    },
+    "range": {
+      "commit": "b1e130f453ffe24b58be7c92f713224e57ddf67b",
+      "file": "research/Erdos1182/erdos1182-range-supplement.tar.gz",
+      "sha256": "e9145a23468c3f490b3d467da4a1d7299214ec423880e7a10f3b8077ed690ac7"
+    },
+    "exactTen": {
+      "commit": "f37cc90ff29ad0c47f3fba8af3cb06608b8173a8",
+      "file": "research/Erdos1182/order-ten/exact-order-ten.tar.gz",
+      "sha256": "5eb8865fe8c392c11c0b6fc95a2606ba2df455c2c3bb7aecf8cbab57eef516da"
+    },
+    "h36": {
+      "commit": "33c652eabcbb7f26b8d54528cb050c806c05b5d0",
+      "file": "research/Erdos1182/kernel-eleven-lower-36/h36-kernel.tar.gz",
+      "sha256": "0c83c79f9a1848aab522dfeae6a1aca19f4d494cb8dac9d790b092e186a2e720",
+      "verification_sha256": "bdfd93a84fe5b46bc75e9449fc95de1fb05aaf9452e7bd4042c75e844163fc4a"
+    }
+  },
+  "h36_objects_verified": 195,
+  "range_fingerprint": "376b24c1ca991085cea505f85e9efe08e5fb05d6356418253e13bd063ecdd013",
+  "certificates": {
+    "three_pairs": {
+      "source_clauses": 4481,
+      "rup_deductions": 18479,
+      "positive_hints": 350272,
+      "trimmed_input_sha256": "5087490172d7f914dd5e0b1e4e04f1f475b5ddd5324e7ac71b887eb3797ffc96"
+    },
+    "five_leaf_star_and_pair": {
+      "source_clauses": 61,
+      "rup_deductions": 13,
+      "positive_hints": 244,
+      "trimmed_input_sha256": "32229d127fc9c4d03ee446aba3f279db91c824b4ae631ed37adac2eca6a7eec9"
+    },
+    "twelve_vertex_exterior": {
+      "source_clauses": 403,
+      "rup_deductions": 385,
+      "positive_hints": 3919,
+      "trimmed_input_sha256": "bc63beb5b1e97818e7c20e6665c3dc3836431af1745cd570b412653bba652011"
+    }
+  }
+}
