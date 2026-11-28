@@ -1,0 +1,57 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "modules": [
+    {
+      "module": "CatalogueNine",
+      "source": "881d0eb149e6eb525abe8a44e5841da569766299722e908288011573117e21ae",
+      "object": "030b97c9c0777c6cf8e9aecb944d1fa576e339180398011a7862863c8f9dacf1",
+      "seconds": 30.64,
+      "audit": [
+        "'NineFromTen.enumerated' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "NineShape",
+      "source": "dd967c0b595d8563cf03ffca5cda249bfc5d2168374e86ab5b1dcabe8f0f7f3a",
+      "object": "257eba345a8eedf72efa5e8cd57adc98e84d579edc3f8cca1bbceeb6dc2e4004",
+      "seconds": 2.12,
+      "audit": [
+        "'NineFromTen.forces_nine' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "NineOrder",
+      "source": "a41698461faed42a95b6935f0e3a0a27dd723f005fc6bac39b602ebcf49ed2a6",
+      "object": "c23708d7ce4789f3c12d00d8aae2d787a3696aa014ea8f1a4678384be9e537e5",
+      "seconds": 11.59,
+      "audit": [
+        "'NineFromTen.universal' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "NineValues",
+      "source": "3323992ac46b437e3f35d3c47c36eb8b9ce374c619efc5832666620affd39ece",
+      "object": "0198806d9e20efeffe740b157f436850c97eac359632391d19cf928863908b76",
+      "seconds": 21.12,
+      "audit": [
+        "'NineFromTen.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'NineFromTen.found' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'NineFromTen.values' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'NineFromTen.ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  ],
+  "pinnedImportObjects": {
+    "LastData": "d09d783f4411443c8437e53cdf1b83312e0505fe6d6d4a3fd573814e895c6e13",
+    "Production16Data": "52cebf175e247da5df8a0d2051fcc9f63c0606712b9379479b24f78b11f9c010",
+    "Reached17": "c15e526695b7e6618814ff3c2a673ce804d747963d953d8dd0443c8954f7355b",
+    "NineExact": "324fc0416688bb1bf40fffa1c945e1c2693640a15ea8fd69eb1732fd39bde6ba"
+  },
+  "orderTenArchive": "5eb8865fe8c392c11c0b6fc95a2606ba2df455c2c3bb7aecf8cbab57eef516da",
+  "rangeArchive": "e9145a23468c3f490b3d467da4a1d7299214ec423880e7a10f3b8077ed690ac7",
+  "archiveSHA256": "f01549ab7c13152002418162b6185d7d1e72abc475cb8e1cc33be5bbaa5d2504",
+  "sourceOnly": true,
+  "freshSupplementModules": 4,
+  "hosts": 487,
+  "triangleCases": 5
+}
