@@ -1,0 +1,10 @@
+Lean 4.33.1
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+'Exponent257.every_binary_seed_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.binary_seed_bound_of_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.source_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.divides_half_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExpoFive257.five_of_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked all 124 candidate triples below 2071393 and every obstruction: {'shared': 74, 'square': 50}
+All additional source modules compiled successfully. The included replay script rebuilds the complete dependency list from the sources in the archive.
