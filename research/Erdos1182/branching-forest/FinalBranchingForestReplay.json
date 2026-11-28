@@ -1,0 +1,76 @@
+[
+  {
+    "shape": "s3_1_1",
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "targets": [
+      {
+        "target": 0,
+        "method": "path",
+        "first_orbits": 3160,
+        "first_bad_orbits": 3,
+        "labelled_bad": 168,
+        "vertices_outside_all_bad_contact_pairs": [
+          0
+        ],
+        "placement_kinds": {
+          "direct": 3161,
+          "blue10": 2
+        }
+      },
+      {
+        "target": 1,
+        "method": "path",
+        "first_orbits": 3160,
+        "first_bad_orbits": 0,
+        "labelled_bad": 0,
+        "vertices_outside_all_bad_contact_pairs": [],
+        "placement_kinds": {
+          "direct": 3160
+        }
+      },
+      {
+        "target": 2,
+        "method": "extra",
+        "first_orbits": 3160,
+        "first_bad_orbits": 6,
+        "labelled_bad": 192,
+        "vertices_outside_all_bad_contact_pairs": [],
+        "placement_kinds": {
+          "direct": 8208
+        }
+      },
+      {
+        "target": 3,
+        "method": "path",
+        "first_orbits": 3160,
+        "first_bad_orbits": 0,
+        "labelled_bad": 0,
+        "vertices_outside_all_bad_contact_pairs": [],
+        "placement_kinds": {
+          "direct": 3160
+        }
+      }
+    ]
+  }
+]
