@@ -1,0 +1,15 @@
+# Attaching a triangle to a triangle-good graph
+
+Let G be a connected graph on n ≥ 2 vertices with R(K₃,G) = 2n−1. Choose any vertex a and add two vertices x,y and the three edges ax, ay, xy. The new graph has Ramsey number 2(n+2)−1 against a triangle. Its edge count is three greater than that of G. This proves the recurrence **f(n+2) ≥ f(n)+3** for the maximum edge count of connected triangle-good graphs.
+
+Combining this with pendant-edge attachment gives f(n+k) ≥ f(n)+k+⌊k/2⌋ for all n ≥ 2 and k ≥ 0. The certified 33-edge graph on ten vertices therefore gives **f(n) ≥ ⌊3n/2⌋+18 for every n ≥ 10**. In particular f(11) ≥ 34 and f(12) ≥ 36. The published exact values for both larger orders remain separate entries of the small-values formalization. [Signed order-ten proof](https://github.com/sturdy4days/open-math-agents/blob/f37cc90ff29ad0c47f3fba8af3cb06608b8173a8/research/Erdos1182/order-ten/ExactOrderTen.md)
+
+## Proof
+
+Color the edges of the complete graph on 2(n+2)−1 vertices red and blue, with no red triangle. If all red degrees are at most n, choose a blue copy of G using its known Ramsey number. Outside this copy there are n+3 vertices. At least three are blue neighbors of the chosen anchor. Two of the three are joined in blue, so they complete the triangle.
+
+Otherwise the red neighbors of some vertex form a blue clique S of size at least n+1. A blue clique on n+2 vertices contains the target. If S has exactly n+1 vertices, its complement has n+2. If the complement contains a red edge uv, each vertex of S is a blue neighbor of u or v. Since |S|≥3, one endpoint has two blue neighbors in S. Put the anchor and one new vertex at these two neighbors, put the other new vertex at the endpoint, and embed the remaining n−1 vertices freely in S. If the complement has no red edge, it is itself a blue clique of size n+2. The lower Ramsey bound for connected graphs gives equality. KoaOkano previously formalized the high-degree neighborhood argument for the nine- and ten-vertex targets. The attachment argument above uses the degree split for every eligible graph and anchor. [Earlier high-degree proof](https://github.com/lefttosolve2/open-math-agents/pull/13543)
+
+## Lean replay
+
+`TriangleAttachment.lean` proves the structural result, the exact vertex and edge increment and the recurrence. Compile it in the pinned Formal Conjectures environment with the signed range library on the Lean search path. The supplementary `OrderTenGrowth.lean` uses the order-ten library for the bound starting at n=10. The original functions and notion of triangle-goodness come from Erdős Problem 1182 in Formal Conjectures. The pendant-edge step comes from the earlier formal range supplement, and the numerical values from Brandt, Brinkmann and Harmuth. [Range library and reproduction instructions](https://github.com/sturdy4days/open-math-agents/tree/b1e130f453ffe24b58be7c92f713224e57ddf67b/research/Erdos1182) · [Order-ten library](https://github.com/sturdy4days/open-math-agents/tree/f37cc90ff29ad0c47f3fba8af3cb06608b8173a8/research/Erdos1182/order-ten)
