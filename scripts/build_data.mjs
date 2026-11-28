@@ -7,6 +7,7 @@
 //                           index, so loading 20,000+ questions writes about 2,000 rows instead of 70,000
 //   public/map-data.json    the map's static layer, served as a static file (no Worker request)
 // Run after scripts/build_statements.mjs. Usage: node scripts/build_data.mjs
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -208,9 +209,11 @@ for (const p of core) {
 }
 const files = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, "data", "fc_files.json.gz"))).toString("utf8"));
 for (const [p, content] of Object.entries(files)) parts(content).forEach((s, i) => out.push(`INSERT INTO upstream_file VALUES (${q(p)}, ${i}, ${q(s)});`));
-const version = `${catalog.meta.upstreamCommit.slice(0, 12)}-${core.length}-${Object.keys(statements).length}`;
-out.push(`INSERT OR REPLACE INTO meta VALUES ('version', ${q(version)});`);
-fs.writeFileSync(path.join(ROOT, "data", "gen", "catalog.sql"), out.join("\n") + "\n");
+const coreSql = out.join("\n") + "\n";
+// A correction to a problem's detail can change the SQL without changing the row counts.
+const version = createHash("sha256").update(coreSql).digest("hex");
+const versionRow = `INSERT OR REPLACE INTO meta VALUES ('version', ${q(version)});\n`;
+fs.writeFileSync(path.join(ROOT, "data", "gen", "catalog.sql"), coreSql + versionRow);
 fs.writeFileSync(path.join(ROOT, "data", "gen", "version.txt"), version + "\n");
 // ---- catalog-mo.sql -----------------------------------------------------------------------------------
 const moOut = [
