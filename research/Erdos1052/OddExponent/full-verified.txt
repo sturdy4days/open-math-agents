@@ -1,0 +1,14 @@
+Lean 4.33.1
+OddExponent
+OddExponentChains
+OddExponentChase
+OddChaseBlock00
+OddChaseBlock01
+OddChaseBlock02
+OddChaseBlock03
+OddChaseBlock04
+OddChaseBlock05
+OddChaseBlock06
+OddExponentAll
+'OddExponent.excludes_169' depends on axioms: [propext, Classical.choice, Quot.sound]
+169 verified distinct exclusions {'shared': 122, 'square': 47}
