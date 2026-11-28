@@ -1,0 +1,10 @@
+Lean 4.33.1
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+'OddExponent.exclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddExponent.excludes_thirty_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddExponent.exclude_double_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddExponent.exclude_49_mod_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddExponent.incompatible_suppliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 33 distinct prime exclusions in [1001,5000].
+169 verified distinct exclusions {'shared': 122, 'square': 47}
