@@ -1,0 +1,29 @@
+{
+  "repeated_support_types": 19,
+  "repeated_raw_profiles": 4182,
+  "repeated_orbits": 825,
+  "distinct_support": {
+    "parent_graphs": 147,
+    "possible_roots": 12,
+    "regular_subgraphs": [
+      1350,
+      16200,
+      43200,
+      7200,
+      4,
+      16,
+      4,
+      36,
+      2,
+      1,
+      1,
+      1
+    ],
+    "raw_profiles": 3223,
+    "orbits": 268,
+    "six_point_witnesses": 151,
+    "impossible_degree": 49,
+    "two_explicit_embeddings": 68
+  },
+  "archive_sha256": "1e66365dda99a74d709fdc89ef59e348160a164c45d3fc6b41d0494f985822bb"
+}

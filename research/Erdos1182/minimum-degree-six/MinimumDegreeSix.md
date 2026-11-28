@@ -1,0 +1,23 @@
+# A degree-six cutoff for both registered eleven-vertex targets
+
+Every triangle-free graph G on 21 vertices with minimum degree at least seven contains a blue copy of each of the two registered eleven-vertex targets. Their missing-edge matrix masks are 158495020111019088292975255562 and 9444734656926049394710. Thus a counterexample to either target must have a red vertex of degree at most six. The conclusion applies to every maximal red counterexample as well.
+
+Suppose G avoids the specified target and extend its red graph to a maximal triangle-free graph M on the same vertices. It is still target-avoiding and has minimum degree at least seven. The signed neighborhood and six-cycle results give a twelve-entry list in M whose multiplicity vector c satisfies Ac=4·1 for its red adjacency matrix A. Each support vertex has degree exactly seven. There are at least seven distinct support vertices. A six-set to which every vertex has exactly two red neighbors already forces the target by the earlier six-cycle theorem. [Six-cycle theorem and twelve-entry reduction](https://github.com/sturdy4days/open-math-agents/blob/d52301f7add97469286b0607e791bdd2ac345320/research/Erdos1182/degree-seven-obstruction/DegreeSeven.md)
+
+## Supports with repeated entries
+
+The support graph is triangle-free, and every support vertex has support neighbors of total weight four. Replacing each support vertex by as many independent twins as its multiplicity produces a 4-regular triangle-free graph on twelve vertices. There cannot be three twins. Their common neighborhood consists of four independent vertices, each needing exactly one edge to the other five vertices. Those five would have eight internal edges, exceeding the triangle-free maximum of six. This explains why only weights one and two can occur.
+
+For each support graph an exterior vertex has an independent red neighborhood of total weight four in the support. Each support vertex needs exactly seven minus its internal degree exterior neighbors. The verifier generates the support graphs, solves all these integral occupancy constraints, and checks the colorings or six-set witnesses. For support orders seven through eleven, it checks 19 root types, 4,182 labeled profiles and 825 profiles up to support automorphism. Of these, 624 provide a forbidden six-set and 201 provide explicit blue embeddings of both targets in the graph obtained by adding every possible red edge between exterior vertices with disjoint contacts.
+
+## Twelve distinct support vertices
+
+The induced support is now 4-regular. Every triangle-free 4-regular graph on twelve vertices is a spanning subgraph of a maximal triangle-free graph on the same vertices. Starting with the signed complete catalogue of 147 maximal twelve-vertex graphs, the checker enumerates their 4-regular spanning subgraphs. At vertex i, it chooses the required number of still-available edges to larger labels, respecting degree at most four at both ends. Every valid subgraph is reached by its choices in increasing vertex order. For every one of the 68,015 subgraphs the verifier finds and checks an explicit isomorphism to one of twelve pairwise nonisomorphic roots. [Signed maximal twelve-vertex catalogue](https://github.com/sturdy4days/open-math-agents/blob/f23a7aa1ea8e79b7e7a6abe5ae7885443985bdf2/research/Erdos1182/order12-image-hosts/Order12ImageHosts.md)
+
+Each of the nine exterior vertices now contacts four independent support vertices and each support vertex needs three exterior neighbors. The checker enumerates the resulting multisets of nine four-subsets. The 3,223 labeled profiles give 268 orbits under verified permutations of the support. In 151 orbits a support six-set has exactly two red contacts at every vertex. In 49 more, some exterior vertex has fewer than three potential exterior neighbors even after every contact-disjoint pair is joined, contradicting minimum degree seven. For the final 68 orbits the verifier checks two explicit blue embeddings, one of each registered target, after all contact-disjoint exterior edges have been added.
+
+These classifications exclude all twelve-entry support types. The contradiction gives a red vertex of degree at most six in every target-avoiding 21-vertex graph. The exact registered order-eleven Ramsey claims continue to require the lower-degree cases.
+
+## Reproduction
+
+Extract the archive and run `python3 replay.py` with a C++17 compiler available as `c++`. The repeated-support check uses the Python standard library. The all-distinct check compiles a small C++ census, verifies each individual isomorphism, recomputes all exterior profile orbits and validates every supplied injection. The signed predecessor is required for the reduction to a twelve-entry witness.
