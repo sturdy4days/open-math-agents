@@ -1,0 +1,10 @@
+Lean 4.33.1
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+40 extension modules checked against the signed five-prime source package. 89 transitive sources in the archive.
+'SixRank.Sieve.six_repeated_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exact successor bounds: 21
+Five-prime support cases: 183
+Maximum number of explicit successor halves: 176
+Largest upper bound, rounded up in millionths: 1999991 / 1000000
+Archive SHA-256 4ffa570299d8b5ff81540643689cef78cac1405742ea68b36405f530f1726302
