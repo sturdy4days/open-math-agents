@@ -1,0 +1,104 @@
+Arbitrary radius at most 55, exactly 26 pairs, diameter 116
+radius_bound 55 pairs 26 diameter 116 target 69 cores 5023109 viable 0 solutions 0 nodes 27113769
+
+Independent radius <=55 census (all 26-pair histogram bins)
+radius 55 diameter 116 nodes 58429699
+pairs 26 total 5023109 bins 0:25828 1:160160 2:477744 3:880557 4:1104606 5:1006802 6:702359 7:385979 8:176608 9:69217 10:23951 11:7074 12:1764 13:383 14:73 15:4
+
+Exact outer radius, 26 pairs, seeking 16 singleton sites
+viable 0 solutions 0 pairs 26 singles 16
+radius 56 diameter 116 nodes 99879950
+eligible-radius histogram
+viable 0 solutions 0 pairs 26 singles 16
+radius 57 diameter 116 nodes 329850894
+eligible-radius histogram
+viable 25 solutions 0 pairs 26 singles 16
+radius 58 diameter 116 nodes 619804202
+eligible-radius histogram 16:24 17:1
+
+Midpoint 58 fixed in [0,116], complete unpinned census
+center=1 pairs=26 cores=387438573 eligible_max=17 target_solutions=0 nodes=524577383 branches=262288691 packing_leaves=119536734 units=114055261 max_depth=46
+eligible 0 : 2687730
+eligible 1 : 15741658
+eligible 2 : 42725829
+eligible 3 : 71808724
+eligible 4 : 84090684
+eligible 5 : 73367948
+eligible 6 : 49977499
+eligible 7 : 27511135
+eligible 8 : 12558899
+eligible 9 : 4839097
+eligible 10 : 1581469
+eligible 11 : 432803
+eligible 12 : 95787
+eligible 13 : 16699
+eligible 14 : 2296
+eligible 15 : 291
+eligible 16 : 24
+eligible 17 : 1
+
+Pinned midpoints 56 and 57 in [0,116]
+midpoint 56 pairs 26 target 69 cores 1104784 viable 0 solutions 0 nodes 9984855
+midpoint 57 pairs 26 target 69 cores 4316754 viable 0 solutions 0 nodes 27905875
+
+Direct 25-core orientation check
+Verified 25 distinct cores and every 16-singleton orientation, solutions 0
+
+Maximum extension of each exceptional core: core mask, extra count, signed singleton witnesses
+197434291855266892 11 -1 2 8 9 -12 -14 19 28 -29 42 -57
+231314611104713033 10 2 6 10 -16 19 -22 27 -29 -37 56
+258302063808881030 11 -4 7 10 13 -22 -23 24 -28 42 -47 -52
+258303128960770438 12 -4 7 10 13 -16 -22 -23 24 -28 42 -47 -52
+258372432485949830 11 1 7 10 13 -22 -23 24 -27 -28 42 -52
+260553863589011846 11 -1 7 11 13 16 -22 -24 -26 -28 42 -47
+260624232266080646 11 -1 7 11 13 16 17 -22 -24 -26 -27 -28
+267343407989459273 11 2 6 10 -16 -18 19 -22 27 28 -29 -37
+269583190454186025 11 7 8 -11 17 18 20 -27 -28 -29 41 -46
+269583980728170881 12 -3 4 -16 18 -19 20 -27 -29 -36 39 -44 46
+269584015087909121 12 7 8 -16 17 18 -19 20 -27 -28 -29 39 -44
+269584255606077697 13 4 6 7 8 -16 17 18 20 -27 -28 -29 -36 46
+269584289964765569 12 3 4 6 11 -12 17 -19 -21 24 -27 -28 29
+269584289964767489 13 2 -4 -6 7 8 -11 -16 18 19 21 -27 -28 -29
+269595205622139209 9 3 -6 10 11 -14 -18 27 28 29
+269595207769590089 11 3 -6 10 11 -14 16 -18 -26 27 28 29
+277611007845599318 10 -4 6 -9 11 -19 20 21 31 46 -49
+278720632504670850 11 1 -4 5 6 7 11 -14 -19 -20 21 -29
+278839123136174786 12 1 -9 -14 -19 -20 21 25 26 30 31 36 -39
+278839328220863170 12 1 -4 6 11 -14 -19 -20 21 25 36 -37 47
+278907534918626332 10 1 -2 6 -13 15 18 26 -27 -29 42
+278909559526120962 11 7 -8 20 21 -22 -25 28 -29 -30 36 -38
+278909731324582594 11 1 -4 -5 11 16 -17 18 20 22 -28 -29
+278929614878171778 10 3 5 9 -13 16 -17 -20 -24 -25 37
+278932361509800450 11 5 -6 -11 13 14 -16 20 24 25 -28 -30
+maximum-singleton histogram [(9, 1), (10, 4), (11, 12), (12, 6), (13, 2)]
+
+Exhaustive small controls for the exact-radius orientation counts
+Exact radius 2 verified at diameter 7.
+Exact radius 3 verified at diameter 9.
+Exact radius 4 verified at diameter 11.
+Exact radius 5 verified at diameter 13.
+Exact radius 6 verified at diameter 15.
+Exact radius 7 verified at diameter 17.
+Exact radius 8 verified at diameter 19.
+Exact radius 9 verified at diameter 21.
+Exact radius 10 verified at diameter 23.
+Exact radius 11 verified at diameter 25.
+
+Exhaustive small controls for the endpoint-conditioned search
+Verified all size, core, centre and endpoint cases at length 3
+Verified all size, core, centre and endpoint cases at length 4
+Verified all size, core, centre and endpoint cases at length 5
+Verified all size, core, centre and endpoint cases at length 6
+Verified all size, core, centre and endpoint cases at length 7
+Verified all size, core, centre and endpoint cases at length 8
+Verified all size, core, centre and endpoint cases at length 9
+Verified all size, core, centre and endpoint cases at length 10
+Verified all size, core, centre and endpoint cases at length 11
+Verified all size, core, centre and endpoint cases at length 12
+Verified all size, core, centre and endpoint cases at length 13
+Verified all size, core, centre and endpoint cases at length 14
+
+Lean axiom audit
+'FivePointed.forced_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePointed.largest_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivePointed.every_member_eighteen' depends on axioms: [propext, Classical.choice, Quot.sound]
