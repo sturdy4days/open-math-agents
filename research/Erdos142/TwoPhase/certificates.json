@@ -1,0 +1,38 @@
+[
+  {
+    "base": 23,
+    "width": 23,
+    "excluded_size": 15,
+    "source_cnf_sha256": "f898677014ee87d4c74f7538717387355499b48f81968551cd0eb955505542ce",
+    "text_lrat_sha256": "988214a00c55832dfe01cfaa49470b4bcb997620be7e9123d075b897a9226747",
+    "result": "Verified empty clause from 1895 inputs and 77793 ordered RUP steps.",
+    "solver": "CaDiCaL 2.1.2"
+  },
+  {
+    "base": 24,
+    "width": 24,
+    "excluded_size": 14,
+    "source_cnf_sha256": "f3fa9fbd89b8208b1527b955564bb9f648003fbf01a1b6631462520a3b2bc820",
+    "text_lrat_sha256": "b864375c33569174a3b270260579d92c8a2ba991bf1006b6d5e03de4981a52ab",
+    "result": "Verified empty clause from 1939 inputs and 261381 ordered RUP steps.",
+    "solver": "CaDiCaL 2.1.2"
+  },
+  {
+    "base": 23,
+    "width": 15,
+    "excluded_size": 14,
+    "source_cnf_sha256": "c66c5de04af2a71ab2b73871e9d6968d19592d67d7a0857740afbee945907e51",
+    "text_lrat_sha256": "8792dd662ac27f274931d35831f13d507411b9424f1e93f4900b764a953c9c66",
+    "result": "Verified empty clause from 775 inputs and 810 ordered RUP steps.",
+    "solver": "CaDiCaL 2.1.2"
+  },
+  {
+    "base": 24,
+    "width": 12,
+    "excluded_size": 13,
+    "source_cnf_sha256": "0616628f358bca9bd816fe25b57b84d8d83cf99713741947a063babe33cf098c",
+    "text_lrat_sha256": "587812482c75efed3e1f9777d272c04d5aab61bdc97cd74c19d8762b314a4c82",
+    "result": "Verified empty clause from 505 inputs and 190 ordered RUP steps.",
+    "solver": "CaDiCaL 2.1.2"
+  }
+]
