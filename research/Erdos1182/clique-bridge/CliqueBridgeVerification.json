@@ -1,0 +1,76 @@
+{
+  "method": "Every listed Lean source compiled locally with no errors or warnings. Each archived source was extracted and compared byte for byte with the compiled source. The included replay.py repeats the checks in a fresh directory.",
+  "archive_sha256": "02f9540b7345d023196a586a17d2a3056b6ab60519f4466556657147564a2866",
+  "modules": {
+    "BridgeGraph": {
+      "source_sha256": "0ed94762175fb46a6e79bfecd155de9ab14934204a3ff70070591d0e74f0b1d2",
+      "object_sha256": "27f4c27a26871a987e4168192828feb23b58fe5a838421943d42b8eab1acfbbc",
+      "axioms": [
+        "'BBHCliqueBridge.connected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.count' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.embed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.exists_small_degree' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "BridgeHigh": {
+      "source_sha256": "90014925574de933bb9494a5b996fe7e3f42c5034a9e60e6ff25a4e64a4def83",
+      "object_sha256": "851349ec0b88dd77d754153484a33860d312d18def36ab55bff6b827966362dc",
+      "axioms": [
+        "'BBHCliqueBridge.from_independent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.from_clique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.high_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.attachment_high' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "BridgeLow": {
+      "source_sha256": "4d5d060d3273116002db252a0ec79e9c043e5fbf7632e92e16ad1be8e95d7260",
+      "object_sha256": "6ece0134215ca078add249c06126cf3cf528c787759ecff764233116d746952a",
+      "axioms": [
+        "'BBHCliqueBridge.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "BridgeRamsey": {
+      "source_sha256": "298bd44ea25b3c61f99147157e56cfe8bde6bf51c0143dc3d61238938bba885f",
+      "object_sha256": "118d3ee90374a763fa45b75ad96ad57a35233497d7357cd5aaadded293139f33",
+      "axioms": [
+        "'BBHCliqueBridge.bound_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "BridgeGood": {
+      "source_sha256": "ec7eea98912158802fe2f5079348f9907f4b878af73e0879f71ae8db31d266f0",
+      "object_sha256": "f8f9d120f91ae2bd254c26703e419d79d25957eaa6361630625d2e6d526db702",
+      "axioms": [
+        "'BBHCliqueBridge.bridge_good' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.f_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.good_at_ramsey' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "BridgeArithmetic": {
+      "source_sha256": "1a9339ed569b25c652c9ff0f6a73fb6dd9ded9f9d8400805b8729ce296c936c9",
+      "object_sha256": "54e4137e223aa62078aa530aac838520557c00ecd3b9a75f6e1a0377abc47f4c",
+      "axioms": [
+        "'BBHCliqueBridge.linear_of_step' depends on axioms: [propext, Quot.sound]",
+        "'BBHCliqueBridge.bridge_rate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.quadratic_of_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.sqrt_of_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "BridgeAsymptotic": {
+      "source_sha256": "6b3669883d2bd925e4445cf7d80b4abe0014e3344b8a3ef01470bb6a56fec796",
+      "object_sha256": "4d36a56c911382516342ddd15adefa6ce8f9241b52102fd158177b91eb1b688c",
+      "axioms": [
+        "'BBHCliqueBridge.quadratic_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.sqrt_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.superlinear' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    "FourBridge": {
+      "source_sha256": "bc8b984e1d540cd0b93b7707b4f58aa49d69385b4a28d044a5f00ce11de49ccc",
+      "object_sha256": "8539c92e633196650d32980a2af2db34cd29fca641fd6e97132e24a8651f3faa",
+      "axioms": [
+        "'BBHCliqueBridge.Four.f_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'BBHCliqueBridge.Four.f_five' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    }
+  }
+}
