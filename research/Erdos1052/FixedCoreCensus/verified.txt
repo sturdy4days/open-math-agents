@@ -1,0 +1,50 @@
+Lean 4.33.1. FormalConjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53. Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+27 core and public ancestor Lean sources. Original target is the merged post-fork H2.
+'ForkProduct.two_fork_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.seeded_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.seeded_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.partial_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.binary_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.half_order_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.binary_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.core_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.seeded_allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterFork.normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterFork.later_parent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaterFork.onlySource_of_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Families.two_mod_three_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Families.root_seventeen_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Families.thirteen_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Families.two_hundred_twenty_three_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Families.seven_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Families.five_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Families.mixed_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Families.mixed_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Families.mixed_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Families.mixed_223' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.No343.chain_into_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.No343.mixed_core_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.No343.all_seven_cubes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.No343.impossible_343' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.No343.exponent_multiple_of_256' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.SaturatedThree.closure_fed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.SaturatedThree.closure_spare_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.SaturatedThree.exists_spare_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.SaturatedThree.spare_for_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Census.blocked_invalid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedCore.Census.possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Independent prime-power enumeration: 7857 odd powerful cores.
+Confirmed all row fields; 7391 impossible and 466 survive.
+SHA-256 census.csv 90d5bc04acc9ed8115c12d1e83a845f438ce378e912103d2221dfe37a3582e12
+Confirmed 7857 base rows and 62856 seed-class entries, including inherited obstructions.
+For 101 baseline survivors, every v2(a) from 0 through 7 is impossible.
+Minimum of these cores: 343
+Verified all 5,424 high-valuation exclusions, each again with a single prime divisor per Fermat number.
+Verified saturation, exact donor order, binary seed and final full-order branches for all 151 cores.
+Confirmed 101 unconditional exclusions and 351 remaining cores.
+Separate 100,000-cutoff archive: 236 odd powerful cores, 195 universally excluded in Lean including the 175 valuation failures, 41 remaining possibilities.
+Full 27-source pinned clean replay passed.
+1d666342cc0b0ee90b91acbd339fb3dcab92c82cd5024cb7f5fc59b705a364d5  CoreCensus.zip
+2ac9c8f91d02b3f7c1a5cd20c77733a23cd3d369312a14e7b5f59ca8d6692f05  Verified100k.zip
+72090afad636823c8f78772e44fd0a9edd8c28a0001536935d2bc8bc4f721bdc  CoreCensus.md
