@@ -18,7 +18,7 @@ Write t for the number of old sites a prospective 69-point set omits. It must ad
 
 The unrestricted search found zero witnesses for every t from 0 through 9. A second enumeration chose old deletions first and independently obtained zero at these radii. At radii 7 through 9, the second enumeration partitioned the holes into floor(t/2) groups, so t+1 additions must include a triple in one group.
 
-A second search mode requires at least three added holes in the sparse class. It found no 69-point candidate through t=11. Combined with the separate desk computation in note 180510, which requires a 69-point set to occupy at least six sites in each residue class, this gives at most 56 common sites with W and Hamming distance at least 25. The latter implication uses that publicly reported sparse-class computation. The distance 21 needs no external bound. None of these local exclusions decides r₅(117).
+A second search mode requires at least three added holes in the sparse class. It found no 69-point candidate through t=12. Combined with the separate desk computation in note 180510, which requires a 69-point set to occupy at least six sites in each residue class, this gives at most 55 common sites with W and Hamming distance at least 27. At t=12 the independent old-site-first check visited 1,221,393,768 removal masks counted with anchor multiplicity and found zero witnesses. The latter implication uses that publicly reported sparse-class computation. The distance 21 needs no external bound. None of these local exclusions decides r₅(117).
 
 ## Reproduction
 
@@ -26,7 +26,7 @@ A second search mode requires at least three added holes in the sparse class. It
 python3 verify_exchange.py
 g++ -O3 -std=c++17 exchange_search.cpp -o exchange_search
 ./exchange_search 0 9 0
-./exchange_search 2 11 1
+./exchange_search 2 12 1
 g++ -O3 -std=c++17 confirm_exchanges.cpp -o confirm_exchanges
 ./confirm_exchanges 9 0
 ```

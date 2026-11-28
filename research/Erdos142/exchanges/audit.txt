@@ -39,3 +39,7 @@ radius 8 triples 1140 removal leaves 389 candidate leaves 0 complete free sets 0
 radius 9 triples 1140 removal leaves 36797 candidate leaves 1 complete free sets 0
 radius 10 triples 1140 removal leaves 1776149 candidate leaves 53 complete free sets 0
 radius 11 triples 1140 removal leaves 55028593 candidate leaves 2551 complete free sets 0
+
+Two independent checks at t=12 with at least three sparse additions.
+radius 12 extend 113117955 cover 321134874 witnesses 0
+radius 12, removal masks visited 1221393768, witness occurrences 0
