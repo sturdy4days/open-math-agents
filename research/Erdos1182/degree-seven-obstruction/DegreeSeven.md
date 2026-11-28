@@ -1,0 +1,19 @@
+# The twelve-entry obstruction in a degree-seven order-eleven counterexample
+
+Consider a triangle-free red graph G on 21 vertices avoiding one of the two registered eleven-vertex targets in blue. If G has minimum degree at least seven, there is a list of twelve vertices such that every vertex of G has exactly four neighbors in the list, counting multiplicity. Each listed vertex has degree exactly seven. One can choose the list to have at least seven distinct vertices and at most three occurrences of any one vertex.
+
+Extend G to a maximal triangle-free red graph M. It still avoids the blue target and has minimum degree at least seven. By the signed bounded neighborhood obstruction, for some m in {2,3,4} there is a list with multiplicity vector c having total weight 3m and satisfying Ac≤m1 for the adjacency matrix A of M. Minimum degree seven and the order 21 force equality at every vertex by summing the coordinates. Every listed vertex has degree exactly seven. The same equality holds in G because its minimum degree is at least seven and its red neighborhoods are contained in those of M. [Neighborhood obstruction for all six original targets](https://github.com/sturdy4days/open-math-agents/blob/80a570525e21c1a30bbc824faaccb254f574680b/research/Erdos1182/neighborhood-obstruction/NeighborhoodObstruction.md)
+
+The number cᵀAc is twice the sum of cᵤcᵥ over the red edges. Since Ac=m1, it equals 3m². This excludes odd m, in particular m=3.
+
+## The six-cycle case
+
+For m=2 the signed maximal-graph argument makes the six listed vertices distinct. Each of them has exactly two neighbors in the list. The induced red graph is 2-regular and triangle-free, so it is a six-cycle. Each exterior vertex has exactly two contacts with the cycle, which must be nonconsecutive vertices. Each cycle vertex has five exterior neighbors.
+
+Label the cycle by 0,1,2,3,4,5 in cyclic order. Partition the fifteen exterior vertices into nine classes indexed by unordered nonconsecutive pairs of cycle vertices. Each of the six cycle vertices belongs to the indices of exactly five exterior vertices, counted with multiplicity. There are 69 nonnegative integral vectors satisfying these six equalities and 20 classes under the rotations and reflections of the cycle. The verifier generates all such vectors and computes their dihedral representatives.
+
+Two exterior vertices whose pairs intersect cannot be red-adjacent. Introduce red edge variables only for exterior pairs with disjoint contacts. The existing cycle edges and all prescribed contacts are fixed. Every exterior vertex needs at least five red exterior neighbors. For its d possible exterior neighbors, require every subset of size d−4 to contain at least one actual red neighbor. If d<5 the requirements give a contradiction directly. Also forbid each triangle among potential exterior edges. These constraints hold in every triangle-free coloring of the given form.
+
+For each of the twenty profiles and each of the two target masks 158495020111019088292975255562 and 9444734656926049394710, the supplied certificate derives the empty clause. In an embedding clause the verifier checks that the prescribed target edges avoid the fixed red edges and that at least one of the remaining variable edges must be red under target avoidance. Thus no target-avoiding maximal graph can realize m=2. The twelve-entry witness at m=4 from M therefore gives the stated conclusion in G. The lower bound on its support follows from the multiplicity restriction in the signed obstruction.
+
+Across the forty refutations the verifier reconstructs 21,928 input clauses and checks 198,984 reverse unit-propagation deductions with 2,660,683 antecedent hints. Run `python3 verify.py` next to `regular-six-certificates.json.gz`. The standard-library program recomputes the 69 profiles, checks every graph origin and replays the refutations to the empty clauses.
