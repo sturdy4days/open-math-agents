@@ -1,0 +1,67 @@
+Direct interval search, length 117 and target 69
+117 69 0 nodes 32579346 cores 0 solutions 0
+117 69 1 nodes 2330464111 cores 2 solutions 0
+117 69 2 nodes 107489752 cores 0 solutions 0
+117 69 3 nodes 11324850488 cores 26188 solutions 0
+
+Centered certificate replay
+Centered upper bound {'split': 69191, 'packing': 69192}
+
+All centered cores, by full pairs and individually eligible radii
+center=1 pairs=30 cores=38 eligible_max=2 target_solutions=0 nodes=644003 branches=322001 packing_leaves=321948 units=240110 max_depth=32
+eligible 0 : 29
+eligible 1 : 8
+eligible 2 : 1
+
+center=1 pairs=29 cores=7570 eligible_max=6 target_solutions=0 nodes=3006861 branches=1503430 packing_leaves=1496150 units=927226 max_depth=36
+eligible 0 : 2899
+eligible 1 : 2968
+eligible 2 : 1273
+eligible 3 : 369
+eligible 4 : 52
+eligible 5 : 7
+eligible 6 : 2
+
+center=1 pairs=28 cores=548222 eligible_max=9 target_solutions=0 nodes=15414419 branches=7707209 packing_leaves=7277746 units=3948853 max_depth=40
+eligible 0 : 80132
+eligible 1 : 169644
+eligible 2 : 158736
+eligible 3 : 89826
+eligible 4 : 36120
+eligible 5 : 10878
+eligible 6 : 2455
+eligible 7 : 378
+eligible 8 : 52
+eligible 9 : 1
+
+center=1 pairs=27 cores=19853832 eligible_max=13 target_solutions=0 nodes=91161065 branches=45580532 packing_leaves=33907631 units=20329769 max_depth=43
+eligible 0 : 812870
+eligible 1 : 2932570
+eligible 2 : 4842901
+eligible 3 : 4894172
+eligible 4 : 3442184
+eligible 5 : 1818911
+eligible 6 : 760383
+eligible 7 : 259233
+eligible 8 : 72005
+eligible 9 : 15673
+eligible 10 : 2603
+eligible 11 : 292
+eligible 12 : 32
+eligible 13 : 3
+
+Lean axiom audit
+'FiveMirror.core_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMirror.singleton_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMirror.defect_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMirror.symmetric_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMirror.defect_parity_117' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMirror.centered_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMirror.off_center_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveMirror.r5_117_at_least_68' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Largest actual extensions with the same symmetric core, decimal witnesses
+core_size=61 maximum_size=63 witness_decimal=160789725056476138655597890710945263
+core_size=59 maximum_size=64 witness_decimal=160789725056173907205202231091150319
+core_size=57 maximum_size=65 witness_decimal=155350882502081508791323905698093815
+core_size=55 maximum_size=65 witness_decimal=112890478127229032060346757463078837
