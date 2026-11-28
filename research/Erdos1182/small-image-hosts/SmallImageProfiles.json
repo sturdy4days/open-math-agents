@@ -1,0 +1,858 @@
+{
+  "grotzsch_dependency": "93f92f6661e7578261be15655fcc9f1dd8cf19d146d2ae24fc4647d62ce9d408",
+  "circular_dependency": "39a891d78de1f9638d2e29a03564f7666a7938425462cd56a178c7a0d500441d",
+  "catalogue": [
+    {
+      "n": 1,
+      "parents": 1,
+      "extensions": 1,
+      "maximal": 1,
+      "classes": 1
+    },
+    {
+      "n": 2,
+      "parents": 1,
+      "extensions": 2,
+      "maximal": 1,
+      "classes": 1
+    },
+    {
+      "n": 3,
+      "parents": 1,
+      "extensions": 4,
+      "maximal": 3,
+      "classes": 1
+    },
+    {
+      "n": 4,
+      "parents": 1,
+      "extensions": 8,
+      "maximal": 3,
+      "classes": 2
+    },
+    {
+      "n": 5,
+      "parents": 2,
+      "extensions": 32,
+      "maximal": 10,
+      "classes": 3
+    },
+    {
+      "n": 6,
+      "parents": 3,
+      "extensions": 96,
+      "maximal": 24,
+      "classes": 4
+    },
+    {
+      "n": 7,
+      "parents": 4,
+      "extensions": 256,
+      "maximal": 79,
+      "classes": 6
+    },
+    {
+      "n": 8,
+      "parents": 6,
+      "extensions": 768,
+      "maximal": 175,
+      "classes": 10
+    },
+    {
+      "n": 9,
+      "parents": 10,
+      "extensions": 2560,
+      "maximal": 593,
+      "classes": 16
+    },
+    {
+      "n": 10,
+      "parents": 16,
+      "extensions": 8192,
+      "maximal": 1369,
+      "classes": 31
+    },
+    {
+      "n": 11,
+      "parents": 31,
+      "extensions": 31744,
+      "maximal": 4462,
+      "classes": 61
+    }
+  ],
+  "reductions": [
+    {
+      "A1": 1
+    },
+    {
+      "A1": 1
+    },
+    {
+      "layer": 1
+    },
+    {
+      "layer": 2
+    },
+    {
+      "layer": 2,
+      "A2": 1
+    },
+    {
+      "layer": 4
+    },
+    {
+      "layer": 6
+    },
+    {
+      "layer": 9,
+      "A3": 1
+    },
+    {
+      "layer": 15,
+      "Gr\u00f6tzsch": 1
+    },
+    {
+      "layer": 29,
+      "Gr\u00f6tzsch": 1,
+      "profile": 1
+    },
+    {
+      "layer": 57,
+      "Gr\u00f6tzsch": 1,
+      "profile": 2,
+      "A4": 1
+    }
+  ],
+  "profiles": [
+    {
+      "core": "R10x30",
+      "host": 21,
+      "symmetries": 120,
+      "positive_profiles": 167960,
+      "clique_profiles": 123850,
+      "placement_profiles": 44110,
+      "maximal_independent_sets": [
+        [
+          0,
+          1,
+          5,
+          9
+        ],
+        [
+          0,
+          2,
+          7,
+          8
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          5,
+          6,
+          7
+        ],
+        [
+          4,
+          6,
+          8,
+          9
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          5,
+          7
+        ],
+        [
+          0,
+          8,
+          9
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          9
+        ],
+        [
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          4,
+          8
+        ],
+        [
+          3,
+          4,
+          6
+        ],
+        [
+          5,
+          6,
+          9
+        ],
+        [
+          6,
+          7,
+          8
+        ]
+      ],
+      "targets": [
+        {
+          "target": "158495020111019088292975255562",
+          "source": "1361b0736cb0937565a2547841add6bb09a68e295768da6bde2dcb21d470a799",
+          "base_colorings": 7,
+          "distinct_quotas": 690
+        },
+        {
+          "target": "9444734656926049394710",
+          "source": "b75606106850709f6df1e2f4ec08c147c0fd3723495ce74f0ce4792351f25022",
+          "base_colorings": 6,
+          "distinct_quotas": 430
+        }
+      ]
+    },
+    {
+      "core": "R10x30",
+      "host": 23,
+      "symmetries": 120,
+      "positive_profiles": 497420,
+      "clique_profiles": 476740,
+      "placement_profiles": 20680,
+      "maximal_independent_sets": [
+        [
+          0,
+          1,
+          5,
+          9
+        ],
+        [
+          0,
+          2,
+          7,
+          8
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          5,
+          6,
+          7
+        ],
+        [
+          4,
+          6,
+          8,
+          9
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          5,
+          7
+        ],
+        [
+          0,
+          8,
+          9
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          9
+        ],
+        [
+          2,
+          3,
+          7
+        ],
+        [
+          2,
+          4,
+          8
+        ],
+        [
+          3,
+          4,
+          6
+        ],
+        [
+          5,
+          6,
+          9
+        ],
+        [
+          6,
+          7,
+          8
+        ]
+      ],
+      "targets": [
+        {
+          "target": "14855280693082744087392632874",
+          "source": "0ad3c1a9d21c8e506d6946d5c9ef6025c58f59279f3165613d29c133eb0f6390",
+          "base_colorings": 12,
+          "distinct_quotas": 1050
+        },
+        {
+          "target": "4951760378943817067685560330",
+          "source": "408f6cefb30ef8dd6b7611db3f249eda0237ca5e79c2c772a755b29f2c973986",
+          "base_colorings": 11,
+          "distinct_quotas": 960
+        },
+        {
+          "target": "604831853708092460023990",
+          "source": "e3cced704a9b12720b53e9eb3bb2e4e9807ba439f27b1aea5c45876cd17500c3",
+          "base_colorings": 12,
+          "distinct_quotas": 1050
+        },
+        {
+          "target": "40564825856395375891792278241302",
+          "source": "7c88e718da27fb57337509a1c418fb9c992982b4fe6a3e31c3182b396545108c",
+          "base_colorings": 10,
+          "distinct_quotas": 810
+        }
+      ]
+    },
+    {
+      "core": "R11x57",
+      "host": 21,
+      "symmetries": 4,
+      "positive_profiles": 184756,
+      "clique_profiles": 91980,
+      "placement_profiles": 92776,
+      "maximal_independent_sets": [
+        [
+          0,
+          1,
+          9,
+          10
+        ],
+        [
+          0,
+          5,
+          7,
+          8
+        ],
+        [
+          0,
+          5,
+          8,
+          10
+        ],
+        [
+          0,
+          7,
+          8,
+          9
+        ],
+        [
+          0,
+          8,
+          9,
+          10
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          4,
+          10
+        ],
+        [
+          1,
+          3,
+          4,
+          9
+        ],
+        [
+          1,
+          4,
+          9,
+          10
+        ],
+        [
+          2,
+          3,
+          4,
+          6
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          2,
+          5,
+          6
+        ],
+        [
+          2,
+          5,
+          10
+        ],
+        [
+          3,
+          6,
+          7
+        ],
+        [
+          3,
+          7,
+          9
+        ]
+      ],
+      "targets": [
+        {
+          "target": "158495020111019088292975255562",
+          "source": "ee604859d29d8d55d3bb977b3f22f29c9e65582605bc6a5ee86350ecac56c0a3",
+          "base_colorings": 189,
+          "distinct_quotas": 704
+        },
+        {
+          "target": "9444734656926049394710",
+          "source": "189bfee0aa5ba1e4a5fbe1794331d4fc072e7036c93b90d269bb525e82e559e2",
+          "base_colorings": 166,
+          "distinct_quotas": 610
+        }
+      ]
+    },
+    {
+      "core": "R11x57",
+      "host": 23,
+      "symmetries": 4,
+      "positive_profiles": 646646,
+      "clique_profiles": 530270,
+      "placement_profiles": 116376,
+      "maximal_independent_sets": [
+        [
+          0,
+          1,
+          9,
+          10
+        ],
+        [
+          0,
+          5,
+          7,
+          8
+        ],
+        [
+          0,
+          5,
+          8,
+          10
+        ],
+        [
+          0,
+          7,
+          8,
+          9
+        ],
+        [
+          0,
+          8,
+          9,
+          10
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          4,
+          10
+        ],
+        [
+          1,
+          3,
+          4,
+          9
+        ],
+        [
+          1,
+          4,
+          9,
+          10
+        ],
+        [
+          2,
+          3,
+          4,
+          6
+        ],
+        [
+          5,
+          6,
+          7,
+          8
+        ],
+        [
+          2,
+          5,
+          6
+        ],
+        [
+          2,
+          5,
+          10
+        ],
+        [
+          3,
+          6,
+          7
+        ],
+        [
+          3,
+          7,
+          9
+        ]
+      ],
+      "targets": [
+        {
+          "target": "14855280693082744087392632874",
+          "source": "f62bcad5c711f818435703c2ea0bda815e8c60763b2ac58585813b636a37eccd",
+          "base_colorings": 241,
+          "distinct_quotas": 914
+        },
+        {
+          "target": "4951760378943817067685560330",
+          "source": "18a5ce00c45a42e1ebe7cfed4907794843d80fb463db7d39eba2998553d48094",
+          "base_colorings": 274,
+          "distinct_quotas": 1036
+        },
+        {
+          "target": "604831853708092460023990",
+          "source": "352a09a6bf3d2238bd59acd5e56b288a01db9cca34d3990ed7d8b8b2b1edeb29",
+          "base_colorings": 262,
+          "distinct_quotas": 988
+        },
+        {
+          "target": "40564825856395375891792278241302",
+          "source": "2ca8d60fafc128dd361d6150ab269a78ac694110fc8236d6553b7158f1ecc8d3",
+          "base_colorings": 260,
+          "distinct_quotas": 985
+        }
+      ]
+    },
+    {
+      "core": "R11x60",
+      "host": 21,
+      "symmetries": 24,
+      "positive_profiles": 184756,
+      "clique_profiles": 99770,
+      "placement_profiles": 84986,
+      "maximal_independent_sets": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          5,
+          7,
+          8
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          4,
+          10
+        ],
+        [
+          1,
+          3,
+          4,
+          9
+        ],
+        [
+          1,
+          4,
+          9,
+          10
+        ],
+        [
+          1,
+          8,
+          9,
+          10
+        ],
+        [
+          2,
+          3,
+          4,
+          6
+        ],
+        [
+          2,
+          4,
+          6,
+          10
+        ],
+        [
+          2,
+          5,
+          6,
+          10
+        ],
+        [
+          3,
+          4,
+          6,
+          9
+        ],
+        [
+          3,
+          6,
+          7,
+          9
+        ],
+        [
+          4,
+          6,
+          9,
+          10
+        ],
+        [
+          0,
+          1,
+          8
+        ],
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          8,
+          10
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "targets": [
+        {
+          "target": "158495020111019088292975255562",
+          "source": "1fcf07c08522b1a710a09f6da156da73ef8b678ab97e8d7756f41c3655f216a9",
+          "base_colorings": 53,
+          "distinct_quotas": 1086
+        },
+        {
+          "target": "9444734656926049394710",
+          "source": "53415dcfb167ee854462cbbbe94d0ba8283f1ae323c4aca05bce170183559109",
+          "base_colorings": 43,
+          "distinct_quotas": 754
+        }
+      ]
+    },
+    {
+      "core": "R11x60",
+      "host": 23,
+      "symmetries": 24,
+      "positive_profiles": 646646,
+      "clique_profiles": 552019,
+      "placement_profiles": 94627,
+      "maximal_independent_sets": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          5,
+          7,
+          8
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          4,
+          10
+        ],
+        [
+          1,
+          3,
+          4,
+          9
+        ],
+        [
+          1,
+          4,
+          9,
+          10
+        ],
+        [
+          1,
+          8,
+          9,
+          10
+        ],
+        [
+          2,
+          3,
+          4,
+          6
+        ],
+        [
+          2,
+          4,
+          6,
+          10
+        ],
+        [
+          2,
+          5,
+          6,
+          10
+        ],
+        [
+          3,
+          4,
+          6,
+          9
+        ],
+        [
+          3,
+          6,
+          7,
+          9
+        ],
+        [
+          4,
+          6,
+          9,
+          10
+        ],
+        [
+          0,
+          1,
+          8
+        ],
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          3,
+          7
+        ],
+        [
+          5,
+          6,
+          7
+        ],
+        [
+          5,
+          8,
+          10
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ],
+      "targets": [
+        {
+          "target": "14855280693082744087392632874",
+          "source": "d562f87cf761e89d8670101fc7d120f41b9c11364c3c1c9de154cc08a4cfc972",
+          "base_colorings": 61,
+          "distinct_quotas": 1158
+        },
+        {
+          "target": "4951760378943817067685560330",
+          "source": "7597e17ad8e9519665e07c76b42bee1ac2bc27e0a22ae51bec49a49c47a49f2a",
+          "base_colorings": 61,
+          "distinct_quotas": 1212
+        },
+        {
+          "target": "604831853708092460023990",
+          "source": "f4549b043e42e15eea6b0368c9356ce408a4cfe2dc21dfcaf413b1ac95a86c04",
+          "base_colorings": 53,
+          "distinct_quotas": 996
+        },
+        {
+          "target": "40564825856395375891792278241302",
+          "source": "01a9f793d0a7fd0b73a891ccbd5ec148087d9360a08a18b04a7a41ae722c03d3",
+          "base_colorings": 60,
+          "distinct_quotas": 1176
+        }
+      ]
+    }
+  ],
+  "total_profiles": 2328184,
+  "base_colorings": 1781
+}
