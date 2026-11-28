@@ -1,0 +1,31 @@
+Lean 4.33.1
+formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Independently verified all 58 excluded prime divisors of a/8.
+Verified 30 prime exclusions and 67 Lucas certificates.
+'Exponent257.exclude_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Exponent257.excluded_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Exponent257.actual_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+'Exponent257.four_possible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.two_distinct_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Verified 11 composite exponents and 21 Lucas certificates.
+'Range257Late.excludes421' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Range257Late.excludes431' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes70613' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes74951' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes84109' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes85849' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes91123' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes96721' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes104353' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes105799' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes108539' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes112547' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pair257.excludes118331' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.shortlisted_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.two_distinct_818056' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Exponent257.small_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
