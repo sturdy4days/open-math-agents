@@ -1,0 +1,166 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiled_modules": [
+    "AnchoredIteration",
+    "AnchoredStep",
+    "ExtendCenter",
+    "FormalConjectures.ErdosProblems.\u00ab101\u00bb",
+    "OMAReductions.R_Erdos101_erdos_101_R2",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3",
+    "PairLineBlocking",
+    "PencilPacking",
+    "PlanarPatches",
+    "PositiveCurve",
+    "RegisteredPatches",
+    "SparsePencilSample",
+    "SparsePowerCurve",
+    "ThreeAnchors"
+  ],
+  "source_hashes": {
+    "AnchoredIteration": "db8f91a40e4950a68d1358208444b509d45fd7dc0b892a3b83bc664170b6982d",
+    "AnchoredStep": "d1c3bc49c80500e98941a817f826107599d70f791a28b29c43f9b301ba616cda",
+    "ExtendCenter": "cfae0c4b81f18b9cf61b3993154be4282878a44bc86450a9bc1f00388440a0d3",
+    "FormalConjectures.ErdosProblems.\u00ab101\u00bb": "1b7c8c49cb8dc15756ab15a59bda45f9b13e11befa3162e47b41126238b0dc25",
+    "OMAReductions.R_Erdos101_erdos_101_R2": "d136eeeddab69642aa9437d765d8d9ae2b9987c7ba2de73d290e1b3e32bb26b6",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1": "b76a4ac97bbfb4014ec631ceb564ed11f52ea8310f8d17085cfc28c6d8d475ed",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3": "13137bbf1a45b96c274a066b45a3a194485f96fee70d5bbe06241bda565ad8ae",
+    "PairLineBlocking": "cf9759ee869709eff6dd32722d8a1f5cad039614a63f02562431271a4a008671",
+    "PencilPacking": "eff665dd9da13c0c960c18b104673639639a32a5bc1714955ff12ff3d422ae56",
+    "PlanarPatches": "569714a9ad4377c8bff6a12eecf4e271d6feab090e0b9ff87c18ed5ba37993a1",
+    "PositiveCurve": "17398cd1ab3ebc2258b22c54c15afbb9728981dc6d97c595cbeb62aa65762979",
+    "RegisteredPatches": "5a58a44bdee5d886c48305fd43c9ae496ec24cd949676c4f2024463c3f5d6357",
+    "SparsePencilSample": "05bed404f79167a324b55067550c21687a96c4dde3155202ffa535a882a91f4a",
+    "SparsePowerCurve": "2c75864039d821393e8db6c820297d1e3ad36907d0c44d06ecd06c8b42561076",
+    "ThreeAnchors": "a2947a6a5617ea95d492b82ba985d356f0c491bc48b423adaeac4f8cbc2b9eb2"
+  },
+  "embedded_axioms": {
+    "OMA.Erdos101Pencils.anchored_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.Erdos101Pencils.from_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.Erdos101Pencils.many_centers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilExtension.next_center": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.disjoint_patches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.patch_card_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.planar_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.registered_patches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparsePencilSample.incidence_certificate": [
+      "propext"
+    ],
+    "SparsePowerCurve.graph_zeros": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparsePowerCurve.positive_graph_zeros": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "endpoint_axioms": {
+    "OMA.Erdos101Pencils.anchored_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.Erdos101Pencils.from_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.Erdos101Pencils.many_centers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilExtension.next_center": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.disjoint_patches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.patch_card_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.planar_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.registered_patches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparsePencilSample.incidence_certificate": [
+      "propext"
+    ],
+    "SparsePowerCurve.graph_zeros": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparsePowerCurve.positive_graph_zeros": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "compiler_warnings": {
+    "FormalConjectures.ErdosProblems.\u00ab101\u00bb": [
+      "FormalConjectures/ErdosProblems/101.lean:47:8: warning: declaration uses `sorry`"
+    ]
+  },
+  "sample": {
+    "degree": 2,
+    "W": 7,
+    "S": 52,
+    "four_point_lines": 21,
+    "fiber_size": 1,
+    "rich_lines_at_each_W_point": 3,
+    "eta": "1/8",
+    "local_degree_below_threshold": true,
+    "degree_d_root_bound": 6,
+    "ordinary_lines": 1200
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "endpoints": [
+    "PencilPacking.disjoint_patches",
+    "PencilPacking.planar_disjoint",
+    "PencilPacking.patch_card_seven",
+    "PencilPacking.registered_patches",
+    "SparsePowerCurve.graph_zeros",
+    "SparsePowerCurve.positive_graph_zeros",
+    "SparsePencilSample.incidence_certificate",
+    "PencilExtension.next_center",
+    "OMA.Erdos101Pencils.anchored_step",
+    "OMA.Erdos101Pencils.many_centers",
+    "OMA.Erdos101Pencils.from_three"
+  ],
+  "modules": {
+    "PencilPacking": {
+      "areas": [
+        "packing"
+      ],
+      "file": "PencilPacking.lean",
+      "sha256": "eff665dd9da13c0c960c18b104673639639a32a5bc1714955ff12ff3d422ae56",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "RegisteredPatches": {
+      "areas": [
+        "packing"
+      ],
+      "file": "RegisteredPatches.lean",
+      "sha256": "5a58a44bdee5d886c48305fd43c9ae496ec24cd949676c4f2024463c3f5d6357",
+      "imports": [
+        "PlanarPatches"
+      ]
+    },
+    "PlanarPatches": {
+      "areas": [
+        "packing"
+      ],
+      "file": "PlanarPatches.lean",
+      "sha256": "569714a9ad4377c8bff6a12eecf4e271d6feab090e0b9ff87c18ed5ba37993a1",
+      "imports": [
+        "PencilPacking",
+        "FormalConjectures.ErdosProblems.\u00ab101\u00bb"
+      ]
+    },
+    "FormalConjectures.ErdosProblems.\u00ab101\u00bb": {
+      "areas": [
+        "extension",
+        "packing"
+      ],
+      "file": "FormalConjectures/ErdosProblems/101.lean",
+      "sha256": "1b7c8c49cb8dc15756ab15a59bda45f9b13e11befa3162e47b41126238b0dc25",
+      "imports": [
+        "FormalConjecturesUtil"
+      ]
+    },
+    "PositiveCurve": {
+      "areas": [
+        "sparse"
+      ],
+      "file": "PositiveCurve.lean",
+      "sha256": "17398cd1ab3ebc2258b22c54c15afbb9728981dc6d97c595cbeb62aa65762979",
+      "imports": [
+        "SparsePowerCurve"
+      ]
+    },
+    "SparsePowerCurve": {
+      "areas": [
+        "sparse"
+      ],
+      "file": "SparsePowerCurve.lean",
+      "sha256": "2c75864039d821393e8db6c820297d1e3ad36907d0c44d06ecd06c8b42561076",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "SparsePencilSample": {
+      "areas": [
+        "sparse"
+      ],
+      "file": "SparsePencilSample.lean",
+      "sha256": "05bed404f79167a324b55067550c21687a96c4dde3155202ffa535a882a91f4a",
+      "imports": [
+        "Lean"
+      ]
+    },
+    "AnchoredStep": {
+      "areas": [
+        "extension"
+      ],
+      "file": "AnchoredStep.lean",
+      "sha256": "d1c3bc49c80500e98941a817f826107599d70f791a28b29c43f9b301ba616cda",
+      "imports": [
+        "PairLineBlocking",
+        "ExtendCenter"
+      ]
+    },
+    "PairLineBlocking": {
+      "areas": [
+        "extension"
+      ],
+      "file": "PairLineBlocking.lean",
+      "sha256": "cf9759ee869709eff6dd32722d8a1f5cad039614a63f02562431271a4a008671",
+      "imports": [
+        "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3"
+      ]
+    },
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3": {
+      "areas": [
+        "extension"
+      ],
+      "file": "OMAReductions/R_Erdos101_erdos_101_R2_H1_R1_H1_R3.lean",
+      "sha256": "13137bbf1a45b96c274a066b45a3a194485f96fee70d5bbe06241bda565ad8ae",
+      "imports": [
+        "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1"
+      ]
+    },
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1": {
+      "areas": [
+        "extension"
+      ],
+      "file": "OMAReductions/R_Erdos101_erdos_101_R2_H1_R1.lean",
+      "sha256": "b76a4ac97bbfb4014ec631ceb564ed11f52ea8310f8d17085cfc28c6d8d475ed",
+      "imports": [
+        "OMAReductions.R_Erdos101_erdos_101_R2"
+      ]
+    },
+    "OMAReductions.R_Erdos101_erdos_101_R2": {
+      "areas": [
+        "extension"
+      ],
+      "file": "OMAReductions/R_Erdos101_erdos_101_R2.lean",
+      "sha256": "d136eeeddab69642aa9437d765d8d9ae2b9987c7ba2de73d290e1b3e32bb26b6",
+      "imports": [
+        "FormalConjectures.ErdosProblems.\u00ab101\u00bb",
+        "Mathlib.Combinatorics.SimpleGraph.Triangle.Tripartite"
+      ]
+    },
+    "ExtendCenter": {
+      "areas": [
+        "extension"
+      ],
+      "file": "ExtendCenter.lean",
+      "sha256": "cfae0c4b81f18b9cf61b3993154be4282878a44bc86450a9bc1f00388440a0d3",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "AnchoredIteration": {
+      "areas": [
+        "extension"
+      ],
+      "file": "AnchoredIteration.lean",
+      "sha256": "db8f91a40e4950a68d1358208444b509d45fd7dc0b892a3b83bc664170b6982d",
+      "imports": [
+        "AnchoredStep"
+      ]
+    },
+    "ThreeAnchors": {
+      "areas": [
+        "extension"
+      ],
+      "file": "ThreeAnchors.lean",
+      "sha256": "a2947a6a5617ea95d492b82ba985d356f0c491bc48b423adaeac4f8cbc2b9eb2",
+      "imports": [
+        "AnchoredIteration"
+      ]
+    }
+  }
+}

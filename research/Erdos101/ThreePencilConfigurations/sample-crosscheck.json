@@ -1,0 +1,5 @@
+{
+  "points_matched": 52,
+  "spoke_masks_recomputed": 1092,
+  "description": "The integer coordinates match the Lean row literals. The mask for each point was recomputed by determinants against all 21 prescribed spokes."
+}

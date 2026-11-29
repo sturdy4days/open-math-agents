@@ -1,0 +1,12 @@
+{
+  "degree": 2,
+  "W": 7,
+  "S": 52,
+  "four_point_lines": 21,
+  "fiber_size": 1,
+  "rich_lines_at_each_W_point": 3,
+  "eta": "1/8",
+  "local_degree_below_threshold": true,
+  "degree_d_root_bound": 6,
+  "ordinary_lines": 1200
+}
