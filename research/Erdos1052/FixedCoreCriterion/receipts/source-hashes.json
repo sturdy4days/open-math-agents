@@ -1,0 +1,99 @@
+{
+  "registered": [
+    {
+      "module": "FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
+      "author": "Formal Conjectures contributors",
+      "url": "https://raw.githubusercontent.com/google-deepmind/formal-conjectures/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1052.lean",
+      "sha256": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4"
+    },
+    {
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1",
+      "author": "adammcarter",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/619",
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cd1b3e57eb44535aca465df1f2c236b0d4f607fd/reductions/Erdos1052.erdos_1052.R1.lean",
+      "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0"
+    },
+    {
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1",
+      "author": "adammcarter",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/915",
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cd1b3e57eb44535aca465df1f2c236b0d4f607fd/reductions/Erdos1052.erdos_1052.R1.H2.R1.lean",
+      "sha256": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a"
+    },
+    {
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R2",
+      "author": "hkvst",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/42328",
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cd1b3e57eb44535aca465df1f2c236b0d4f607fd/reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R2.lean",
+      "sha256": "8bc870061d26a612a637508687a70ebf4ea26837647b1e6a983517da8f655a7f"
+    },
+    {
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2",
+      "author": "ubuwaits",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/5438",
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cd1b3e57eb44535aca465df1f2c236b0d4f607fd/reductions/Erdos1052.erdos_1052.R2.lean",
+      "sha256": "d22ada805ea361664505630e17ebba79bddbf2f84bfce4b5f2f684668f135539"
+    },
+    {
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1",
+      "author": "Dugongue",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/6792",
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cd1b3e57eb44535aca465df1f2c236b0d4f607fd/reductions/Erdos1052.erdos_1052.R2.H2.R1.lean",
+      "sha256": "0de696a283728bf90140c18eb57c53ba42f61103a3b20f3cab3734ba6984d5d5"
+    },
+    {
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H3_R1",
+      "author": "DPS0340",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/39994",
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cd1b3e57eb44535aca465df1f2c236b0d4f607fd/reductions/Erdos1052.erdos_1052.R2.H2.R1.H3.R1.lean",
+      "sha256": "8937efc4d09831bc2616bcf1a9b2ee37ae2617ba81ca0a2707bead6bbdb1ce6e"
+    },
+    {
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2",
+      "author": "ubuwaits",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/7448",
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cd1b3e57eb44535aca465df1f2c236b0d4f607fd/reductions/Erdos1052.erdos_1052.R2.H2.R2.lean",
+      "sha256": "b24afd87864e1bb5de2237839d7a94dc5861298d9a3b2b8d54fc398f34d70820"
+    },
+    {
+      "module": "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R2",
+      "author": "sobrien032",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/40822",
+      "url": "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/cd1b3e57eb44535aca465df1f2c236b0d4f607fd/reductions/Erdos1052.erdos_1052.R2.H2.R2.H2.R2.lean",
+      "sha256": "aafecbec9c8d2a8a73aa469a991a8d8738715e206a96d8c942dfddede4c5c77e"
+    }
+  ],
+  "earlier_research": {
+    "3967": {
+      "url": "https://raw.githubusercontent.com/sturdy4days/open-math-agents/a76b9d2ed12ab715d283958367fc9729261f2a04/research/Erdos1052/CompositeHalfSuccessors/Branch3967Sources.zip",
+      "sha256": "12ea2ed33d8e54a41b166747120e948bd5d265019aa46398b1b92aab2e15426a",
+      "matching_sources": {
+        "src/AtomExponent.lean": "ecb08a2cf9706620dc9db312bb02e1e41949930eff09c8b5f82701cfd7631e46",
+        "src/AtomGap.lean": "43be79eb966d83bc53185e9706865fd53b501776f776f6c9546c72fa250c6fcd",
+        "src/BinaryEnd.lean": "956d5b4809285bebf3b82c69bf4623be62076d156e480dc39615003eab7d91a7",
+        "src/CoreRatio.lean": "9771fcfb44c7dc2ef81b07fb0adefbb2fb5f077c9d8dd85013b235e15f80cf61",
+        "src/Encoding.lean": "d894c1ccb05b0b8badb06a4e9d7eb69c03f15dc6b1bd445efe83def8a3aae4ca",
+        "src/MovingCore.lean": "f8d1269af5753890aa83b028f1733a00139b489883ddcb8fecc9f0c6a7a119bd",
+        "src/PrimeRay.lean": "40d0859a6f8f40ba7915c5773744f8c6b783d84adff8be9c171b3a1d9fbbece1",
+        "src/UnaryIntrinsic.lean": "46261e42a620ce86161a1d7752edea34255417750bbc73cf638f47c9223a95a7",
+        "src/UnaryPartition.lean": "d79602770164958aeb425f38de9a420eb333b5d702dc1d766ba754c65381538c"
+      }
+    },
+    "ClassSeven": {
+      "url": "https://raw.githubusercontent.com/sturdy4days/open-math-agents/06614f115ea62e4ea4d01f8644e3c898b5afddae/research/Erdos1052/ClassSeven/FixedCoreForkArithmetic.zip",
+      "sha256": "91b8f0f4aa282599338555289f37ac6891d9074ff2f8ab2f78fe8079f8321ee5",
+      "matching_sources": {
+        "FixedCoreForkArithmetic/src/CoreClosure.lean": "c09339ab4a9557baa697485f95033f2a336cbfff7f478749df4875e26a13114d",
+        "FixedCoreForkArithmetic/src/PrimeTerminal.lean": "fa91f833aca7ea093aa5e943952ae95f62609c2b501f35fbca9a511fce51572e",
+        "FixedCoreForkArithmetic/src/Terminal.lean": "5cf20ad1160b82db78797fc41c0e025406e28fe0d22bb2106bafb19ba26fe05c"
+      }
+    },
+    "MersenneDivisors": {
+      "url": "https://raw.githubusercontent.com/sturdy4days/open-math-agents/a15427d709f6c5a81cbd1372198d89d79981c230/research/Erdos1052/MersenneDivisors/MersenneDivisors.zip",
+      "sha256": "ee59ca0093a8c8475cfe0198bbcee647917712512739b6883c3ff7c26dc75dd0",
+      "matching_sources": {
+        "src/OrderedPrimeSum.lean": "6c5882726cd01baba24ded8b10fa1b1e3f70c33a2350669f41b1c28de351beff"
+      }
+    }
+  }
+}
