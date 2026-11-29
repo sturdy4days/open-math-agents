@@ -1,0 +1,10 @@
+{
+  "schema": 1, "request_id": "catalogue-refresh-48c85f39-verify-001", "request_commit": "7b5a6875734e654a62d98ae2b07990f0fcd7ad53",
+  "mode": "verify-only", "executor": "mac-mini", "outcome": "verified",
+  "started_at": "2026-11-29T17:49:29Z", "checked_at": "2026-11-29T17:49:30Z",
+  "source_repository": "sturdy4days/open-math-agents", "source_branch": "fix/catalogue-refresh-on-content", "expected_commit": "48c85f39b6e4a9308669bf1ffe83c933fe49de08",
+  "head_before_pr_check": "48c85f39b6e4a9308669bf1ffe83c933fe49de08", "head_after_pr_check": "48c85f39b6e4a9308669bf1ffe83c933fe49de08",
+  "target_repository": "lefttosolve2/open-math-agents", "target_branch": "main",
+  "pr_exists": false, "matching_pr_count": 0, "pull_request_created": false,
+  "matching_pull_requests": []
+}
