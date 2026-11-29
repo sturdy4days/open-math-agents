@@ -1,0 +1,27 @@
+{
+  "file": "proofs/Erdos101.erdos_101.R1.H1.R3.H2.R1.H2.R2.H3.R1.H2.R1.H1.lean",
+  "bytes": 12310,
+  "sha256": "66d1e679dc474d7aba0b4641a74949bc284ddab7830690445c31a0334012bb1d",
+  "target": "OMA.R_Erdos101_erdos_101_R1_H1_R3_H2_R1_H2_R2_H3_R1_H2_R1.H1",
+  "parentSourceSha256": "9e973cae8f51a991289747302749cb2faaa7b75fe9917c7520ef65148c5762de",
+  "parentReplayRecordSha256": "1acb9eaee0f896defb7d541e215bc047a778b91c760a6909f31b82bc96cf1fc4",
+  "officialParentIsRegistered": false,
+  "pinnedLean": "4.33.1",
+  "passedPublicLint": true,
+  "linterSha256": "c2980dc4937e730d76ae841c119e43605a0705d10f7fed1f371fb3877c93e67f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "runs": {
+    "Proof": {
+      "seconds": 11.71,
+      "sourceSha256": "66d1e679dc474d7aba0b4641a74949bc284ddab7830690445c31a0334012bb1d"
+    },
+    "Audit": {
+      "seconds": 6.21,
+      "sourceSha256": "9d0821b9360b10df68d882140a0d122f90c6ad812f6eed7d8d42bbfd5cea46f0"
+    }
+  }
+}

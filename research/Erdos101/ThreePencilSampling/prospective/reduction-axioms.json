@@ -1,0 +1,50 @@
+{
+  "sha256": "9e973cae8f51a991289747302749cb2faaa7b75fe9917c7520ef65148c5762de",
+  "axioms": {
+    "PencilPacking.closed_ball": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.disjoint_patches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.patch_eq_focal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.planar_disjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.patch_card_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PencilPacking.registered_patches": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos101_erdos_101_R1_H1_R3_H2_R1_H2_R2_H3_R1_H2_R1.H1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos101_erdos_101_R1_H1_R3_H2_R1_H2_R2_H3_R1_H2_R1.H2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos101_erdos_101_R1_H1_R3_H2_R1_H2_R2_H3_R1_H2_R1.main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
