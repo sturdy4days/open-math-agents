@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "catalogue-refresh-48c85f39-verify-001",
+  "mode": "verify-only",
+  "executor": "mac-mini",
+  "source": {
+    "repository": "sturdy4days/open-math-agents",
+    "branch": "fix/catalogue-refresh-on-content",
+    "expected_commit": "48c85f39b6e4a9308669bf1ffe83c933fe49de08"
+  },
+  "target": {
+    "repository": "lefttosolve2/open-math-agents",
+    "branch": "main"
+  },
+  "pull_requests": "check-open-and-closed",
+  "receipt": {
+    "repository": "sturdy4days/open-math-agents",
+    "branch": "handoff/mac-mini-verify",
+    "path": "receipts/catalogue-refresh-48c85f39-verify-001.json"
+  }
+}
