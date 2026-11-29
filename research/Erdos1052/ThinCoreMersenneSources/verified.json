@@ -1,0 +1,2042 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    "ActiveGeometry",
+    "ActualExponentCutoff",
+    "ActualFiveChain",
+    "ActualFiveMixed",
+    "ActualNo19",
+    "ActualSource",
+    "ActualThirtyOne",
+    "AllThinH1",
+    "AutomaticExtension",
+    "BinaryExcess",
+    "BinaryFour",
+    "ConcreteModels",
+    "CoreAbundance",
+    "CoreDiscount",
+    "CoreReciprocal",
+    "CoreTail",
+    "DonorClosed",
+    "DonorPrimeFacts",
+    "DonorRules",
+    "DonorSieve",
+    "DonorTile0",
+    "DonorTile1",
+    "DonorTile10",
+    "DonorTile2",
+    "DonorTile3",
+    "DonorTile4",
+    "DonorTile5",
+    "DonorTile6",
+    "DonorTile7",
+    "DonorTile8",
+    "DonorTile9",
+    "ExplicitPrimeDensity",
+    "ExponentOrder",
+    "ExtensionModels",
+    "FermatOdd32",
+    "FermatOneTwentyEight",
+    "FermatSevenCertificate",
+    "FermatSixCertificate",
+    "FermatSixtyFour",
+    "FermatSteps",
+    "FiveMixed",
+    "FiveParent",
+    "FiveParentModels",
+    "ForcedIntervals",
+    "ForcedSpectrum",
+    "ForcedTriplesTable",
+    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
+    "FourMass",
+    "FourMixed",
+    "FrozenArithmetic",
+    "FrozenList",
+    "FrozenSingleton",
+    "InsertAdmissible",
+    "InsertThreshold",
+    "LeafAxiomAudit",
+    "MersenneMass",
+    "NonlinearSource",
+    "NormalizedH1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H2_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R2",
+    "OneTernary",
+    "OnlyNineteen",
+    "OrderedPrimeSum",
+    "Prime257Base",
+    "PrimeBudget",
+    "PriorNo19Core",
+    "Quantitative",
+    "ResidualSparsity",
+    "SeedDyadic",
+    "SeedFloor",
+    "SharpRemainder",
+    "SharpSmall",
+    "SimpleClosure",
+    "SingletonDonor",
+    "SingletonHigh",
+    "SmallA",
+    "SmallExponentTable",
+    "SourceLifting",
+    "TerminalProductCap",
+    "TernaryDonor",
+    "ThickFinite",
+    "ThickLedger",
+    "ThickRates",
+    "ThinExtensions",
+    "ThreeMixed",
+    "TripleSpectrum",
+    "UniformBand"
+  ],
+  "axioms": {
+    "DonorSieve.accept_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.candidate_of_rules": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.card_candidates": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DonorSieve.fiveParents_card": [
+      "propext",
+      "Quot.sound"
+    ],
+    "DonorSieve.fiveParents_iff_model": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.five_parent_of_rules": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.join": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1009": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime101": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1019": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1033": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime107": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1087": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime109": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1097": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1109": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1117": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1123": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime113": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1153": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1163": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1187": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1279": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1303": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1307": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime131": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime137": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1373": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime139": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1423": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1429": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1433": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1447": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1459": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1489": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime149": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime151": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1523": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1543": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1549": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime157": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1579": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1583": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1613": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime163": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1657": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime167": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1697": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1699": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1709": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1723": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime173": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1789": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime179": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime181": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1823": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1877": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1879": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime191": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime193": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1933": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime197": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime199": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime1997": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime2017": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime2027": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime2063": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime211": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime227": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime229": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime233": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime239": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime241": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime251": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime257": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime263": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime269": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime271": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime277": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime281": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime283": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime29": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime307": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime313": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime317": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime337": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime347": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime359": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime367": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime37": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime373": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime379": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime383": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime389": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime397": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime401": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime41": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime421": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime43": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime431": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime439": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime443": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime449": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime457": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime461": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime463": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime467": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime47": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime491": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime499": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime503": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime523": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime53": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime541": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime547": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime569": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime577": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime587": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime59": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime593": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime599": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime601": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime607": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime613": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime617": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime641": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime647": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime653": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime659": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime67": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime677": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime691": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime709": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime71": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime719": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime73": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime733": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime739": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime743": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime751": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime769": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime773": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime787": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime79": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime821": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime827": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime829": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime83": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime839": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime859": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime877": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime883": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime89": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime907": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime919": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime929": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime937": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime953": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime967": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime97": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime977": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime983": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.prime997": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.reject_composite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DonorSieve.tile9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FermatSevenCertificate.cert407477800048937789623": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FermatSevenCertificate.cert5704689200685129054721": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FermatSevenCertificate.cert59649589127497217": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FermatSixCertificate.cert67280421310721": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "InsertThreshold.barrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "InsertThreshold.cutoff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "InsertThreshold.insert_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "InsertThreshold.linear_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MersenneMass.abundance_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MersenneMass.abundance_tail_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MersenneMass.envelope_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Prime257Base.pow_not_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Prime257Base.pow_one": [
+      "propext",
+      "Quot.sound"
+    ],
+    "Prime257Base.power_eval": [
+      "propext",
+      "Quot.sound"
+    ],
+    "PrimeBudget.cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBudget.finite_exponent_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBudget.ordered_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBudget.prime_moment_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBudget.quantile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeBudget.transfer_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeDensity.initial_prime_sum_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeDensity.primeCounting_mul_log_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SmallExponentTable.below_107": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SmallExponentTable.card_small": [
+      "propext",
+      "Quot.sound"
+    ],
+    "SmallExponentTable.sum_small": [
+      "propext",
+      "Quot.sound"
+    ],
+    "ThickLedger.actual_exponent_cutoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.actual_five_mixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.anti_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.at_least_three_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.at_most_one_ternary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.at_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.bounded_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.clean_223": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.core_abundance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.core_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.cost_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.exact_masses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.exp_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.exp_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.exp_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.finite_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.five_of_forced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.forced_envelope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.forced_intervals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.four_from_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.four_other": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.from_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.gain_after_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.gain_of_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.last_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.live_exponent_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.live_finite_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.low_from_factors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.mixed_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.nineteen_square_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.nineteen_width_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.not_small_mersenne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.odd_exp_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.ordered_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.pure_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.pure_tail_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.rate_little_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.reciprocal_after_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.reciprocal_after_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.registered_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.repeated_product_discount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.residual_little_o": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.sharp_abundance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.sharp_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.sharp_two_remainder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.sharpened_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.simple_product_le_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.simple_vone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.sixteen_from_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.small_after_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.small_if_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.square_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.sum_width_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.surviving_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.three_donor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.three_from_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.three_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.triple_spectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.triple_spectrum_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.two_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickLedger.width_inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.actual_nonwieferich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.actual_source": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.exponent_congruence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.exponent_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.linear_or_common_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.linear_supplier_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.mersenne_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.one_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.outside_simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.simple_nonwieferich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.simple_shift_dvd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.simple_shift_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.simple_shift_no_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThickSource.source_valuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.SeedOrder.binary_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.SeedOrder.half_period_valuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.active_65537": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.actual_above_nine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.actual_five_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.actual_nineteen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.actual_nineteen_first_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.actual_thirty_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.admissible_insert_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.admissible_of_uniform_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.admissible_with_65537_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.all_thin_H1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.arbitrarily_large_65537": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.automatic_extension": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.automatic_space": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.binary_regimes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.blocked_margin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.concrete_models": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.donor_primes_rules": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.excluded_insert_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.excluded_lt_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.excluded_small_member": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.excludes_2273": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.exists_proper_admissible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.extension_iff_nextScore": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.factor_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.factor_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.forbid_32_mod64": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.forced_65537_mod32": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.forced_pair_mod128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.forced_pair_mod256": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.frozen_2273": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.frozen_band": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.frozen_seed_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.frozen_seed_classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.frozen_seed_members": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.full_universal_2273": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.hereditary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.inflated_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.large_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.member_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.model_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.negative_donor_is_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.no_eight_mod_sixteen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.no_nineteen_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.nonfive_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.normalized_H1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.one_le_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.only_nineteen_H1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.optimal_uniform_coefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.pair_excluded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.repeated_three_or_seventeen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.score_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.seed_2273": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.seed_65537": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.seed_prime_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.simple_child_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_2273": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_65537": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_above_2633": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_above_3000": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_asymmetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_core_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_donor_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_excluded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_excludes_128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_excludes_64": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_extends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_five_parent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_high_donor_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_high_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.singleton_regimes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.small_binary_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.small_prime_simple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.small_score_excluded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.small_score_inflation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.test_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.thin_core_eight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.thin_core_sixteen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.true_odd_part": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.two_at_87360": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.unique_five_supplier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.unitary_padic_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThinExtensions.universal_iff_singles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ThreeTail.terminal_product_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_hashes": {
+    "ActiveGeometry": "4c2e98ad684c5e518dd26cacfdaa99d067b204a63ee49e33e1085f131c7d399c",
+    "ActualExponentCutoff": "c79c1bab4ac139a6cf439602c0c73a5335a1bc1adec06108a16c9bf84db1c217",
+    "ActualFiveChain": "d50592b0a53aba1b4216424e2d2cb3d091b9543cf11f95ef623cc034149d74f4",
+    "ActualFiveMixed": "0b475bbae8f28795acb525a7e8e2083cee1d6317627a13583f1d5591ac5943ca",
+    "ActualNo19": "1c778b81e5ba99741d8fbf2ba750b64c157eb17a028edae810f0b6d92bf6dc0c",
+    "ActualSource": "49c79df69d483fdeafcd3cea88df1f31cb0e269886fd6b03ecd53636e8c99cbb",
+    "ActualThirtyOne": "427c7bf69f6590a50cb2ae63636f61f16e10c933ae589ee8cdfabe797e6c0d75",
+    "AllThinH1": "456cf42bf85a2b3c1fea23e31c4c64ef752aaf0551d3004e60089aada91dc822",
+    "AutomaticExtension": "cc3394261629b00af279872d020e1bee3e44f719540db9fee4f83e5164c85f61",
+    "BinaryExcess": "6603db102f6603d58dffc583c3f37acc8338fee48fa148443688e2eb48c9d4a7",
+    "BinaryFour": "8a0d0db3ec64fdcc21eb69144a75189ce95d1fa5ba43b7284d20ce8628260398",
+    "ConcreteModels": "7ee2a62628a436727c037e084c7daff809d957c9a4920682350a89da0b402e1b",
+    "CoreAbundance": "0a85de9728642a9b07c4d7dd4338479345e4a915f0d07e74f7e23903f469f10e",
+    "CoreDiscount": "58523636c31acec4fce63573d36ddc5adbb9f1daa600c52bccb389f8fdfc0402",
+    "CoreReciprocal": "95428ed389e74fb11a8b48ec7feddc5e474d23b2a1e92bdddd3b2c58cc964289",
+    "CoreTail": "9aaa8886f3b230d8a8c02dd5d9484827f38d18cb2c8b6c9401ead24347181506",
+    "DonorClosed": "f6850603dcfe192d82d453bb9214bcaf568b2cdf2b07017b3a392cad121868b6",
+    "DonorPrimeFacts": "f58ed76979115a03cc4c0c59f7ed080209cdf264b923a8f29ac4e45a2af00f18",
+    "DonorRules": "5c158d7a8ebe182e10f0681754e091c03666138de83dda99709608864a17baa8",
+    "DonorSieve": "f952a65add2924fb431bcaac27c2adf65fa8a89af13a6bb6bf88f790f5060081",
+    "DonorTile0": "7c7d2c290be4c9f9533b197af3eca8556d8816774f16472b28b693f4c3fc32c4",
+    "DonorTile1": "0c99ebc1e80dfb496a15d23985ada870245f9b08750a0001974604fd819d55dd",
+    "DonorTile10": "6a64cd93681996c8f4e1e91b86ad50da22bb0550f8ba88f675732948291563c1",
+    "DonorTile2": "cd91ee606db552d341cf371500bc00e9c6cef11f653a8a7f2f41077790ad8ada",
+    "DonorTile3": "4e36f9064d534b3ef07ae54590b464fd55923c8d770a214b24ab15cf09853761",
+    "DonorTile4": "728524d5b25bb08fa05c8646d63600ea2cdd9bafd723806c5d7fd3168321121d",
+    "DonorTile5": "0b7d5caa95127bd91ce3b43b2d9b0ababc9e3787023ab287a94a64be99047556",
+    "DonorTile6": "b99a564bac044e7c9a22131a9443170545f5c5c3ecf968dd5541d71370b2c48e",
+    "DonorTile7": "faabab92e1301f8be5c0680438d1834636a807b66c92699693317448461a1739",
+    "DonorTile8": "d3f2961cefe5bae8c369b177f575dc15a8182ec244668f71a3ec93b8b42c3ac2",
+    "DonorTile9": "208d6957cfb11215bce4b92021f57c2f37ce0b9767ca0f7b8fabe0aff48a5e3a",
+    "ExplicitPrimeDensity": "86b0fb7515706bb1d919ff13ddf557096f0c23ce2aabb4b0de4f058129e4cbae",
+    "ExponentOrder": "f75f544173e2c3c339ec55adc4f199a7b4b95087127c6f09331a61f631419c36",
+    "ExtensionModels": "e5c84fd97c8af8135fe1d550d06b5ba26270f8f232872b4ae050268ae94b5a8c",
+    "FermatOdd32": "495a505032cc16ae93630eddee897a04a0bbe6484d776874d580b4aa1844dbc1",
+    "FermatOneTwentyEight": "8b01643628f7814a38cf28887e284b216ccb249883c06522b2b9528857d89cb3",
+    "FermatSevenCertificate": "c29360e82e12ead70a83554d6065a0266b4ebc4f0dc63e4dc9db9a0cf439ea28",
+    "FermatSixCertificate": "1446247de3e4262a34d2cf4265b3a1c7cba051921eeb8d863ce6c9cf558a7f77",
+    "FermatSixtyFour": "da1e5abafcd69d39a06843fc839d79680ca185be0894451f57a7290131cc435f",
+    "FermatSteps": "cb5e89081589490aed3fb5969421d472c41c14bde068ba2b9196360faacf8201",
+    "FiveMixed": "655423c6c6c9c473f80068d13ee950ce5331526b3b09fbb2d9483af7bd94d5af",
+    "FiveParent": "fe89cc5471a94bf683ff7e4384d69925732fa3439d55f8714746cbd3cec80694",
+    "FiveParentModels": "99dba30d543ea3d7b03d7d27ad24a677074f68da207cece667b6d139899d5019",
+    "ForcedIntervals": "a07f14671928dac07e3aa06844bf59a4165960ad69d37822c69bf6a31c4612e6",
+    "ForcedSpectrum": "a141382822967bd2c8bc1020241d04b7bb0ec872a5694e9718fac77e0b1ee476",
+    "ForcedTriplesTable": "77089ad39ebfce45350e0c76c7de9cb651fde78049cac33d92147245b3541b8d",
+    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4",
+    "FourMass": "43d0311ca0eff1948f2fbc57962104fdf3cd08d4ca93a2fe9dd366a10fca587f",
+    "FourMixed": "2bf99c48f43bb77af9ad84c90ec779cc7dba795eb02e219171ade3e13132f136",
+    "FrozenArithmetic": "2c5d14d21cebe1b4f834e1c231d3c49d148673bb840295ca5b6de021e3de70ab",
+    "FrozenList": "80f588a3c4c3e300af654b63a774b88ba10668d4b620db45790dc9fd481d13c5",
+    "FrozenSingleton": "4f46fa9121a57c17cbd3bbebaf51d53c1001cc7ca9ae569e35adfaba39e7b72d",
+    "InsertAdmissible": "708c2a5ff2770380ddc90f7dcefa2762e27052689e3b53ed815dc7501c499a46",
+    "InsertThreshold": "528c79226e1963acc9e5d26961359ac76a9899d45dc6edeb27e5f9744ed680c4",
+    "LeafAxiomAudit": "dabc115df42bfc79775ae27688c50df1688d92d1fb57f9902fe511e50b222138",
+    "MersenneMass": "2e088042245e7f8bfd99392f595013a84dd419b57e2f77588bacda9e8d21a720",
+    "NonlinearSource": "00c6eec8894b8dbb254e0a5794e8e27902f88253c8dd971133c8f8d9b306a641",
+    "NormalizedH1": "410fa716f411a04c935494fad44f93215c45e16d871d4c2011cb82fb2735104b",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1": "6976abc847d992b868eb04c6ec08f8b6918b1959843fa3ba1c9fd1a548ed23ef",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1": "bf25d5c712ed8dee7115eb570e46a89879e9d7288b8ba4aeea1e76425bb392e6",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H2_R1": "6044c0cfc4426d705a287c97383fd8797d69544ef651f392c55e635cb3fbcba1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R2": "8bc870061d26a612a637508687a70ebf4ea26837647b1e6a983517da8f655a7f",
+    "OneTernary": "1f88ec3fef6f261477dbb0e68d709a25f6f1d22a163473563e6da2fe4c1561c0",
+    "OnlyNineteen": "1b381d3a2beaaae07ef84ae3bf07e01e7ac51ebf824195c52d4b6fb504e2de37",
+    "OrderedPrimeSum": "6c5882726cd01baba24ded8b10fa1b1e3f70c33a2350669f41b1c28de351beff",
+    "Prime257Base": "e3005dfed7e8d2da29464f9afba23fd0c8e0f4351db5becc0746a196233b75fc",
+    "PrimeBudget": "63eba687489ebd92dd3d252894b27edc4a844864839200b204fa7e3e85d1a1a2",
+    "PriorNo19Core": "de9ff34f027aa3b5d9d6316d6ccf7226d7a51fa72451583cf36f5c372e57b878",
+    "Quantitative": "77e5aeb0982a6dc7ec1c8ecfa022ec4f8ad88393f56fa143050b7ece2c253d38",
+    "ResidualSparsity": "dad523533199e03b2037db8feba1ae948c95ba6baf0675ecf76669dc11a533b5",
+    "SeedDyadic": "f1468488655b3eca2d03686327cfd2f1423a96efff9fd7625f4f2498a91c74ec",
+    "SeedFloor": "05db88b837775973c581d3b1410ba71de0796127d0610e57a6744308f9f39e15",
+    "SharpRemainder": "a578ddcd9f54288da659f154a5a94532401c49929e10a06c4addad2eef51baf4",
+    "SharpSmall": "46d3b01cfed0ee6c95488b94d4803b90fac73e1bbd9a71a7aa5d6d3ad3348ae1",
+    "SimpleClosure": "ba6aec520f9dce730c9f51fde039f81f2a737cf38cbffeff6ef9a124594755e1",
+    "SingletonDonor": "30ed1ab946ae746d569f19dbb5f1a5ce5a2f26af8af9d4e11a8e637de145f21c",
+    "SingletonHigh": "c01988d960bc52f71a1ec26dfed255977ce92e324c999832eb547dfa77013ac9",
+    "SmallA": "0719c0cab4e6b5cdd89583a2bbeae8e0079f8d8c44d602ee9349b31209e2188f",
+    "SmallExponentTable": "4ad079231b4e82ebad0fe64387334e1962d009ca36a0c1205c9632f1012123a2",
+    "SourceLifting": "320b6ea7c622847a95902f46c2b10c8702aa59dd281777b5f13c9f893683f547",
+    "TerminalProductCap": "c7bbbee9dd60600b7680dcdd61b20c025d6d32a2740aab5370c419912ee28038",
+    "TernaryDonor": "175b15b69114a90cbccfe016c065fb75a065335aa74c0d8db3736e6dfdde4b4a",
+    "ThickFinite": "a476101ed16414cded3d6c88fd0e41815ace8613a583c3c88e735b8b054b85da",
+    "ThickLedger": "18da8454ffb6416720a84551924fdcf4c574e05e6c21e529db8bcd12abd2fdb8",
+    "ThickRates": "6caf20cde9ca11571b8bdb5361b32ad65445b6d3d35fcc13e3361781d2cbb81d",
+    "ThinExtensions": "5c471b7cf7c7122e73c20626c69daf8eec48e2dc09be3bf983d21936edd8991e",
+    "ThreeMixed": "e5045e91ff97d805679fa19aed261154d9fbda97b47c556c4a709f9587c4cb40",
+    "TripleSpectrum": "0f1b2beda6930a7068248f33700a8b1d1908789e60a9c423c4c448c4a0c3a976",
+    "UniformBand": "1b2287f328d6de3b81f0b2de12f18c178456287df48da40afd7f23e26e577691"
+  }
+}
