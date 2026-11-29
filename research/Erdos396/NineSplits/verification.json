@@ -1,0 +1,34 @@
+{
+  "NineSplit": {
+    "sha256": "234cb585650a986d733eb47e79e313d2949750cc442f69dc880255bcbe73e4c2",
+    "lean": [
+      "'NineSplit.factor_all' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'NineSplit.unbounded_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "NineActual": {
+    "sha256": "ea55464ba348de3ddac5160b1cb6c2fd9a16265f9feade3e594708f2785750e3",
+    "lean": [
+      "'NineSplit.actual_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'NineSplit.genuine_quartics' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "CarryDigits": {
+    "sha256": "a4996fc3cb2210c365a4f9da6c43fcf9d7a80c94370371654c84374a1f1aacd9",
+    "lean": [
+      "'CarryDigits.mark_succ' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "TightWindow": {
+    "sha256": "87a4c31e1969739c5b3a61d0fe89f4759e034ee978611f11c804075e716b7d18",
+    "lean": [
+      "'CarryDigits.tight_digit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "WindowCount": {
+    "sha256": "e64992c116f4aad83941970397a4ade2f6086d4afdd0121c9b9bc606368b7dab",
+    "lean": [
+      "'CarryDigits.exact_window_count' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  }
+}
