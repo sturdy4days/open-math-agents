@@ -1,0 +1,95 @@
+{
+  "mode": "core",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiled_modules": [
+    "DesignCover",
+    "GramNormalize",
+    "GramNullity",
+    "GramTrace",
+    "NearScaling",
+    "SharpDesign",
+    "SharpEnergy",
+    "SharpTrace",
+    "SparseEnergy"
+  ],
+  "source_hashes": {
+    "DesignCover": "3c7f1a4cf1acd6cbdb3b9da56d2af95ad5d0e69d96b17c1d78d73cae46662786",
+    "GramNormalize": "4a11206873bdadde7a97b4ef97e296a8e75927cb10ead29518c2b5070836abcc",
+    "GramNullity": "199bbaec19e089c59bc9964d22ebaeabf288ec58543671709e54a9e4241bfdd5",
+    "GramTrace": "735bc1cd6f9ce8908ad6abee73cbcb2de3f13c29366d18f36e7fb44c563c3e95",
+    "NearScaling": "80b50ff4ab74d84233da8c0d0d66ca910b9bf6e28090edbe29e8151974298f7e",
+    "SharpDesign": "a987b60e887cf3038bc26bb13b626648dd139e08c82e3c59ea1899e8f3d008d3",
+    "SharpEnergy": "21fabfb2c80ccccc416b31669dc4fd7190f841712d5eec49a4748dca61882ff8",
+    "SharpTrace": "8cc601d911e05a7c8ad1618bf0602877aba05829401e87446b6e10d774813cc3",
+    "SparseEnergy": "0cafda33fd7176ef4b05c62939d83d35975c9a3ad0bac88c4d1ea63313500427"
+  },
+  "axioms": {
+    "DesignNormalize.exists_normalized_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DesignNormalize.scale_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DesignNormalize.scaled_replicated_rank_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DesignSpectral.normalized_gram_nullity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DesignSpectral.normalized_rank_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RealDesign.cover_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RealDesign.cover_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RealDesign.design_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RealDesign.sparse_gram_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.approximate_trace_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.design_rank_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.near_scaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.sharp_gram_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "compiler_warnings": {}
+}

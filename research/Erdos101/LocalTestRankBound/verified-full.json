@@ -1,0 +1,229 @@
+{
+  "mode": "all",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiled_modules": [
+    "ActualDesign",
+    "DesignCover",
+    "DesignRows",
+    "DeterminingSet",
+    "FormalConjectures.ErdosProblems.\u00ab101\u00bb",
+    "GainRows",
+    "GramNormalize",
+    "GramNullity",
+    "GramTrace",
+    "LocalTests",
+    "NearScaling",
+    "OMAReductions.R_Erdos101_erdos_101_R2",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3_H2_R1",
+    "PlanarNullity",
+    "PlaneCriterion",
+    "RankAvoidance",
+    "RegisteredRows",
+    "RowCriterion",
+    "SharpDesign",
+    "SharpEnergy",
+    "SharpTrace",
+    "SparseEnergy",
+    "Submission",
+    "SupportedRank"
+  ],
+  "source_hashes": {
+    "ActualDesign": "d4bc72cb071c8307d29f13e481a24ba0573d282545c724ef765cd011e729bd71",
+    "DesignCover": "3c7f1a4cf1acd6cbdb3b9da56d2af95ad5d0e69d96b17c1d78d73cae46662786",
+    "DesignRows": "6b8cc2b5b28beaf7ade26b683881f7d267032362d4be024314317fe7bb5b1138",
+    "DeterminingSet": "58ecc00b9dfcdd9516ef543046e17385d5e03dfaef206c1df8af34008e619380",
+    "FormalConjectures.ErdosProblems.\u00ab101\u00bb": "1b7c8c49cb8dc15756ab15a59bda45f9b13e11befa3162e47b41126238b0dc25",
+    "GainRows": "9855949d8a1b8a70556eea3a359f175e1d7ae975e9b04fda1005c6eda13f8e4a",
+    "GramNormalize": "4a11206873bdadde7a97b4ef97e296a8e75927cb10ead29518c2b5070836abcc",
+    "GramNullity": "199bbaec19e089c59bc9964d22ebaeabf288ec58543671709e54a9e4241bfdd5",
+    "GramTrace": "735bc1cd6f9ce8908ad6abee73cbcb2de3f13c29366d18f36e7fb44c563c3e95",
+    "LocalTests": "e351b200dc971a33c457a236b5cdff7a08ba24e5e96ee471a49e83d6283b44f2",
+    "NearScaling": "80b50ff4ab74d84233da8c0d0d66ca910b9bf6e28090edbe29e8151974298f7e",
+    "OMAReductions.R_Erdos101_erdos_101_R2": "d136eeeddab69642aa9437d765d8d9ae2b9987c7ba2de73d290e1b3e32bb26b6",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1": "b76a4ac97bbfb4014ec631ceb564ed11f52ea8310f8d17085cfc28c6d8d475ed",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3": "13137bbf1a45b96c274a066b45a3a194485f96fee70d5bbe06241bda565ad8ae",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3_H2_R1": "334f087b49775bdedf5f4b836ab64c8637020f68b1a6442b21ce632153f5f4be",
+    "PlanarNullity": "9c76068d511302338466c219d68f9786f9ad88ce25ae2551320966b40eaff131",
+    "PlaneCriterion": "3a816b4a0d58d187cdc2f077a9c146afd69ea622e1f1ffe381053c9d1e5ff290",
+    "RankAvoidance": "b5caed55a6002e871d0300ce2985fa8853bf1b347b786d7684934406734a680c",
+    "RegisteredRows": "2ec6f589421e4331243f3041289813e1d8147fbd6862b70e02699aa26147d387",
+    "RowCriterion": "6edb3de55024d2cafe616807a01a6706849165d7e33ded8f48eed9c41af16a6c",
+    "SharpDesign": "a987b60e887cf3038bc26bb13b626648dd139e08c82e3c59ea1899e8f3d008d3",
+    "SharpEnergy": "21fabfb2c80ccccc416b31669dc4fd7190f841712d5eec49a4748dca61882ff8",
+    "SharpTrace": "8cc601d911e05a7c8ad1618bf0602877aba05829401e87446b6e10d774813cc3",
+    "SparseEnergy": "0cafda33fd7176ef4b05c62939d83d35975c9a3ad0bac88c4d1ea63313500427",
+    "Submission": "a7ede46e491c135f014918ef1a607460fb44e08217db1fb6ae5b15c886477802",
+    "SupportedRank": "911f7edde80f4042d8e56abd0fc80568822b1473d2e90cb11b5f934904829bbe"
+  },
+  "axioms": {
+    "DesignNormalize.exists_normalized_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DesignNormalize.scale_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DesignNormalize.scaled_replicated_rank_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DesignSpectral.normalized_gram_nullity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "DesignSpectral.normalized_rank_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.ambient_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.fixed_vector_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.nonzero_solution_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.parameters_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.registered_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RealDesign.cover_fiber": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RealDesign.cover_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RealDesign.design_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RealDesign.sparse_gram_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.approximate_trace_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.design_rank_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.local_gluing_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.near_scaling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.planar_local_tests": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.planar_nullity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpDesign.sharp_gram_energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.determined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.dimension_le_generators": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.interpolation_ker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.nullity_from_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.parameters_nondegenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.point_pair_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.rank_nullity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.row_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.supported_finrank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.supported_from_design": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.triple_design": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "compiler_warnings": {
+    "FormalConjectures.ErdosProblems.\u00ab101\u00bb": [
+      "FormalConjectures/ErdosProblems/101.lean:47:8: warning: declaration uses `sorry`"
+    ]
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+}
