@@ -1,0 +1,3 @@
+'CorrelationTransfer.uniform_of_complex_affine_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelationTransfer.fixed_shifts_of_affine_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelationTransfer.uniform_of_affine_log' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,34 @@
+Kernel checked BlockCover
+Kernel checked CrossWindows
+Kernel checked GrowingWindows
+Kernel checked SignedGram
+Kernel checked TruncatedTranslation
+Kernel checked CrossAverage
+Kernel checked GramRows
+Kernel checked SparseGood
+Kernel checked FourierBlock
+Kernel checked CrossTransfer
+Kernel checked FixedShift
+'ChowlaGram.cover_full_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaGram.normalized_blocks_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelationTransfer.average_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelationTransfer.from_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelationTransfer.literal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelationTransfer.finite_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelationTransfer.cross_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingWindows.tendsto_cross_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelationTransfer.fixed_window_of_fixed_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelationTransfer.good_of_fixed_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CorrelationTransfer.cross_uniform_of_fixed_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedTranslation.local_block_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedTranslation.row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedTranslation.mixed_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingWindows.tendsto_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaGram.signed_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ChowlaGram.abs_block_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowingWindows.sparse_of_iterated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedTranslation.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedTranslation.test_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedTranslation.gram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TruncatedTranslation.gram_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed: 11 fresh modules, 22 public theorems.

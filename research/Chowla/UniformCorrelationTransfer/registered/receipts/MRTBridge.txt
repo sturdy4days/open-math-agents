@@ -1,0 +1,1 @@
+'ChowlaMRTBridge.local_energy_of_MRT' depends on axioms: [propext, Classical.choice, Quot.sound]
