@@ -1,0 +1,16 @@
+{
+  "target": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R2.H1.R1.H1.lean",
+  "expected": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R2_H1_R1.H1",
+  "theorem": "OMA.solution",
+  "sha256": "5d07622b44e5af80096433edaa88cdbbd55ebbcbadf58fc897447d60221c880b",
+  "bytes": 40267,
+  "checker_commit": "97e50bc75d75b372606ee6357f929254805fbc7b",
+  "guard": "example : _root_.OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R2_H1_R1.H1 := _root_.OMA.solution",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "seconds": 31.16,
+  "depends_on_local_reduction": true
+}

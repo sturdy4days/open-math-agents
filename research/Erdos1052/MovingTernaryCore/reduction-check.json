@@ -1,0 +1,16 @@
+{
+  "target": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R2.H1.R1.lean",
+  "expected": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R2.H1",
+  "theorem": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R2_H1_R1.main",
+  "sha256": "e08cb2356ee96e122f2a9b1f79456134939bd18659b8f4d3e84438f3e50ab580",
+  "bytes": 2032,
+  "checker_commit": "97e50bc75d75b372606ee6357f929254805fbc7b",
+  "guard": "example : _root_.OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R2_H1_R1.H1 \u2192 _root_.OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R2_H1_R1.H2 \u2192 _root_.OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R2_H1_R1.H3 \u2192 _root_.OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R2.H1 := _root_.OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R2_H1_R1.main",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "seconds": 15.23,
+  "depends_on_local_reduction": false
+}
