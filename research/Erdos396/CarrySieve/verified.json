@@ -1,0 +1,391 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    "CandidateScreen",
+    "CarryDigits",
+    "CarrylessFamily",
+    "CarrylessGrowth",
+    "CountedProgressions",
+    "CountedSieve",
+    "ExamplePrimes",
+    "Examples",
+    "FactorCertificates",
+    "FiniteProfile",
+    "FormalConjectures.ErdosProblems.\u00ab396\u00bb",
+    "LocalProgression",
+    "LockValuations",
+    "NegativeBlock",
+    "NegativeValuation",
+    "OMAReductions.R_Erdos396_erdos_396_R1",
+    "OMAReductions.R_Erdos396_erdos_396_R1_H2_R1",
+    "OMAReductions.R_Erdos396_erdos_396_R1_H2_R1_H2_R1",
+    "OneFactorWindow",
+    "PairWindows",
+    "PriorCandidate",
+    "ProgressionBands",
+    "ResearchAxiomAudit",
+    "SieveBarrier",
+    "SmoothCounterexample",
+    "SparseDigits",
+    "SparseProgressions",
+    "SquareBands",
+    "SuffixStripping",
+    "TightWindow"
+  ],
+  "axioms": {
+    "CandidateScreen.carry_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CandidateScreen.faithful_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CandidateScreen.no_carries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CandidateScreen.registered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CandidateScreen.reject": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CandidateScreen.residual_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CandidateScreen.row_from_certificate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CandidateScreen.works_from_certificates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.Example.smooth_failure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.first_generated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.low_quiet": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CarryDigits.mark_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.mark_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.next_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.quotient_digit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.run_iff_digits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.single_factor_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.tight_digit_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.tight_hits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarryDigits.two_digit_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarrylessFamily.actual_counted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarrylessFamily.alphabet_growth": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CarrylessFamily.in_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarrylessFamily.many_failures": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarrylessFamily.word_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarrylessFamily.word_carryless": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CarrylessFamily.word_injective": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CarrylessFamily.word_mod": [
+      "propext"
+    ],
+    "LocalProgression.class_with_locked_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LocalProgression.common_negative_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LocalProgression.counted_sieve_barrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LocalProgression.every_finite_sieve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LocalProgression.finite_tests_in_every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NegativeBlock.carry_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NegativeBlock.local_pass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NegativeBlock.profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NegativeBlock.valuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NegativeValuation.profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairExamples.Lucas.lucas_check": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairExamples.Lucas.prime_factors_of_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairExamples.both_pass_outside_sector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairExamples.prime233462557179371520000047": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairExamples.prime467218846682456660621617": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairExamples.prime525296548823444982413617": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairExamples.smaller_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairWindows.digits_iff_windows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairWindows.half_mod_iff_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairWindows.one_hit_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairWindows.pair_iff_windows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairWindows.residual_pair_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairWindows.upper_sector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PriorCandidate.prior_parameter_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ProgressionBands.large_prime_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDigits.actual_progressions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDigits.carryless": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SparseDigits.every_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareBands.band_iff_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareBands.carry_iff_band": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SquareBands.carry_iff_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SuffixStripping.block_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SuffixStripping.digit_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SuffixStripping.digit_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SuffixStripping.strip_high": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SuffixStripping.strip_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ValuationLock.lock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_hashes": {
+    "CandidateScreen": "3d910fefae53ae54eeaa4298a540f88ff4dc986b91f8b3f67eeb859e26be76f0",
+    "CarryDigits": "a4996fc3cb2210c365a4f9da6c43fcf9d7a80c94370371654c84374a1f1aacd9",
+    "CarrylessFamily": "d5509c7ef9ecdd8780576f08343966c81b26880ded1af3ad2dda87bfad80a8b4",
+    "CarrylessGrowth": "c73b7f355a520dcb06efa26c98264f35e16dcec573f430d37d7f0b4cd742024e",
+    "CountedProgressions": "5e237aee3faf09fc02097eaa234eb4db33b9e6d54ce1b5f93dfb527e909c4411",
+    "CountedSieve": "21b6a4ba1d5e3536c38df0b0f05dd0be68cccdb2910aa2fc2fa1c3344e0ccb2e",
+    "ExamplePrimes": "58494e539b6ddafed99544293e4afd58ad74dc78f3bb3d5b2cf8389861dbd64b",
+    "Examples": "aa84e2f5c7f32516da8e80e67b0f74552a021151b74d0232118ee2f3a66d9af7",
+    "FactorCertificates": "e47404cce7fca1ba3136292086a7cf0de7cf562c3e6f7046ff1152938f6a88d7",
+    "FiniteProfile": "0ebd54d457b02cde47567a56be716c8592634e437e3840a72dbc16aaa73d5def",
+    "FormalConjectures.ErdosProblems.\u00ab396\u00bb": "9f49df84497e1c7b7150280c25fa2181944801ae39b5c899ba6d89b5f2ade516",
+    "LocalProgression": "3671cddfc0612fe1ee25eb54eb1ff4aa1f9d02857332e7201a57209db51f3a2e",
+    "LockValuations": "435cb48efb70645384fe2b654385a0973e8894389e7f3ef9fab5292da9b56860",
+    "NegativeBlock": "02eeaa372b842aa4bcc7e6e604c0b9931bc47c73bdb030fd517a3badc809d2dd",
+    "NegativeValuation": "b1a339568e52097daa8220c52c8edf262c59ef907db68e3e8b59118d8d7c3865",
+    "OMAReductions.R_Erdos396_erdos_396_R1": "a2279df9a2415955e9537c1ec1c516e8b1c35e802ccdb2cee1ffc537791c2065",
+    "OMAReductions.R_Erdos396_erdos_396_R1_H2_R1": "7e309a230521a6ace2e8224b21fbea654c57ddd0b9e81a4a10fe0114f7351582",
+    "OMAReductions.R_Erdos396_erdos_396_R1_H2_R1_H2_R1": "f71da6897b963b2e4468bab3d10c7a87fc63ad7721e3c272d900373efcd3312b",
+    "OneFactorWindow": "4d75722f1c2178b6e708a67be206fc4ac492a1643ea4b6ea02c822f783681b9b",
+    "PairWindows": "a506934226cb71498cf72e2c131c4bd4292ebd558f1fbcedb88d920f322d08df",
+    "PriorCandidate": "e787e6e333b99b036ba11e681204549c9303b82d778aaeb57de0f4d99803e31d",
+    "ProgressionBands": "caa0dd2a8ff4277eaa1129c86727c42467675a2601fcb087d465e0c84a1daaae",
+    "ResearchAxiomAudit": "927cd70c1bd6820ed6e967177d259600e15aa7ae266c33f0136cae5324e4843d",
+    "SieveBarrier": "47122e4c7bf15b8283bbaf3a670b514ad8e186682d982582ec266c8e2b9c95a1",
+    "SmoothCounterexample": "25c7a83642f8f50453933246b8c39ddfc21626c68bd2fbbc14fdbb3715981494",
+    "SparseDigits": "955e0fed7478db5715176372a77538c9ff2ad47d3fb79d6a07e1d8b60892a21d",
+    "SparseProgressions": "02bb0689a430b7267420c7cdb163578b5018a86ab54b402ce5040ad0a943272b",
+    "SquareBands": "06d2013f222051ba904a2fb0dc6efbc3f2904aef576031bc795050097ba934e5",
+    "SuffixStripping": "af18488a3ab7e6b932c7c5f2a7b291070a9e43adae25b21279dcd33ec3cb8f2a",
+    "TightWindow": "87a4c31e1969739c5b3a61d0fe89f4759e034ee978611f11c804075e716b7d18"
+  }
+}
