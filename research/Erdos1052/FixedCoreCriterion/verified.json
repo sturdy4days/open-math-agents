@@ -1,0 +1,262 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    "AtomExponent",
+    "AtomGap",
+    "BinaryEnd",
+    "Completion",
+    "CompositeCriterion",
+    "CoreClosure",
+    "CoreRatio",
+    "Encoding",
+    "FiberParity",
+    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
+    "LeafAxiomAudit",
+    "MovingCore",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R2",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H3_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R2",
+    "OrderedPrimeSum",
+    "PrimeRay",
+    "PrimeTerminal",
+    "SharedOddPart",
+    "ShiftBudget",
+    "Terminal",
+    "UnaryIntrinsic",
+    "UnaryPartition"
+  ],
+  "axioms": {
+    "AtomGap.bounded_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AtomGap.bounded_exponent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AtomGap.bounded_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ClassSeven.finite_of_finitely_many_exceptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ClassSeven.finite_of_prime_exceptions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ClassSeven.prime_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedComposite.finite_iff_capped": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedComposite.recover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedComposite.registered_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeDensity.initial_prime_sum_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeRay.no_repeated_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeRay.not_eventually_periodic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.fiber_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.fiber_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.mersenne_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.odd_mersenne_square": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.ordered_mersenne_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.positive_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.repeated_fiber_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.repeated_oddparts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.repeated_terminal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.seed_and_terminals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RawShiftBudget.subset_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TerminalBudget.fiber_one_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TerminalBudget.fiber_prime_parity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TerminalBudget.fiber_two_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TerminalBudget.impure_terminal_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TerminalBudget.mersenne_cost_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TerminalBudget.mersenne_square_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnaryPartition.bounded_by_composites": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnaryPartition.bounded_by_roots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnaryPartition.chain_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnaryPartition.core_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnaryPartition.partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnaryPartition.ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnaryPartition.root_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "UnaryPartition.single_good": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_hashes": {
+    "AtomExponent": "ecb08a2cf9706620dc9db312bb02e1e41949930eff09c8b5f82701cfd7631e46",
+    "AtomGap": "43be79eb966d83bc53185e9706865fd53b501776f776f6c9546c72fa250c6fcd",
+    "BinaryEnd": "956d5b4809285bebf3b82c69bf4623be62076d156e480dc39615003eab7d91a7",
+    "Completion": "58cbb06b457d3e63182abf0a97276964d5cf40e24a7c1b19a99d973079c6c7c2",
+    "CompositeCriterion": "119261149ce7ac1121848ba60518722a66691caad375b11c306832a9eda08a05",
+    "CoreClosure": "c09339ab4a9557baa697485f95033f2a336cbfff7f478749df4875e26a13114d",
+    "CoreRatio": "9771fcfb44c7dc2ef81b07fb0adefbb2fb5f077c9d8dd85013b235e15f80cf61",
+    "Encoding": "d894c1ccb05b0b8badb06a4e9d7eb69c03f15dc6b1bd445efe83def8a3aae4ca",
+    "FiberParity": "0316b2193e16bfb3cb8337fc9e3a992a0bbe0f7b03c2cd2f1aa01b0dad5c441f",
+    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4",
+    "LeafAxiomAudit": "6e38851b0e2fad8372c53b94f60ba8958bb15e53340bbed2ff71d29daba1addd",
+    "MovingCore": "f8d1269af5753890aa83b028f1733a00139b489883ddcb8fecc9f0c6a7a119bd",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R2": "8bc870061d26a612a637508687a70ebf4ea26837647b1e6a983517da8f655a7f",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2": "d22ada805ea361664505630e17ebba79bddbf2f84bfce4b5f2f684668f135539",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1": "0de696a283728bf90140c18eb57c53ba42f61103a3b20f3cab3734ba6984d5d5",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H3_R1": "8937efc4d09831bc2616bcf1a9b2ee37ae2617ba81ca0a2707bead6bbdb1ce6e",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2": "b24afd87864e1bb5de2237839d7a94dc5861298d9a3b2b8d54fc398f34d70820",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R2": "aafecbec9c8d2a8a73aa469a991a8d8738715e206a96d8c942dfddede4c5c77e",
+    "OrderedPrimeSum": "6c5882726cd01baba24ded8b10fa1b1e3f70c33a2350669f41b1c28de351beff",
+    "PrimeRay": "40d0859a6f8f40ba7915c5773744f8c6b783d84adff8be9c171b3a1d9fbbece1",
+    "PrimeTerminal": "fa91f833aca7ea093aa5e943952ae95f62609c2b501f35fbca9a511fce51572e",
+    "SharedOddPart": "d21a761184a2e7e1b12dbd519c10c9234212714d928150c62e0da2b48fdde2c2",
+    "ShiftBudget": "d60c6af63279ef1c2389416911cdcbccea9849c8413944bf8c1c38cc484601e9",
+    "Terminal": "5cf20ad1160b82db78797fc41c0e025406e28fe0d22bb2106bafb19ba26fe05c",
+    "UnaryIntrinsic": "46261e42a620ce86161a1d7752edea34255417750bbc73cf638f47c9223a95a7",
+    "UnaryPartition": "d79602770164958aeb425f38de9a420eb333b5d702dc1d766ba754c65381538c"
+  }
+}
