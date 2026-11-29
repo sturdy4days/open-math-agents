@@ -12,9 +12,8 @@ id=catalogue-refresh-48c85f39-verify-001
 source_branch=fix/catalogue-refresh-on-content
 expected=48c85f39b6e4a9308669bf1ffe83c933fe49de08
 receipt_path="receipts/$id.json"
-receipt_url="https://github.com/$fork/blob/$queue/$receipt_path"
 die() { echo "$*" >&2; exit 1; }
-[[ $# -eq 1 && $1 =~ ^[0-9a-f]{40}$ ]] || die 'Pass the pinned request commit.'
+[[ $# -eq 1 && $1 == 7b5a6875734e654a62d98ae2b07990f0fcd7ad53 ]] || die 'Pass the pinned request commit.'
 request_commit=$1
 [[ $(uname -s) == Darwin ]] || die 'Run this command on the Mac mini.'
 # Read the model name only. No serial number, hostname, or hardware ID goes into the receipt.
@@ -33,66 +32,92 @@ else
     x86_64) arch=amd64; digest=f43a04a5ffe0717e2e39d7591cbc50db24c6c38d09d0ea4998be27cd197758e3 ;;
     *) die 'Unsupported Mac processor.' ;;
   esac
-  curl -fsSL --retry 2 "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_macOS_$arch.zip" -o "$tmp/gh.zip"
+  curl -fsSL "https://github.com/cli/cli/releases/download/v2.106.0/gh_2.106.0_macOS_$arch.zip" -o "$tmp/gh.zip"
   printf '%s  %s\n' "$digest" "$tmp/gh.zip" | /usr/bin/shasum -a 256 -c - >/dev/null
   /usr/bin/unzip -p "$tmp/gh.zip" '*/bin/gh' > "$tmp/gh"
   chmod 700 "$tmp/gh"
   ghbin="$tmp/gh"
 fi
-api() { "$ghbin" api --hostname github.com "$@"; }
-if ! "$ghbin" auth status --hostname github.com >/dev/null 2>&1; then
-  "$ghbin" auth login --hostname github.com --git-protocol https --web
+# Read queue and branch state with Git. Use REST for the upstream PR list.
+# Select this account from the local gh login without a separate API probe.
+if stored_token=$(unset GH_TOKEN GITHUB_TOKEN; "$ghbin" auth token --hostname github.com --user sturdy4days 2>/dev/null); then
+  export GH_TOKEN="$stored_token"
+  unset stored_token
+elif [[ -n ${GH_TOKEN:-} || -n ${GITHUB_TOKEN:-} ]]; then
+  # An environment token does not carry a locally verified account name.
+  login=$("$ghbin" api --hostname github.com user --jq .login) || die 'Could not verify the account at GET /user.'
+  [[ $login == sturdy4days ]] || die 'This request requires the sturdy4days account on the mini.'
+else
+  die 'Sign in to the sturdy4days GitHub CLI account on this Mac first.'
 fi
-[[ $(api user --jq '.login') == sturdy4days ]] || die 'This request requires the sturdy4days GitHub account on the mini.'
-
-# The request cannot select a command, destination, or write path.
-fields=$(api "repos/$fork/contents/requests/$id.json?ref=$request_commit" --jq '
-  .content | @base64d | fromjson |
-  [.schema,.id,.mode,.executor,.source.repository,.source.branch,.source.expected_commit,
-   .target.repository,.target.branch,.pull_requests,.receipt.repository,.receipt.branch,.receipt.path] | @tsv')
-wanted=$(printf '%s\t' 1 "$id" verify-only mac-mini "$fork" "$source_branch" "$expected" "$upstream" main check-open-and-closed "$fork" "$queue")
-[[ $fields == "$wanted$receipt_path" ]] || die 'Pinned request fields do not match this worker.'
-
-# Only 404 means missing. Authentication failures, rate limits and network errors stay inconclusive.
-missing() { grep -Eq '\(HTTP 404\)|HTTP[/ ][^ ]* 404|HTTP 404' "$1"; }
-receipt_exists() {
-  local record
-  if record=$(api "repos/$fork/contents/$receipt_path?ref=$queue" --jq '
-    .content | @base64d | fromjson | [.request_id,.request_commit,.mode,.executor,.outcome] | @tsv' 2>"$tmp/receipt.err"); then
-    case "$record" in
-      "$(printf '%s\t' "$id" "$request_commit" verify-only mac-mini)"verified|"$(printf '%s\t' "$id" "$request_commit" verify-only mac-mini)"head-mismatch|"$(printf '%s\t' "$id" "$request_commit" verify-only mac-mini)"branch-missing) return 0 ;;
-      *) die 'An unrelated receipt occupies this path. It was left intact.' ;;
+export PATH="$(dirname "$ghbin"):$PATH"
+export GIT_TERMINAL_PROMPT=0
+remote="https://github.com/$fork.git"
+git init --quiet --bare "$tmp/git"
+queue_git() {
+  git --git-dir="$tmp/git" -c credential.helper= \
+    -c 'credential.https://github.com.helper=!gh auth git-credential' "$@"
+}
+fetch_queue() {
+  queue_git fetch --quiet --no-tags --depth=1 "$remote" "refs/heads/$queue" ||
+    die 'Git could not fetch the handoff branch.'
+  tip=$(queue_git rev-parse --verify 'FETCH_HEAD^{commit}') || die 'Invalid queue tip.'
+  # This blob is the full request JSON at the pinned request commit.
+  request_blob=$(queue_git rev-parse --verify "$tip:requests/$id.json") || die 'Request missing from queue.'
+  [[ $request_blob == 459f0ac2d9306dcae13adfdfcdc9a2aada919a35 ]] || die 'The queued request changed.'
+}
+show_existing_receipt() {
+  local entry key actual outcome
+  entry=$(queue_git ls-tree "$tip" -- "$receipt_path") || die 'Git could not read the receipt tree.'
+  [[ -n $entry ]] || return 1
+  queue_git show "$tip:$receipt_path" > "$tmp/existing.json" || die 'Git could not read the existing receipt.'
+  for key in request_id request_commit mode executor expected_commit; do
+    actual=$(/usr/bin/plutil -extract "$key" raw -o - "$tmp/existing.json") || die 'Invalid existing receipt.'
+    case "$key=$actual" in
+      "request_id=$id"|"request_commit=$request_commit"|mode=verify-only|executor=mac-mini|"expected_commit=$expected") ;;
+      *) die 'The existing receipt does not match this request.' ;;
     esac
-  fi
-  missing "$tmp/receipt.err" && return 1
-  die 'Could not read the receipt path. Re-run the same command when GitHub is available.'
+  done
+  outcome=$(/usr/bin/plutil -extract outcome raw -o - "$tmp/existing.json") || die 'Missing receipt outcome.'
+  case "$outcome" in verified|head-mismatch|branch-missing) ;; *) die 'Invalid receipt outcome.' ;; esac
+  cat "$tmp/existing.json"
+  printf 'Receipt: https://github.com/%s/blob/%s/%s\n' "$fork" "$tip" "$receipt_path"
 }
-show_receipt() {
-  api "repos/$fork/contents/$receipt_path?ref=$queue" --jq '.content | @base64d'
-  printf 'Receipt: %s\n' "$receipt_url"
-}
-if receipt_exists; then show_receipt; exit 0; fi
+fetch_queue
+if show_existing_receipt; then exit 0; fi
 
 read_head() {
-  local sha
-  if sha=$(api "repos/$fork/git/ref/heads/$source_branch" --jq '.object.sha' 2>"$tmp/head.err"); then
-    [[ $sha =~ ^[0-9a-f]{40}$ ]] || die 'Invalid branch response.'
+  local line sha ref
+  ref="refs/heads/$source_branch"
+  if line=$(queue_git ls-remote --exit-code "$remote" "$ref"); then
+    sha=${line%%$'\t'*}
+    [[ $sha =~ ^[0-9a-f]{40}$ && $line == "$sha"$'\t'"$ref" ]] || die 'Invalid Git branch response.'
     printf '"%s"' "$sha"
-  elif missing "$tmp/head.err"; then
+  elif [[ $? -eq 2 ]]; then
     printf 'null'
   else
-    die 'Could not read the fork branch.'
+    die 'Git could not read the source branch.'
   fi
 }
 started=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 before=$(read_head)
-# Search all pages and retain closed or merged PRs as well as open PRs.
-api --paginate "repos/$upstream/pulls?state=all&base=main&head=sturdy4days%3Afix%2Fcatalogue-refresh-on-content&per_page=100" --jq '
-  .[] |
-  if .base.repo.full_name == "lefttosolve2/open-math-agents" and .base.ref == "main" and
-     .head.label == "sturdy4days:fix/catalogue-refresh-on-content"
-  then {number,state,merged_at,head_sha:.head.sha,url:.html_url} | @json
-  else error("Unexpected PR in the filtered response") end' > "$tmp/pulls.ndjson"
+pr_url="repos/$upstream/pulls?state=all&base=main&head=sturdy4days%3Afix%2Fcatalogue-refresh-on-content&per_page=100"
+# Each successful JSON array emits a marker even when it contains no PRs.
+if ! "$ghbin" api --hostname github.com --include --paginate "$pr_url" --jq '
+  if type != "array" then error("Unexpected PR response")
+  else "PR_PAGE_OK", (.[] |
+    if .base.repo.full_name == "lefttosolve2/open-math-agents" and .base.ref == "main" and
+       .head.label == "sturdy4days:fix/catalogue-refresh-on-content"
+    then {number,state,merged_at,head_sha:.head.sha,url:.html_url} | @json
+    else error("Unexpected PR in the filtered response") end)
+  end' > "$tmp/pr.response" 2> "$tmp/pr.err"; then
+  printf 'Upstream PR lookup failed at %s (GET %s).\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$pr_url" >&2
+  awk 'tolower($0) ~ /^(http\/|retry-after:|x-ratelimit-(remaining|reset|resource):|x-github-request-id:)/' "$tmp/pr.response" >&2
+  cat "$tmp/pr.err" >&2
+  die 'PR status is unknown. This worker has stopped.'
+fi
+grep -qx 'PR_PAGE_OK' "$tmp/pr.response" || die 'The upstream PR lookup returned no complete page.'
+awk '/^\{/' "$tmp/pr.response" > "$tmp/pulls.ndjson"
 after=$(read_head)
 if [[ $before == null && $after == null ]]; then outcome=branch-missing
 elif [[ $before == "\"$expected\"" && $after == "$before" ]]; then outcome=verified
@@ -114,11 +139,24 @@ if [[ $count -gt 0 ]]; then has_pr=true; fi
   printf ']\n}\n'
 } > "$tmp/receipt.json"
 
-# Create exactly one file on the fork queue. Omitting a file SHA prevents overwriting a receipt.
-payload=$(base64 < "$tmp/receipt.json" | tr -d '\r\n')
-if ! api --method PUT "repos/$fork/contents/$receipt_path" -f branch="$queue" \
-    -f message="Record Mac mini dry run for $id" -f content="$payload" >/dev/null; then
-  receipt_exists || die 'Receipt publication failed. Re-run this command after restoring write access to the fork.'
+# Keep the completed observation if a write or its confirmation fails.
+result_root="$HOME/Library/Application Support/LeftToSolve/receipts"
+mkdir -p "$result_root"
+result_dir=$(mktemp -d "$result_root/$id.XXXXXX")
+cp "$tmp/receipt.json" "$result_dir/receipt.json"
+printf 'Completed verification saved locally to %s/receipt.json\n' "$result_dir"
+
+# Build a commit that adds only this receipt to the fetched queue tree.
+queue_git read-tree "$tip"
+blob=$(queue_git hash-object -w "$tmp/receipt.json")
+queue_git update-index --add --cacheinfo "100644,$blob,$receipt_path"
+tree=$(queue_git write-tree)
+commit=$(queue_git -c user.name='Mac mini verification' -c user.email='sturdy4days@users.noreply.github.com' \
+  commit-tree "$tree" -p "$tip" -m "Record Mac mini dry run for $id")
+# A normal push cannot overwrite a competing update to this branch.
+if ! queue_git push --quiet "$remote" "$commit:refs/heads/$queue"; then
+  fetch_queue
+  if show_existing_receipt; then exit 0; fi
+  die 'Receipt publication was not confirmed. The completed local JSON is available at the path above.'
 fi
-receipt_exists || die 'GitHub did not confirm the receipt file.'
-show_receipt
+printf 'Receipt: https://github.com/%s/blob/%s/%s\n' "$fork" "$commit" "$receipt_path"
