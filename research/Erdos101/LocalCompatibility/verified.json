@@ -1,0 +1,683 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    "ActiveFourLines",
+    "ActiveSaturation",
+    "ActualDesign",
+    "AffineLabels",
+    "BasisColors",
+    "BasisDensity",
+    "BasisSparseTransfer",
+    "DenseCore",
+    "DenseSeeds",
+    "DesignRows",
+    "DeterminingSet",
+    "FormalConjectures.ErdosProblems.\u00ab101\u00bb",
+    "FourPacking",
+    "FourWords",
+    "FullInterpolation",
+    "GainRows",
+    "GeneratingOrder",
+    "InteriorColors",
+    "LabeledSource",
+    "LeafAxiomAudit",
+    "LocalBudget",
+    "LocalLabels",
+    "LocalPairTrials",
+    "MarkedLines",
+    "MarkedObstructions",
+    "OMAReductions.R_Erdos101_erdos_101_R2",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R2",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3_H2_R1",
+    "OMAReductions.R_Erdos101_erdos_101_R3",
+    "OMAReductions.R_Erdos101_erdos_101_R3_H2_R1",
+    "OMAReductions.R_Erdos101_erdos_101_R3_H2_R1_H2_R1",
+    "OrderWeight",
+    "PairCompetition",
+    "PairDegrees",
+    "PlaneCriterion",
+    "PoleTest",
+    "PrimeGainCycle",
+    "RainbowFour",
+    "RankAvoidance",
+    "RankIncrease",
+    "ReciprocalTransfer",
+    "RegisteredRows",
+    "RowBasis",
+    "RowCriterion",
+    "SaturationDensity",
+    "SecantLines",
+    "SecantSlack",
+    "SecantSlackSubset",
+    "SecantSupply",
+    "SeedAveraging",
+    "SharpGeometry",
+    "SharpSix",
+    "SmallObstruction",
+    "SparseSpokes",
+    "Submission",
+    "SupportedRank",
+    "TargetDesign",
+    "ThreeSeeds",
+    "TripleSeeds"
+  ],
+  "axioms": {
+    "BasisCapacity.active_four_lines": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.active_saturated_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.actual_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.four_eligible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.four_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.pair_competition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.positive_saturated_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.saturated_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.saturated_density_of_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.saturated_pair_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.selected_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BasisCapacity.sparse_density": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.SharpSix.entire_family_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.SharpSix.four_rich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.SharpSix.geometric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.SharpSix.proper_subfamilies": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.SharpSix.unrestricted_works": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.affine_eval_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.affine_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.affine_pole_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.affine_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.affine_span": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.ambient_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.basis_indices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.combination_iff_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.compat_iff_pairZero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.coordinate_rank_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.determining_pairs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.family_nonvertical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.fits_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.fits_local_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.fixed_vector_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.interp_mem_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.nonzero_solution_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.pairIndices_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.pair_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.pair_pole": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.parameters_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.rank_increases_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.registered_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.restricted_pairs_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.restricted_triples_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.small_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.unique_parameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.unrestricted_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.unrestricted_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "GainRows.vanish_span": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.chart_of_marks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.global_pools": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.interior_carriers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.interior_triples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.prescribed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.rainbow_four": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.rainbow_triples": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.reciprocal_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.registered_basis_sparse_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.registered_scalar_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedLines.surjective_word_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedObstructions.affine_spokes_at_most_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedObstructions.four_cycle_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedObstructions.pair_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedObstructions.positive_spokes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedObstructions.prime_gain_cycle_impossible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedObstructions.three_spoke_no_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MarkedObstructions.three_spoke_unrestricted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.Schedule.generates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.Schedule.seed_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.change_erase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.changes_sum_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.degree_erase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.exists_last": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.neighbors_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.neighbors_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.outside_neighbors": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.schedule_min_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.schedule_sqrt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.schedule_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.weight_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.weight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.weight_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PairSeeds.weight_sq_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SecantSupply.eligible_card": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SecantSupply.eligible_slack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SecantSupply.eligible_slack_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SecantSupply.saturated_basis_points": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SecantSupply.saturated_four_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SecantSupply.saturated_span_injOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.affine_on_generators": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.affine_three_points": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.degree_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.dense_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.dense_small_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.determined": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.dimension_le_generators": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.entry_nonzero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.eq_on_generated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.extraction_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.half_dense_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.interpolation_ker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.nullity_from_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.parameters_nondegenerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.planar_H1_of_design_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.point_pair_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.rank_nullity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.row_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.supported_finrank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.supported_from_design": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.triple_design": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.triple_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TripleClosure.triple_seed_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_hashes": {
+    "ActiveFourLines": "03c6564720303d1b787665e70855493212754cc47f0e74b9ba2a4145b6090ad6",
+    "ActiveSaturation": "f5bb7422ad600df74fa74a5f179d322fd5a9f15d6a75965e5ebf9d9990c8163d",
+    "ActualDesign": "d4bc72cb071c8307d29f13e481a24ba0573d282545c724ef765cd011e729bd71",
+    "AffineLabels": "b3fac514ca3a2e49665be6c815ecdb88c039589271fc797403f3b8d04ca67774",
+    "BasisColors": "dbb51738b9a59f6daaf1fe625d4713e80b3ceab842dbc16fe2db3d64b7d95171",
+    "BasisDensity": "b33da8c78e342ed12938aaf30c93e85b753c16b6784a7fdad02a8c4303b1737e",
+    "BasisSparseTransfer": "fac79aa6dae7b95e9beea7aada23656b1fe4c1b12aae47611dfb7d463a368d14",
+    "DenseCore": "d9f9895cea9dbf0ce619f447fff1375d071e4da1692d545fbf4cd3a412481cc4",
+    "DenseSeeds": "ff60a3f5dad95d671f803f7ca2b8325fdf64db7ff663796e018b2f853affbb0d",
+    "DesignRows": "6b8cc2b5b28beaf7ade26b683881f7d267032362d4be024314317fe7bb5b1138",
+    "DeterminingSet": "58ecc00b9dfcdd9516ef543046e17385d5e03dfaef206c1df8af34008e619380",
+    "FormalConjectures.ErdosProblems.\u00ab101\u00bb": "1b7c8c49cb8dc15756ab15a59bda45f9b13e11befa3162e47b41126238b0dc25",
+    "FourPacking": "8d6233f0b9e3be82acaa57805df9e896464081cc6520606647ae8ca12e058469",
+    "FourWords": "91c0bf846c29ebfb0a7471df949ce5f6177011dbf8dcc220c1616e1e19e1c866",
+    "FullInterpolation": "e2772a39c9d9b98b740809583e1916f991d2037f715b21a4d507a1067cb4e9cb",
+    "GainRows": "9855949d8a1b8a70556eea3a359f175e1d7ae975e9b04fda1005c6eda13f8e4a",
+    "GeneratingOrder": "b3fbfdf3b493e0e19669acecdc35c507930bb38376277bed0d202b9b0b8ce7eb",
+    "InteriorColors": "0800b98281869e447f6d6f325a647d3bfce046f024808c2e05e63ac74403d611",
+    "LabeledSource": "2a9b11b5ecacd092d538db00a7b924c35fd01cbbed024940d7ec947510897a70",
+    "LeafAxiomAudit": "067fe98d1035becea6fa221cf4672835f48ecdd3f108638cf42fe6416c9687e0",
+    "LocalBudget": "8c1406e00b5371d8ec57cb29bc9a2a7ee2657d3fdd9dd3a704f8a8ea1b20ab04",
+    "LocalLabels": "9e5d874ffd513d9f90a4f2c12a638a1390055f6a18fab60b85e4170abff671b7",
+    "LocalPairTrials": "55fc28a8cb9eea09d3af7d886b1d30b1d55d1c79bc2c28bfa05a083b21d1876b",
+    "MarkedLines": "e17ce6d45e6aea77d1f6a34d718d40ae2a3ea31f9d34934a4041e472de67b808",
+    "MarkedObstructions": "baf13c66dd86490a81bebfaacdf73da9d2008aec27acae6887ec1ae6a57dd0d6",
+    "OMAReductions.R_Erdos101_erdos_101_R2": "d136eeeddab69642aa9437d765d8d9ae2b9987c7ba2de73d290e1b3e32bb26b6",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1": "b76a4ac97bbfb4014ec631ceb564ed11f52ea8310f8d17085cfc28c6d8d475ed",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R2": "6f3cd47a799c3ee8ca04af65c8d73fc41089557665a4e34f0c5b6dd81d36d305",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3": "13137bbf1a45b96c274a066b45a3a194485f96fee70d5bbe06241bda565ad8ae",
+    "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3_H2_R1": "334f087b49775bdedf5f4b836ab64c8637020f68b1a6442b21ce632153f5f4be",
+    "OMAReductions.R_Erdos101_erdos_101_R3": "780f9ea704e0349d2baaaea841dcead113eda95c57e4f8ad9b23b3469db002b7",
+    "OMAReductions.R_Erdos101_erdos_101_R3_H2_R1": "0bb33ed5318537fe024d71b1a463b2dea31886e0fb2b81ce724075c531e35631",
+    "OMAReductions.R_Erdos101_erdos_101_R3_H2_R1_H2_R1": "cd854b8a28330faffb1506f218b4eadcbb0388ab2809cc134b937f2df3cd49cf",
+    "OrderWeight": "e369b1b3d18daf3614129140d267bf6c75e4b2b77a5f301aaaffa2e0e555a1a2",
+    "PairCompetition": "58c764dbc0c8855d91433ebdde9152a90a9d8e608208e33ae973c03667e9d957",
+    "PairDegrees": "9eed8028ccfc02986af85cbabd185a6010916b3bf6f2e5393c9e53072b4f66b0",
+    "PlaneCriterion": "3a816b4a0d58d187cdc2f077a9c146afd69ea622e1f1ffe381053c9d1e5ff290",
+    "PoleTest": "ce67fbae48ec9e3b0182ac235cab0744bb6419ecbd078c2571859186da470417",
+    "PrimeGainCycle": "28e4ac0b6577ff30bc1da5d2832cf0e0993b58749849b30e28eb243c6b4acb44",
+    "RainbowFour": "3770b0e5335e17668cb780f6f658c28933aede61145b6f8085f61e29d29f3c42",
+    "RankAvoidance": "b5caed55a6002e871d0300ce2985fa8853bf1b347b786d7684934406734a680c",
+    "RankIncrease": "622a2c6ddfeeec85b8a2e72b8a91b0002e1d87bc618482cab400bcf430dceeae",
+    "ReciprocalTransfer": "33b979c55d80d8654ebd825854177b46ebcab59c51dd6c10d6a258d659ccd675",
+    "RegisteredRows": "2ec6f589421e4331243f3041289813e1d8147fbd6862b70e02699aa26147d387",
+    "RowBasis": "dcf49f3de52047b5fd4691faecd721bd0ca64a15a811ab07a71866da0c512e90",
+    "RowCriterion": "6edb3de55024d2cafe616807a01a6706849165d7e33ded8f48eed9c41af16a6c",
+    "SaturationDensity": "32c47c9987955252f13f47da8be8c6a2fd5034f8f0d35f889669df66439189cb",
+    "SecantLines": "874fa8d417fe5b187523c50df6d9165d7e1979c2455a77da6baafa9a8dbf2b9d",
+    "SecantSlack": "ca0176fe07ec8b3280135219bb13d0d6cf5c08ee50363a3c7cf82ed8ae93d8ef",
+    "SecantSlackSubset": "49f4a5f2ce31555d77bcb0cadac36ad67dae02df64091d85fd09c35230290191",
+    "SecantSupply": "e7ef09ba8dc5b85254edc6a272bab2988407129d76c6052fd49dc797543025e4",
+    "SeedAveraging": "ed563d825a8092ac954d3cf05ec6a21f8d0ce889d17df37dcf64f14204fab522",
+    "SharpGeometry": "5c65a81a7091d2522b7b2dc54e7623eb2028e0e225abb8416473b0195a44e0ee",
+    "SharpSix": "aeed4adfd704dda442ada3ebb03b47b186920265ce172760e4bdbe7ff6a42319",
+    "SmallObstruction": "1fa4b868014312dd9aec46adafa90322c39541769dcaebed1856a8f80a6ad35e",
+    "SparseSpokes": "6a9b1e890fb7a6563b5ccf564ef5bb0220f52b1e71281f6f4e5b78b96bdbbedd",
+    "Submission": "a7ede46e491c135f014918ef1a607460fb44e08217db1fb6ae5b15c886477802",
+    "SupportedRank": "911f7edde80f4042d8e56abd0fc80568822b1473d2e90cb11b5f934904829bbe",
+    "TargetDesign": "7a186a6f9f991043bf7b665d10167b5ab22f8f58fa130dfcd9b9dffbbe62b00d",
+    "ThreeSeeds": "5077e505891ada601c0bae2b852efe799f0b02efbc50a6896c053d281989a379",
+    "TripleSeeds": "6373d018a78da061a03e5ec604865b9599f8c0e8d8a4fb0e0c9d154503853bf7"
+  }
+}
