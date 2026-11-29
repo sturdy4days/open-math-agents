@@ -1,0 +1,10 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sha256": "73b1d42251fdb1aa2634f4070aeafe2f96aee04ba84b784cdb440cdb1515ecec",
+  "seconds": 27.81,
+  "kernel": [
+    "'MersenneSiblings.fully_sieved_owner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'MersenneSiblings.fully_sieved_mersenne_family' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}
