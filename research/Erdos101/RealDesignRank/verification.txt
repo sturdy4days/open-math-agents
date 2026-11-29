@@ -1,0 +1,27 @@
+Kernel checked DesignCover
+Kernel checked WeakScaling
+Kernel checked SparseEnergy
+Kernel checked GramNormalize
+Kernel checked GramNullity
+Kernel checked DesignBound
+Kernel checked GramTrace
+Kernel checked DesignRatio
+'RealDesign.cover_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealDesign.cover_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealDesign.cover_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealDesign.design_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealDesign.weak_scaling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealDesign.column_pair_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealDesign.sparse_gram_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignNormalize.scale_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignNormalize.scaled_replicated_rank_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignNormalize.exists_normalized_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignSpectral.trace_square_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignSpectral.nullity_le_trace_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignSpectral.normalized_gram_nullity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealDesign.additive_design_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignSpectral.sum_sq_le_card_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignSpectral.trace_sq_le_rank_trace_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DesignSpectral.normalized_rank_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RealDesign.multiplicative_design_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed: 8 fresh modules, 18 public theorems.

@@ -1,0 +1,34 @@
+{
+  "child": "Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R1.H2.R1.H4.R1.H2.R1.H1",
+  "canonicalFile": "proofs/Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R1.H2.R1.H4.R1.H2.R1.H1.lean",
+  "bytes": 30044,
+  "sha256": "4501cbd94be0c503bc391ad2f02d168dfff27b174c124cf2ecbd89c31a3d6aa2",
+  "target": "OMA.R_Erdos101_erdos_101_R2_H1_R1_H1_R3_H2_R1_H2_R1_H4_R1_H2_R1.H1",
+  "pinnedLean": "v4.33.1",
+  "prospectiveParent": {
+    "sourceURL": "https://api.github.com/repos/sturdy4days/open-math-agents/contents/reductions/Erdos101.erdos_101.R2.H1.R1.H1.R3.H2.R1.H2.R1.H4.R1.H2.R1.lean?ref=626f82ae474781a56f088bd3ce5f7d4eb4c1c956",
+    "commit": "626f82ae474781a56f088bd3ce5f7d4eb4c1c956",
+    "module": "OMAReductions.R_Erdos101_erdos_101_R2_H1_R1_H1_R3_H2_R1_H2_R1_H4_R1_H2_R1",
+    "sourceSha256": "f12dd47873ce63c5c34ce73ec817cbc99fef68a1a55bb13d492843dc275c56eb",
+    "oleanSha256": "294f49ffbe40b6e4987892eeba22a38a83ce96789005ff47b2d18e67e5628d47",
+    "seconds": 11.96,
+    "upstreamAccepted": false
+  },
+  "linter": {
+    "ok": true,
+    "sourceSha256": "c2980dc4937e730d76ae841c119e43605a0705d10f7fed1f371fb3877c93e67f"
+  },
+  "authenticAncestors": "../checker/verified.json",
+  "runs": {
+    "Proof": {
+      "seconds": 25.95,
+      "oleanSha256": "739a8a4bd8fba64cb6cd953569966635df7a8375f416cd8ad45059b775ebe0bf",
+      "log": "Proof.log"
+    },
+    "Audit": {
+      "seconds": 12.73,
+      "oleanSha256": "8b8c896554365977d18185fc89508f053867017d8d11340ae8415878d8b634ae",
+      "log": "Audit.log"
+    }
+  }
+}
