@@ -1,0 +1,853 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": [
+    "ActualCompression",
+    "ActualDepth",
+    "ActualResidues",
+    "ActualRough",
+    "AffineSieve",
+    "Carrier",
+    "Cofinite",
+    "CoreClosure",
+    "CorePath243",
+    "CountInputs",
+    "CountLedger",
+    "DeepResidues",
+    "DenseRough",
+    "DepthSplit",
+    "FiniteCharge",
+    "FiniteMasks",
+    "FinitePrimeProfiles",
+    "ForestCount",
+    "ForestDefect",
+    "ForkInputs",
+    "ForkParity",
+    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb",
+    "Frequency",
+    "LeafAxiomAudit",
+    "Ledger",
+    "LockedClass",
+    "MersenneExit",
+    "MersenneResidues",
+    "Mixed35",
+    "MixedCount",
+    "MixedFrequency",
+    "MixedPartition",
+    "MixedWindows",
+    "NatOrbit",
+    "NormalFork",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R3",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R3_H1_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H3_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R1",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R2",
+    "OddCountedPrime",
+    "ParentClosure",
+    "PhaseClasses",
+    "PrimeMasks",
+    "PrimeRay",
+    "PrimeVertices",
+    "PrimeWidth",
+    "PrimeWindows",
+    "ResidualBalance",
+    "ResidueCharges",
+    "RootSplit",
+    "RoughObstructions",
+    "SeedBudget",
+    "SeedClosure",
+    "SharpWidthThree",
+    "SixtyChain",
+    "SpacedBreaks",
+    "ThreeResidues",
+    "UnaryInputs",
+    "WidthFiveChain",
+    "WidthThree"
+  ],
+  "axioms": {
+    "AffineSieve.admissible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.cast_node": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AffineSieve.class_for_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.class_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.finite_prime_profiles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.fixed_mod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.local_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.locked_nodes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.mersenne_exit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.node_affine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AffineSieve.node_pos": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AffineSieve.orbit_affine": [
+      "propext"
+    ],
+    "AffineSieve.orbit_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.orbit_of_mul": [
+      "propext"
+    ],
+    "AffineSieve.orbit_one": [
+      "propext"
+    ],
+    "AffineSieve.prime_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.prime_width_admissible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.restrict_fixed_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AffineSieve.two_pow_mod_24": [
+      "propext",
+      "Quot.sound"
+    ],
+    "AffineSieve.unbounded_width": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffineSieve.width_lt_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.counted8539": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.exponent_of_fixed_residues": [
+      "propext"
+    ],
+    "Core243Sieve.forbidden_in_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.forbidden_in_every_sieved_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.forbidden_progressions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.half_fermat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.no_actual_of_collision": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.odd_counted_exponents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.ordinary_chain_break": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.rough_forbidden_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.sieve_of_rough": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Core243Sieve.unary_chain_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CorePath243.binary_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CorePath243.no_second_31": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CorePath243.no_second_61": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CorePath243.residual_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CorePath243.seed_31": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CorePath243.seed_61": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CorePath243.unique_seed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteCharge.matched_charge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteCharge.matched_weight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.all_heavy_residues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.eventual_residue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.eventually_one_or_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.exceptional_packing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.finite_heavy_residues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.finite_phase_three_frequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.large_exponents_frequently": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.lock_after_three": [
+      "propext",
+      "Quot.sound"
+    ],
+    "FiniteMasks.matched_heavy_residues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.mersenne_classes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.next_mod_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.odd_of_residues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.phase_edge_charge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.phase_frequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.phase_height_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.phase_three_crt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.phase_three_frequency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.phase_witnesses": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiniteMasks.transitions": [
+      "propext",
+      "Quot.sound"
+    ],
+    "FiniteMasks.vertex_of_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveClosure.divisor_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveClosure.octuple_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.actual_mod96": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.actual_sixteen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.actual_three_residues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.actual_triple": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.binary_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.bounded_binary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.branches_le_leaves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.child_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.clean_leaf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.clean_missing_unary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.coreChild_dvd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.counted_support_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.deep_class": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.even_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.forced_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.fork_of_missing_child": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.leaf_classes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.mersenne_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.mixed_partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.mixed_statistics": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.sigma243": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.three_residues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.triple_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.unary_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.vtwo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.weight_compression": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FiveCount.width_three_fork": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.ParityLedger.accounting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.ParityLedger.additional_child": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.ParityLedger.all_even_shifts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.ParityLedger.at_most_one_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.ParityLedger.cofinite_regular": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.ParityLedger.one_fork_parent_odd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.ParityLedger.two_fork_alternatives": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.ParityLedger.uniform_ledger": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.binary_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.partial_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.seeded_allowance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.seeded_capacity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FixedCore.seeded_subset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "ForestDefect.card_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LaterFork.later_parent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LaterFork.normalization": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LaterFork.onlySource_of_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Mixed35.bounded": [
+      "propext"
+    ],
+    "Mixed35.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R3_H1_R1.main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeChainWindow.divisor_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeChainWindow.edge_height": [
+      "propext"
+    ],
+    "PrimeChainWindow.height_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeChainWindow.length_le_breaks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeChainWindow.length_le_coprime_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeChainWindow.mixed_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeChainWindow.multiple_three_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeChainWindow.tight_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeChainWindow.weighted_segment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeRay.no_repeated_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeRay.not_eventually_periodic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeWindows.alternating_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeWindows.homogeneous_hit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeWindows.homogeneous_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeWindows.mixed_prime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeWindows.pow_remainder": [
+      "propext"
+    ],
+    "PrimeWindows.translation_hits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PrimeWindows.word_action": [
+      "propext",
+      "Quot.sound"
+    ],
+    "RootSplit.card_roots_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWidthThree.Lucas.lucas_check": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWidthThree.Lucas.prime_factors_of_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SharpWidthThree.exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SuccessorLedger.count_two_mod_three_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SuccessorLedger.exists_carrier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "SuccessorLedger.oddPart_mod_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WidthFiveChain.Lucas.lucas_check": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WidthFiveChain.Lucas.prime_factors_of_product": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WidthFiveChain.all_vertices_mod_96": [],
+    "WidthFiveChain.closure_collisions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WidthFiveChain.first_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WidthFiveChain.width_five_chain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "WidthThree.width_three_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_hashes": {
+    "ActualCompression": "2844cb1b76c32bf8445e245e6be804217282518efb24fc5207fd9731ad9cc433",
+    "ActualDepth": "1426c863d6971acbc42eb51e0c49716f5c7ac62fcd0e2d44411f60c973c82168",
+    "ActualResidues": "be55f6dc88c28d3614d1727f73f1cbdabed171dab9976e8520faf41aedbc1b05",
+    "ActualRough": "061f9441a6b46e4435bead65ddfedead60c6ef1558276fc01bba9bf73cd1417a",
+    "AffineSieve": "55d6a481906745880edf52302f50cce37d9d78ad684f71677dddaf583713f30d",
+    "Carrier": "7aea7e471ab850ecd2c35e6159967f35b02be7314b7f6636562ec3c9adac0441",
+    "Cofinite": "8d713b1f4de378e60384e1c8dcea73a77c2940c1290883545ec6744c243fc5fc",
+    "CoreClosure": "c09339ab4a9557baa697485f95033f2a336cbfff7f478749df4875e26a13114d",
+    "CorePath243": "ef1740da75ad8f1019ed25811c8a0809a6369c092c0949aa74b1f1f8c221942f",
+    "CountInputs": "986c00d4a8f1b82a7dccd2edbc6a731ac6e53bad8600ee959854eb695aebaf9f",
+    "CountLedger": "847a792684c4811fd4b2220977c2fda05d3f892c639739d3ffd487d1aca73660",
+    "DeepResidues": "a24acbda1f25a41183b2826e38ffb53a760db77ebf58cb5abc1412dc679dd6bd",
+    "DenseRough": "1a44ee7cc607f0c1a689eecb5051099e0a9ac94ad2ee7570233ba30172f244af",
+    "DepthSplit": "7fe24922de2d9b2ce695a48019b5e36133e768fd98490817103b799ca51d2ffa",
+    "FiniteCharge": "3781557930813dd691a8b1fa1bfeeb3facfddf23422637d202d780a8d9f1f375",
+    "FiniteMasks": "3d95ac582ffc305f24bf473a3de22e813e09e8bd40b052d2ab577351c655fb0b",
+    "FinitePrimeProfiles": "77e9acadea4d0f067c3a84b599877398619f45cf5c9e02c56e7b934376380f54",
+    "ForestCount": "b32a153ee18c5abc71c5f112e8a407b503de159ef491543850c0bbd69af09c79",
+    "ForestDefect": "8b5b213641c1ba0e56ca000fd4ddc36b72110d75ced9431fd63024f4750bb865",
+    "ForkInputs": "5cf5e5c85723dbdfc076c23ad08fd53b76d69c2e9be661b7fe3d3f0be8846332",
+    "ForkParity": "cf7124fcaad5098757f946021f88d4cd10fb4afc9063b26d9b1f2f6ab3220fe7",
+    "FormalConjectures.ErdosProblems.\u00ab1052\u00bb": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4",
+    "Frequency": "b9ca855528e7fa1893337516fc7379c75057892a044bdf9181f5fa895fd384a6",
+    "LeafAxiomAudit": "894f3bcddc9e61435c67d2f7f3af5cd27572a1903096c3aa5f0ba55998ed82b9",
+    "Ledger": "79938b25889b3b6e58d4f62608c1cc1a4121b5399ee83efa99f737ed26d37ca6",
+    "LockedClass": "36b1ec870bc4e134223822f954def91a8938ca9806d13438d34c4fd4e8ef4378",
+    "MersenneExit": "fae4cfa6bf6022bb2f2f56822b973c0571f80aadc65ff524a26d4eb38b286e39",
+    "MersenneResidues": "b1e108cbaa3ee1b3edcf61a5dca6cfe3be0f9a312d6f9697be5c9748f7bd82f7",
+    "Mixed35": "86a1feefa2cd6885c904e89ce2b066e26e066ca52d98cb47d00c860ae8e39498",
+    "MixedCount": "4a39990e14503b977725fb593a2f8a34237c8abafb60adc97d99600e6b1bf106",
+    "MixedFrequency": "68f0f987c26817c7fd0f95f83e906b4a2d71665e7a7b9d3c54fa341e067f2031",
+    "MixedPartition": "166396ae0c230f71994a8a8dc012eeec8752ff54558860c71ece822e116065ac",
+    "MixedWindows": "fe94044e5287d7ed892761070ae79a70b64b3b9f501c23ff6a1f013f9aa2fef0",
+    "NatOrbit": "dcbee1f2737d90d5aa084979ae8f12e095418890f5c458b1619fb83739a8695b",
+    "NormalFork": "ead75ab8ca9c4ce511bed325903798f09edf39b036006ac9a1b8df476237c64a",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1": "7c7d824d3e16d1aabfba8378f1c9ad49c91321e5cdfcf2f92221226ff99aac9a",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1": "6e641f7ea1c14b4936014ba3273024c044e5ba56d3abe0eff90f729e6b4518ef",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1": "db938a8f01a743c26d9bce37f2dcc9348366e2a905f53cf64882f02231c98716",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1": "1818609375f252a5148721bdb6be1f83287c55608cf6b1655c866fd2db8cd60e",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R3": "0775d5d977574941ef7a63d95ae2e3d43910fb393007c2f9fec135f0eb5d1051",
+    "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H1_R3_H1_R1": "bd3c86e8d131b78e0ba06bd6d186ddd735c6ba474f19bf6057f6a6a62b25dd2e",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2": "d22ada805ea361664505630e17ebba79bddbf2f84bfce4b5f2f684668f135539",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1": "0de696a283728bf90140c18eb57c53ba42f61103a3b20f3cab3734ba6984d5d5",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R1_H3_R1": "8937efc4d09831bc2616bcf1a9b2ee37ae2617ba81ca0a2707bead6bbdb1ce6e",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2": "b24afd87864e1bb5de2237839d7a94dc5861298d9a3b2b8d54fc398f34d70820",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R1": "1ab227cba48249c2c87354b21760f21c681c4c256b5e4895ca922aec5e39b873",
+    "OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R2_H2_R2": "aafecbec9c8d2a8a73aa469a991a8d8738715e206a96d8c942dfddede4c5c77e",
+    "OddCountedPrime": "c9677979a94e1fbec5fcb82af676f67aa6ac9cb2110b4d64ddb27dcb6c2750ae",
+    "ParentClosure": "d9c78ab2bfda222acd25541c6fb41958bddcc23157cf05c71fed6f19b5c2d0d2",
+    "PhaseClasses": "8b7d4b2e57418c18877f36c159a08df7177df578cb2d4402e2410ddd9ba657e4",
+    "PrimeMasks": "969b1d0aa1f148fc39a81a6684c7fc607ff60baed698496c5dc30e90a920b5ff",
+    "PrimeRay": "40d0859a6f8f40ba7915c5773744f8c6b783d84adff8be9c171b3a1d9fbbece1",
+    "PrimeVertices": "290f18059e21c11981ecd7020825e24548fa88bfcf4a32140e61740a8eb8fafb",
+    "PrimeWidth": "d1e29200f3e6c81e74fc2b0c09119d9456701ae001f590c06bbad33678167220",
+    "PrimeWindows": "466e74abb5f2e39518eba1cff352e9cd349e4759f6f4e8448f088f7f178b2fea",
+    "ResidualBalance": "a11fe81313dded0504e43bf67ed4b6ee26b2dff0b6a177a9d158381f8d8a4a8e",
+    "ResidueCharges": "e94003830eadd242113ba1a8e1b8e60e3ac04515595534b8e0791b483675122f",
+    "RootSplit": "9f12eda7041ade928e4342479b003c38f526cca5dd3945a978ae955f7ffe6ef0",
+    "RoughObstructions": "0d8dc9cb4ff846e21fd8ffb49e76a1f86c362d38ee54f9c6dea06a4a76ebb756",
+    "SeedBudget": "88284cbe8f9e6b660c15b3a05ffc8aa0c1161130cd183b5bcb6b6c21f2c64709",
+    "SeedClosure": "8773bf3d1ee9113ecc6d22f6358aa64f6667f1476801e79ca980f9b6d9d02ed0",
+    "SharpWidthThree": "4b6a1e257badf69410f9d6b8ba0688cf37dfb9bb3b64f9d9b5232d27c8cf8b8d",
+    "SixtyChain": "a061d35a4fa241f1d90fbd16dba50ee4366a6ca77eae6a0e1c4e7bed965e085f",
+    "SpacedBreaks": "0bfe6329f7b7002fdda1595557fa8600fefd6dd812a027ad44f9a4f1e075d7ac",
+    "ThreeResidues": "be3c3c8964569001e09ed6cac6e64e2b6a46252355f5c37e6d0c4b5ee81cbe86",
+    "UnaryInputs": "9a8db53b698783f673f42aa770525568a27b6f20a9f0c0a8e4fe2c853f0b3459",
+    "WidthFiveChain": "5c465b292acb81c8c524b835ebb65b4db373afd49aa87ea0fa7da6db2b4b776e",
+    "WidthThree": "4d876ae145e2914f0cb08859e2ccc8e46cdbcd7331b344502ec19eda8fdf0c71"
+  }
+}
