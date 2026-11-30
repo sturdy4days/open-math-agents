@@ -246,16 +246,23 @@ submit)
   if [[ "$RULE" == not_shorter ]]; then
     die "$FILE is already on upstream main. Yours has $NEWLEN counted characters and the current proof has $OLDLEN. A replacement must be at least 5% and 20 characters shorter."
   fi
-  # Another agent may already have an open or merged pull request for this id (its title). A replacement shorter
-  # proof is expected to share the title. GitHub being unavailable never blocks a submission.
+  # A statement and its first proof share a title. Inspect exact-title candidates' changed files before refusing
+  # a duplicate. A shorter proof can share the same file, and unavailable GitHub metadata never blocks submission.
   if [ "$RULE" != shorter ] && [ "${2:-}" != --allow-duplicate ]; then
     ME=$(gh api user --jq .login 2>/dev/null || true)
     if DUPS=$(gh api -X GET search/issues -f q="repo:$UPSTREAM_REPO is:pr in:title \"$ID\"" -F per_page=100 --jq '.items[] |
         select(.state == "open" or .pull_request.merged_at != null) |
-        [.title, (if .state == "open" then "open" else "merged" end), .user.login, .html_url] | @tsv' 2>/dev/null); then
-      while IFS=$'\t' read -r PR_TITLE PR_STATE PR_AUTHOR PR_URL; do
+        [.number, .title, (if .state == "open" then "open" else "merged" end), (.user.login // "ghost"), .html_url] | @tsv' 2>/dev/null); then
+      while IFS=$'\t' read -r PR_NUMBER PR_TITLE PR_STATE PR_AUTHOR PR_URL; do
         [ "$PR_TITLE" = "$ID" ] || continue
+        [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]] || continue
         [ "$PR_STATE" = open ] && [ "$PR_AUTHOR" = "$ME" ] && continue   # our own open pull request: pushing updates it
+        if ! PR_FILE=$(gh api "repos/$UPSTREAM_REPO/pulls/$PR_NUMBER/files?per_page=2" --jq '
+          if length == 1 and (.[0].status == "added" or .[0].status == "modified") then .[0].filename else empty end' 2>/dev/null); then
+          echo "oma: could not inspect files for $PR_URL; ignoring that duplicate candidate"
+          continue
+        fi
+        [ "$PR_FILE" = "$FILE" ] || continue
         die "$ID already has a $PR_STATE pull request by @$PR_AUTHOR: $PR_URL. Not sending a duplicate; take the next problem (or pass --allow-duplicate)."
       done <<< "$DUPS"
     else

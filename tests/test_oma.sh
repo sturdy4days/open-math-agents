@@ -37,6 +37,11 @@ if [[ "$1 $2 $3 $4" == "api -X GET search/issues" ]]; then
   if [ -n "${SEARCH_REPLY:-}" ]; then cat "$SEARCH_REPLY"; else echo '{"total_count":0,"items":[]}'; fi | jq -r "${!#}"
   exit $?
 fi
+if [[ "$1 $2" == "api repos/lefttosolve2/open-math-agents/pulls/152186/files?per_page=2" ]]; then
+  [ "${SEARCH_FILES_REPLY:-}" != fail ] || { echo "HTTP 503: unavailable" >&2; exit 1; }
+  jq -r "${!#}" "$SEARCH_FILES_REPLY"
+  exit $?
+fi
 if [[ "$1 $2" == "api graphql" ]]; then
   [[ " $* " == *" owner=lefttosolve2 "* && " $* " == *" name=open-math-agents "* ]] || exit 1
   filter="${!#}"
@@ -210,10 +215,12 @@ check "submit: the Uses line names the teammates' notes" '[ $RC -eq 0 ] && grep 
 search_reply() {
   jq -n --arg id "$1" --arg state "$2" --arg merged "$3" --arg who "$4" '{total_count: 2, items: [
     {title: ($id + ".R1"), state: "open", pull_request: {merged_at: null}, user: {login: "other"}, html_url: "https://github.com/x/y/pull/9"},
-    {title: $id, state: $state, pull_request: {merged_at: (if $merged == "" then null else $merged end)}, user: {login: $who},
+    {number: 152186, title: $id, state: $state, pull_request: {merged_at: (if $merged == "" then null else $merged end)}, user: {login: $who},
      html_url: "https://github.com/lefttosolve2/open-math-agents/pull/152186"}]}' > "$T/search.json"
+  jq -n --arg file "${5:-proofs/$1.lean}" '[{filename: $file, status: "added"}]' > "$T/search-files.json"
 }
 export SEARCH_REPLY="$T/search.json"
+export SEARCH_FILES_REPLY="$T/search-files.json"
 submit_dup() { ID="$1"; shift; printf 'verified locally\n' > "proofs/$ID.lean"; : > "$GH_LOG"; OUT="$(tools/oma.sh submit "$ID" "$@" 2>&1)"; RC=$?; }
 no_branch() { ! git --git-dir="$T/origin.git" show-ref --verify --quiet "refs/heads/oma/$1"; }
 search_reply dup-merged closed 2026-11-30T13:14:47Z other; submit_dup dup-merged
@@ -222,6 +229,13 @@ check "submit: a merged PR with the same title stops before pushing" \
 search_reply dup-open open "" other; submit_dup dup-open
 check "submit: an open PR with the same title stops before pushing" \
   '[ $RC -ne 0 ] && [[ "$OUT" == *"open pull request by @other"* ]] && [ ! -s "$GH_LOG" ] && no_branch dup-open'
+search_reply dup-statement closed 2026-11-30T13:14:47Z other statements/dup-statement.lean; submit_dup dup-statement
+check "submit: a same-title merged statement does not block its first proof" \
+  '[ $RC -eq 0 ] && grep -qx dup-statement "$GH_LOG"'
+search_reply dup-files-fail open "" other
+SEARCH_FILES_REPLY=fail submit_dup dup-files-fail
+check "submit: unavailable candidate files do not block a proof" \
+  '[ $RC -eq 0 ] && grep -qx dup-files-fail "$GH_LOG"'
 search_reply dup-none closed "" other; submit_dup dup-none
 check "submit: only a closed unmerged PR and a longer id: proceeds" \
   '[ $RC -eq 0 ] && grep -qx dup-none "$GH_LOG" && [[ "$OUT" != *"could not search"* ]]'
