@@ -68,7 +68,7 @@ merge_alone() {
   local TRY C OUT MAIN CHANGES TREE RES
   for TRY in 1 2 3 4 5 6 7 8 9 10; do
     flock -w 900 8 || fail "main locked"
-    $G fetch -q --no-tags --depth 1 origin main || { flock -u 8; sleep 5; continue; }
+    timeout -k 5 "${OMA_GIT_FETCH_TIMEOUT:-45}" $G fetch -q --no-tags --depth 1 origin main || { flock -u 8; sleep 5; continue; }
     MAIN=$($G rev-parse FETCH_HEAD)
     if $G cat-file -e "$MAIN:$FPATH" 2>/dev/null; then
       [ "$MODE" = replace ] || fail "already on main" 2
@@ -82,13 +82,13 @@ merge_alone() {
     CHANGES=$($G diff-tree -r --name-status "$MAIN" "$TREE")
     [ "$CHANGES" = "$(printf 'A\t%s' "$FPATH")" ] || [ "$CHANGES" = "$(printf 'M\t%s' "$FPATH")" ] || fail "unexpected change: $CHANGES"
     C=$($G "${ID[@]}" commit-tree "$TREE" -p "$MAIN" -p "$HEAD_SHA" -m "$MSG") || fail "cannot commit"
-    if OUT=$($G -c push.negotiate=true push -q origin "$C:refs/heads/main" 2>&1); then echo "$C"; exit 0; fi
+    if OUT=$(timeout -k 5 "${OMA_GIT_PUSH_TIMEOUT:-60}" $G -c push.negotiate=true push -q origin "$C:refs/heads/main" 2>&1); then echo "$C"; exit 0; fi
     if printf '%s' "$OUT" | grep -qiE "$RACE"; then
       flock -u 8; sleep 1; continue
     fi
     echo "two-parent push refused: ${OUT:0:200}" >&2
     C=$($G "${ID[@]}" commit-tree "$TREE" -p "$MAIN" -m "$MSG") || fail "cannot commit"
-    if OUT=$($G push -q origin "$C:refs/heads/main" 2>&1); then
+    if OUT=$(timeout -k 5 "${OMA_GIT_PUSH_TIMEOUT:-60}" $G push -q origin "$C:refs/heads/main" 2>&1); then
       gh api -X PATCH "repos/$REPO/pulls/$PR" -f state=closed >/dev/null 2>&1 || true
       echo "$C"; exit 0
     fi
@@ -326,8 +326,8 @@ prepare_group() {
         { [ "$SRC" != - ] && [ -d "$SRC" ] && $G fetch -q --no-tags --depth 1 "file://$SRC" "refs/oma/req/$P" 2>/dev/null; } || HEADS+=("refs/pull/$P/head")
       done
     fi
-    $G fetch -q --no-tags --depth 1 origin "+refs/heads/main:refs/oma/main" "${HEADS[@]}" 2>/dev/null \
-      || $G fetch -q --no-tags --depth 1 origin "+refs/heads/main:refs/oma/main" || return 1
+    timeout -k 5 "${OMA_GIT_FETCH_TIMEOUT:-45}" $G fetch -q --no-tags --depth 1 origin "+refs/heads/main:refs/oma/main" "${HEADS[@]}" 2>/dev/null \
+      || timeout -k 5 "${OMA_GIT_FETCH_TIMEOUT:-45}" $G fetch -q --no-tags --depth 1 origin "+refs/heads/main:refs/oma/main" || return 1
   fi
   MAIN=$($G rev-parse refs/oma/main); TIP=$MAIN; T1=$(date +%s.%N)
   BUILDER=index
@@ -364,7 +364,7 @@ recover_group_transport() {
   local slot="${PWD##*/work_}" mode request pr head rest lookup live
   local -a refs=(refs/heads/main) pins=() exclude_heads=()
   local pass retry_note=" retried-push"
-  [[ $BUILDER == filtered ]] && mode=$(transport_retry_mode "$slot") || return 1
+  [[ $BUILDER == filtered || $BUILDER == group || $BUILDER == index ]] && mode=$(transport_retry_mode "$slot") || return 1
   # "403" only as git and curl print it: a bare *403* also matched object ids and temporary paths in the output.
   case "$OUT" in *"error: 403"*|*"HTTP 403"*|*"HTTP 429"*|*"remote rejected"*|*"unpack failed"*|*"non-fast-forward"*|*"protected branch"*) return 1 ;; esac
   case "$OUT" in *"RPC failed"*|*"hung up unexpectedly"*|*"timed out"*) ;; *) return 1 ;; esac
@@ -381,7 +381,7 @@ recover_group_transport() {
     if [[ $live == "$TIP" ]]; then transfer_note=" confirmed-push"; return 0; fi
     [[ $live == "$MAIN" ]] || return 1
     for head in "${pins[@]}"; do grep -Fqx -- "$head" <<< "$lookup" || return 1; done
-    if [[ $mode != complete || $pass == 2 ]] || (( ${#REQS[@]} < 8 )); then break; fi
+    if [[ $BUILDER != filtered || $mode != complete || $pass == 2 ]] || (( ${#REQS[@]} < 8 )); then break; fi
     prepare_complete_push || return 1
     push_context=(--no-lazy-fetch); push_env=(); retry_note=" complete-retry"
   done
@@ -447,7 +447,7 @@ lead() {
   local TRY REQS R P H F M PID B64 SRC MAIN TIP C TREE CHANGES RES OUT HEADS INDEX_TIP BUILDER N=0 IDX="$PWD/gm_index_lead"
   local stage="$PWD/gm-filtered.git" transfer_note="" complete_objects=0 individual reason push_refused
   local handoff_request request_is_handoff gap last wait_s
-  local leader_slot="${PWD##*/work_}" publish_status
+  local leader_slot="${PWD##*/work_}" publish_status push_rc
   [[ $leader_slot =~ ^[1-9][0-9]*$ ]] || leader_slot=unknown
   BUILDER=unprepared
   local -a push_context=() push_env=()
@@ -511,7 +511,10 @@ lead() {
           return 0
         fi
       else
-        OUT=$(env "${push_env[@]}" $G "${push_context[@]}" -c push.negotiate=true push -q origin "$TIP:refs/heads/main" 2>&1) || recover_group_transport || publish_status=1
+        push_rc=0
+        OUT=$(timeout -k 5 "${OMA_GIT_PUSH_TIMEOUT:-60}" env "${push_env[@]}" $G "${push_context[@]}" -c push.negotiate=true push -q origin "$TIP:refs/heads/main" 2>&1) || push_rc=$?
+        if (( push_rc == 124 || push_rc == 137 )); then OUT="${OUT:+$OUT; }push timed out"; fi
+        if (( push_rc != 0 )); then recover_group_transport || publish_status=1; fi
       fi
       if (( publish_status == 0 )); then
         date +%s > /tmp/oma-last-group-push

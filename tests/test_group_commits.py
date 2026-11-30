@@ -131,6 +131,9 @@ lead
             (4, "transport-disabled", None),
             (4, "transport-policy", None),
             (4, "transport-permanent", None),
+            (4, "transport-group-ack", "group confirmed-push"),
+            (4, "transport-group-retry", "group retried-push"),
+            (4, "transport-group-timeout", "group confirmed-push"),
             (8, "complete-pilot", "filtered"),
             (8, "expired-pilot", "group"),
             (17, "complete-pilot", "group"),
@@ -212,7 +215,10 @@ lead
                     until = 1000000000 if case == "expired-pilot" else 4102444800
                     retry_marker.write_text(f"complete 1 {until}\n")
                 if case.startswith("transport-"):
-                    switch.write_text("use 1 4102444800\n")
+                    if case.startswith("transport-group-"):
+                        switch.unlink(missing_ok=True)
+                    else:
+                        switch.write_text("use 1 4102444800\n")
                     if case != "transport-disabled":
                         until = 1000000000 if case == "transport-expired" else 4102444800
                         retry_mode = "complete" if case.startswith("transport-complete") else "use"
@@ -227,7 +233,7 @@ case " $* " in
     for arg do ref=$arg; done
     echo "$ref" >> "$PUSH_COUNT"
     count=$(wc -l < "$PUSH_COUNT")
-    if [ "$count" -gt 1 ] && [ "$TEST_CASE" = transport-retry ]; then exec "$REAL_GIT" "$@"; fi
+    if [ "$count" -gt 1 ] && { [ "$TEST_CASE" = transport-retry ] || [ "$TEST_CASE" = transport-group-retry ]; }; then exec "$REAL_GIT" "$@"; fi
     if [ "$count" -gt 1 ]; then
       case "$TEST_CASE" in
         transport-complete|transport-complete-lost-ack)
@@ -236,8 +242,12 @@ case " $* " in
           [ "$TEST_CASE" = transport-complete ] && exit 0 ;;
       esac
     fi
-    if [ "$TEST_CASE" = transport-ack ] || { [ "$TEST_CASE" = transport-double-ack ] && [ "$count" -gt 1 ]; }; then
+    if [ "$TEST_CASE" = transport-ack ] || [ "$TEST_CASE" = transport-group-ack ] || [ "$TEST_CASE" = transport-group-timeout ] || { [ "$TEST_CASE" = transport-double-ack ] && [ "$count" -gt 1 ]; }; then
       "$REAL_GIT" "$@" || exit 1
+    fi
+    if [ "$TEST_CASE" = transport-group-timeout ]; then
+      sleep 5
+      exit 1
     fi
     if [ "$TEST_CASE" = transport-stale ]; then "$REAL_GIT" --git-dir="$SERVER" update-ref refs/pull/1/head "$OTHER"; fi
     if [ "$TEST_CASE" = transport-main-moved ]; then "$REAL_GIT" --git-dir="$SERVER" update-ref refs/heads/main "$OTHER"; fi
@@ -258,6 +268,8 @@ exec "$REAL_GIT" "$@"
 """)
                     if case.startswith("transport-complete"):
                         switch.write_text("use-small 1 4102444800\n")
+                    if case == "transport-group-timeout":
+                        env["OMA_GIT_PUSH_TIMEOUT"] = "1"
                     wrapper.chmod(0o755)
                     env.update(PATH=str(shim) + os.pathsep + env["PATH"], REAL_GIT=shutil.which("git"),
                                PUSH_COUNT=str(shim / "count"), TEST_CASE=case, SERVER=str(remote), OTHER=self.heads[1])
@@ -288,7 +300,8 @@ exec "$REAL_GIT" "$@"
                 self.assertEqual(run.returncode, 0, run.stderr)
                 if case.startswith("transport-"):
                     expected = 2 if case in ("transport-retry", "transport-double-ack", "transport-permanent",
-                                             "transport-complete", "transport-complete-lost-ack") else 1
+                                             "transport-complete", "transport-complete-lost-ack",
+                                             "transport-group-retry") else 1
                     pushed = (shim / "count").read_text().splitlines()
                     self.assertEqual(len(pushed), expected, run.stderr)
                     self.assertEqual(len(set(pushed)), 1, "a retry must use the very same commit")
