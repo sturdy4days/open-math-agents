@@ -53,6 +53,13 @@ def write_held(root, created, heads, rejected, now):
     if hours and queue.exists():
         cutoff = datetime.fromtimestamp(now - hours * 3600, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         accepted = matching_checks(queue, heads, accepted_only=True)
+        # Admission publishes the worker row before removing it from the saved queue. Read in that order
+        # (queue first, workers second) so handing off a green check cannot free its problem on the desk.
+        for slot in root.glob("pending-slot.*.tsv"):
+            try:
+                accepted.update(matching_checks(slot, heads, accepted_only=True))
+            except FileNotFoundError:
+                continue  # The worker finished between listing and opening its row.
         held = {n for n in accepted - rejected if isinstance(created.get(n), str) and created[n] > cutoff}
     write_flags("st_held.json", held)
 

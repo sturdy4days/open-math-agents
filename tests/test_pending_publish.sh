@@ -6,7 +6,7 @@ ROOT=$(mktemp -d); trap 'rm -rf -- "$ROOT"' EXIT
 REPO=sample/test; export ROOT REPO
 mkdir -p "$ROOT/work" "$ROOT/base/tools" "$ROOT/done"; cd "$ROOT/work"
 cp "$repo/tools/pending_states.py" "$ROOT/base/tools/"
-sed -n '/^list_pending_pulls()/,/^}/p; /^publish_pending()/,/^}/p' "$repo/tools/merger_loop.sh" > publish.sh
+sed -n '/^list_pending_pulls()/,/^}/p; /^publish_pending()/,/^}/p; /^start_verdict_worker()/,/^}/p; /^reap_verdict_worker()/,/^}/p' "$repo/tools/merger_loop.sh" > publish.sh
 source publish.sh
 iso() { echo '2020-01-01T00:00:00Z'; }
 gh() {
@@ -143,5 +143,45 @@ jq -e '([.items[].pr] | sort) == [201, 206] and (.items[] | select(.pr == 201) |
 echo "use 999 $(( $(date -u +%s) + 3600 ))" > "$control"   # capped at 168 hours
 publish_pending
 jq -e '([.items[].pr] | sort) == [201, 205, 206]' "$ROOT/posted" >/dev/null
+# Admit two open revisions and checkpoint the remaining queue while both workers wait for a verdict.
+declare -A SPID=()
+cleanup_workers() {
+  for pid in "${SPID[@]}"; do [[ -z $pid ]] || kill "$pid" 2>/dev/null || :; done
+  wait || :
+  rm -rf -- "$ROOT"
+}
+trap cleanup_workers EXIT
+mkfifo "$ROOT/gate21" "$ROOT/gate25"
+verdict() { local release; IFS= read -r release < "$ROOT/gate$1"; }
+start_verdict_worker 1 "$(q 21 "$(printf '%040d' 201)" success 'check-proof #201')" verdict 21
+source "$repo/tools/merger_order.sh"
+ORDER_DIR="$ROOT/order"; ORDER_ROWS="$ROOT/review-rows"; ORDER_SEQ=0; OMA_ORDER_MODE=use
+mkdir "$ORDER_DIR" "$ORDER_ROWS"
+head205=$(printf '%040d' 205)
+green205=$(q 25 "$head205" success 'check-proof #205')
+reserve_merger_turn "$green205" 25.1
+start_verdict_worker 2 "$green205" ordered_verdict 25 "$head205" 1
+exec {ORDER_FD}>&-
+: > "$ROOT/queue.tsv"
+publish_pending
+jq -e '([.items[].pr] | sort) == [201, 205, 206]' "$ROOT/posted" >/dev/null
+
+echo done > "$ROOT/gate21"
+reap_verdict_worker 1
+publish_pending
+jq -e '([.items[].pr] | sort) == [205, 206]' "$ROOT/posted" >/dev/null
+# A pushed revision cannot inherit a worker's hold. A matching rejection releases the target immediately.
+cp "$ROOT/open" "$ROOT/original"
+jq -c --arg h "$(printf '%040d' 888)" 'if .number==205 then .head=$h else . end' "$ROOT/original" > "$ROOT/open"
+publish_pending
+jq -e '[.items[].pr] == [206]' "$ROOT/posted" >/dev/null
+mv "$ROOT/original" "$ROOT/open"
+echo 205 >> "$ROOT/rejected.txt"
+touch "$ROOT/done/pr.205.$(printf '%040d' 205)"
+publish_pending
+jq -e '[.items[].pr] == [206]' "$ROOT/posted" >/dev/null
+echo done > "$ROOT/gate25"
+reap_verdict_worker 2
+[[ ! -e "$ORDER_ROWS/25.1" ]]
 rm "$control"
 echo 'Complete paginated reports, status precedence, large rejection sets, failed reads and accepted revisions held for the desk passed.'

@@ -127,6 +127,8 @@ JOB_END=$(( MERGER_JOB_START + ${MERGER_SECONDS:-20400} ))
 if (( END > JOB_END )); then END=$JOB_END; fi
 echo "merger: job deadline $(date -u -d "@$END" +%FT%TZ)"
 touch "$ROOT/queue.tsv"
+# A new dispatcher has no active workers, including after a restart in place.
+rm -f -- "$ROOT"/pending-slot.*.tsv
 SLOTS=${SLOTS:-32}; declare -A SPID; LAST_REFRESH=0; LAST_OLD=0; OLDJOBS=1; LAST_CREDIT=0; REQ_SHA=""; CPID=""
 source "$ROOT/base/tools/merger_workers.sh" || exit 1
 source "$ROOT/base/tools/merger_order.sh" || exit 1
@@ -135,11 +137,27 @@ ORDER_DIR=$(mktemp -d "$ROOT/merger-order.XXXXXXXX") || ORDER_DIR=""
 ORDER_ROWS="$ROOT/review-rows"; mkdir -p "$ORDER_ROWS" || ORDER_DIR=""
 ORDER_SEQ=0; ORDER_BROKEN=0; LAST_ORDER_RETRY=0
 declare -A SLOT_HEADS=() SLOT_TICKET=() SLOT_ROW=() SLOT_FAST=()
+start_verdict_worker() {
+  local slot=$1 row=$2 active="$ROOT/pending-slot.$1.tsv"; shift 2
+  # A publisher can see the queue advance as soon as this worker starts. Expose its complete row first.
+  if [[ $row == *$'\tsuccess\tcheck-proof #'* || $row == *$'\tsuccess\tbatch #'* ]]; then
+    printf '%s\n' "$row" > "$active.tmp" && mv -- "$active.tmp" "$active" ||
+      echo "merger: could not publish active verdict slot $slot" >&2
+  fi
+  "$@" & SPID[$slot]=$!
+}
+reap_verdict_worker() {
+  local slot=$1
+  if [[ -n ${SPID[$slot]:-} ]]; then
+    wait "${SPID[$slot]}" 2>/dev/null || :
+    SPID[$slot]=""
+    [[ ! -e "$ROOT/pending-slot.$slot.tsv" ]] || rm -f -- "$ROOT/pending-slot.$slot.tsv"
+  fi
+}
 wait_slots() {
   local i
   for i in "${!SPID[@]}"; do
-    [ -n "${SPID[$i]:-}" ] && wait "${SPID[$i]}" 2>/dev/null
-    SPID[$i]=""
+    reap_verdict_worker "$i"
   done
   finish_slot_sync wait
 }
@@ -766,7 +784,7 @@ while [ "$(date -u +%s)" -lt "$END" ]; do
   BUSY=0; NEW_CHECKOUT=0
   for (( i=1; i<=HIGH_SLOT; i++ )); do
     if [ -n "${SPID[$i]:-}" ] && kill -0 "${SPID[$i]}" 2>/dev/null; then BUSY=$((BUSY + 1)); continue; fi
-    [ -n "${SPID[$i]:-}" ] && wait "${SPID[$i]}" 2>/dev/null; SPID[$i]=""
+    reap_verdict_worker "$i"
     if [[ -n ${SLOT_TICKET[$i]:-} ]]; then
       rm -f -- "${SLOT_TICKET[$i]}" "${SLOT_TICKET[$i]}.path" "${SLOT_TICKET[$i]}.path.tmp"
     fi
@@ -796,10 +814,10 @@ while [ "$(date -u +%s)" -lt "$END" ]; do
       SLOT_TICKET[$i]=$OMA_ORDER_TICKET
       if [[ "$OMA_ORDER_MODE" = use ]]; then SLOT_FAST[$i]=1; fi
       if [[ -n "$PICKED_HEAD" ]]; then SLOT_HEADS[$i]=$PICKED_HEAD; fi
-      ordered_verdict "$ID" "$SHA" "$ATT" "$URL" "$OLD" "$i" "$CONC" "$TITLE" "${MODE:-}" & SPID[$i]=$!
+      start_verdict_worker "$i" "$ROW" ordered_verdict "$ID" "$SHA" "$ATT" "$URL" "$OLD" "$i" "$CONC" "$TITLE" "${MODE:-}"
       exec {ORDER_FD}>&-
     else
-      verdict "$ID" "$SHA" "$ATT" "$URL" "$OLD" "$i" "$CONC" "$TITLE" "${MODE:-}" & SPID[$i]=$!
+      start_verdict_worker "$i" "$ROW" verdict "$ID" "$SHA" "$ATT" "$URL" "$OLD" "$i" "$CONC" "$TITLE" "${MODE:-}"
     fi
     BUSY=$((BUSY + 1)); RUNNING_REVIEWS=$(( RUNNING_REVIEWS + 1 ))
   done
