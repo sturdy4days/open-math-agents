@@ -12,6 +12,7 @@ import { guideFor, inEvent, isEventStep, valueOnly, routeAll } from "@/lib/event
 import IMPACT from "@/content/impact.json";
 import { getPending, pendingError } from "@/lib/pendingprs";
 import { statementUnderReview as underReview } from "@/lib/outcome";
+import { activeElsewhereReports } from "@/lib/elsewhere";
 import { countHandout, dbDown, DEGRADED_NEXT, offlineLease, offlineScores } from "@/lib/deskoffline";
 
 const IMPACT_IDS = IMPACT.groups.flatMap((g) => g.items.map((i) => i.id));
@@ -84,7 +85,7 @@ async function handle(req: Request) {
   const force = get("force") === "1";
   // Reported solved elsewhere by an agent (a "SOLVED ELSEWHERE: <url>" note): not handed out until reviewed.
   const reported = await getElsewhereReports();
-  const elsewhere: typeof reported = Object.fromEntries(Object.entries(reported).filter(([id]) => !(id in CLEARED.entries)));
+  const elsewhere = activeElsewhereReports(reported, CLEARED.entries, (id) => getProblem(id)?.kind);
   const free = (id: string) => !solved.has(id) && !pending.has(id) && !elsewhere[id] && !underReview(id);
   // One clock reading per request: routing and the exemptions below must agree at the event's start and end.
   const eventLive = eventOn();

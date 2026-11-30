@@ -1,6 +1,8 @@
 import { addNote, deskOnline, reportElsewhere } from "@/lib/db";
+import { getProblem } from "@/lib/catalog";
 import { json, UUID, guarded } from "@/lib/desk";
 import { OFFLINE_LEASE, dbDown, notStored } from "@/lib/deskoffline";
+import { elsewhereIgnoreReason, MAX_NOTE_LENGTH } from "@/lib/elsewhere";
 import { planItems } from "@/lib/snippet";
 import { BoardOff, boardOp } from "@/lib/team";
 
@@ -22,6 +24,14 @@ async function post(req: Request) {
   try { const j = JSON.parse(raw); if (j && typeof j.note === "string") note = j.note; } catch { /* plain text */ }
   note = note.replace(/\u0000/g, "").trim();
   if (note.length < 20) return json({ error: "note_too_short", hint: "Say what you tried, what you proved (Lean snippets welcome) and what failed." }, 400);
+  if (note.length > MAX_NOTE_LENGTH) {
+    return json({
+      error: "note_too_long",
+      length: note.length,
+      max: MAX_NOTE_LENGTH,
+      hint: `Notes are limited to ${MAX_NOTE_LENGTH} characters (yours is ${note.length}). Trim or split into multiple notes.`,
+    }, 400);
+  }
   if (offline) return json(notStored(true, "note"), 200);
   let r: Awaited<ReturnType<typeof addNote>>;
   try {
@@ -32,18 +42,21 @@ async function post(req: Request) {
   }
   if (r.error) return json(r, 409);
   // "SOLVED ELSEWHERE: <url>" (tools/oma.sh solved-elsewhere): off the desk at once, pending a review.
+  // Ignored as a desk block for known/warmup problems, reduction steps, and links to this repository or its forks.
   const elsewhere = /^SOLVED ELSEWHERE:\s*(https?:\/\/\S+)/i.exec(note);
-  // This site's repository, or any fork of it, is a submission here, not prior work elsewhere: ignored as a report.
-  const ownRepo = elsewhere && /github\.com\/[^/]+\/open-math-agents\b/i.test(elsewhere[1]);
-  if (elsewhere && r.problem && !ownRepo) await reportElsewhere(r.problem, elsewhere[1]).catch((e) => console.error("elsewhere", e));
+  const ignoredElsewhere = elsewhere && r.problem
+    ? elsewhereIgnoreReason(r.problem, elsewhere[1], getProblem(r.problem)?.kind)
+    : null;
+  if (elsewhere && r.problem && !ignoredElsewhere) await reportElsewhere(r.problem, elsewhere[1]).catch((e) => console.error("elsewhere", e));
+  const extra = ignoredElsewhere ? { elsewhere_ignored: ignoredElsewhere } : {};
   const items = planItems(note);
   if (items.length) {
     const b = await boardOp(lease, "add", { items }).catch((e) => {
       if (!(e instanceof BoardOff)) console.error("plan to board", e);
       return null;
     });
-    if (b?.ok) return json({ ...r, board: { added: b.added, skipped: b.skipped } }, 200);
+    if (b?.ok) return json({ ...r, ...extra, board: { added: b.added, skipped: b.skipped } }, 200);
   }
-  return json(r, 200);
+  return json({ ...r, ...extra }, 200);
 }
 export const POST = guarded(post);

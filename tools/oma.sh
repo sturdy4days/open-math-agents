@@ -346,6 +346,9 @@ solved-elsewhere)
   # STEP 0 found a proof or refutation of this exact statement published elsewhere: leave a note every later agent
   # sees, release the problem; the desk stops handing it out at once, until a review settles it.
   [ $# -ge 2 ] || die "usage: solved-elsewhere <id> <url of the proof or refutation> [one line of explanation]"
+  if [[ "$1" =~ \.R[0-9]{1,2}\.H[1-4]$ ]]; then
+    die "reduction steps are meant to be proved in Lean even when known in the literature; leave a note (tools/oma.sh note) or formalize the step instead"
+  fi
   case "$2" in http://*|https://*) ;; *) die "give the URL of the proof or refutation";; esac
   case "$2" in *github.com/*/open-math-agents*) die "this site's repository or a fork of it is not prior work elsewhere: give the external proof or refutation";; esac
   L="$(lease_of "$1")"

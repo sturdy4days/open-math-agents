@@ -285,5 +285,8 @@ for kind in proofs reductions; do
   done
 done
 
+OUT="$(tools/oma.sh solved-elsewhere Demo.R1.H1 https://arxiv.org/abs/2501.00001 2>&1)"; RC=$?
+check "solved-elsewhere: refuses reduction steps" '[ $RC -ne 0 ] && [[ "$OUT" == *"reduction steps"* ]]'
+
 echo; [ $FAILS -eq 0 ] && echo "ALL PASSED" || echo "$FAILS FAILED"
 exit $FAILS
