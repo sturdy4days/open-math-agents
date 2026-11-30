@@ -345,5 +345,63 @@ class DecidableFirst(Base):
         self.assertEqual((skipped, n_now), (0, 1))
 
 
+class BatchCommits(Base):
+    """Batch multiple passed findings into one commit per target file on main instead of one push per issue."""
+
+    def setUp(self):
+        super().setUp()
+        for p in [mock.patch.object(rv.pv, "qualifies", return_value=(True, "contributor")),
+                  mock.patch.object(rv.proposal_check, "known_catalogue",
+                                    return_value=({f"p-{n}" for n in range(1, 100)}, None))]:
+            p.start()
+            self.addCleanup(p.stop)
+        self.old = NOW - dt.timedelta(hours=30)
+
+    def test_multiple_ready_reports_commit_once_per_file(self):
+        ready = [report(n, created=self.old, comments=3) for n in (11, 12, 13)]
+        gh = GitHub(ready, {11: ["alice", "bob"], 12: ["alice", "carol"], 13: ["bob", "carol"]})
+        with mock.patch.object(rv, "api", gh):
+            rv.main()
+        self.assertEqual(len(gh.recorded()), 1, "three findings in community_review.json must produce one PUT")
+        self.assertEqual(sorted(gh.written[0]["flagged"]), ["p-11", "p-12", "p-13"])
+        self.assertEqual(sorted(gh.closed()), [f"repos/{rv.REPO}/issues/{n}" for n in (11, 12, 13)])
+
+    def test_conflict_retry_reapplies_whole_batch_without_dropping_remote_entries(self):
+        ready = [report(n, created=self.old, comments=3) for n in (21, 22)]
+        base = GitHub(ready, {21: ["alice", "bob"], 22: ["alice", "bob"]})
+        puts = {"n": 0}
+        remote = {"flagged": {"p-existing": {"issue": 1}}}
+
+        def flaky(path, method="GET", fields=None, paginate=False):
+            if path.startswith(f"repos/{rv.REPO}/contents/") and "community_review" in path:
+                if method == "GET":
+                    return {"content": base64.b64encode(json.dumps(remote).encode()).decode(), "sha": f"sha-{puts['n']}"}
+                if method == "PUT":
+                    puts["n"] += 1
+                    if puts["n"] == 1:
+                        remote["flagged"]["p-concurrent"] = {"issue": 2}
+                        raise RuntimeError("409 conflict")
+                    return base(path, method, fields, paginate)
+            return base(path, method, fields, paginate)
+
+        with mock.patch.object(rv, "api", flaky):
+            rv.main()
+        self.assertEqual(puts["n"], 2)
+        self.assertEqual(sorted(base.written[-1]["flagged"]), ["p-21", "p-22", "p-concurrent", "p-existing"])
+        self.assertEqual(sorted(base.closed()), [f"repos/{rv.REPO}/issues/21", f"repos/{rv.REPO}/issues/22"])
+
+    def test_write_budget_flushes_queued_batch_cleanly(self):
+        # 3 ready reports need 1 + 2*3 = 7 writes; MAX_WRITES=5 fits exactly 2 reports (1 PUT + 2 comments + 2 closes).
+        ready = [report(n, created=self.old, comments=3) for n in (31, 32, 33)]
+        gh = GitHub(ready, {31: ["alice", "bob"], 32: ["alice", "bob"], 33: ["alice", "bob"]})
+        with mock.patch.object(rv, "api", gh), mock.patch.object(rv, "MAX_WRITES", 5):
+            rv.main()
+        self.assertEqual(len(gh.recorded()), 1)
+        self.assertEqual(len(gh.written[0]["flagged"]), 2)
+        self.assertEqual(len(gh.closed()), 2)
+        writes = [c for c in gh.calls if c[0] in ("POST", "PATCH", "PUT") and "/dispatches" not in c[1]]
+        self.assertEqual(len(writes), 5)
+
+
 if __name__ == "__main__":
     unittest.main()

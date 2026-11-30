@@ -60,6 +60,7 @@ WRITE_GAP = float(os.environ.get("WRITE_GAP", "1.0"))
 MAX_WRITES = int(os.environ.get("MAX_WRITES", "200"))
 MAX_SECONDS = float(os.environ.get("MAX_SECONDS", "0"))
 SAVE_EVERY = 25  # reports processed between two saves of the state
+BATCH_SIZE = max(1, int(os.environ.get("BATCH_SIZE", "20")))  # findings grouped per commit to main
 
 
 class WriteBudget(Exception):
@@ -67,11 +68,13 @@ class WriteBudget(Exception):
 
 
 _writes = {"n": 0, "last": 0.0}
+_pending = None
 
 
 def write(path, method, body):
     """A content-creating call (POST/PATCH/PUT), spaced by WRITE_GAP and capped at MAX_WRITES per pass."""
-    if _writes["n"] >= MAX_WRITES:
+    reserved = reserved_writes(_pending) if _pending else 0
+    if _writes["n"] + reserved >= MAX_WRITES:
         raise WriteBudget()
     wait = _writes["last"] + WRITE_GAP - time.monotonic()
     if wait > 0:
@@ -293,58 +296,131 @@ def process(issue, ids, reviewed):
              "reporter": reporter, "confirmed_by": confirms, "issue": num}
     has_proof = check or exists_on_main(f"proofs/{pid}.lean")
     if check:
-        path, data, sha = CR_PATH, *get_file(CR_PATH)
-        data.setdefault("checked", {})
-        if pid in data.get("flagged", {}) or pid in data.get("known", {}):
-            comment(num, "\n".join(lines + [f"`{pid}` already has a community finding against it; a maintainer decides."]))
-            return
-        if pid in data["checked"]:
-            comment(num, "\n".join(lines + ["Already recorded."]))
-            return
-        state = "checked"
-        data["checked"][pid] = entry
+        path, state, payload = CR_PATH, "checked", entry
         what = "checked by the community (statement faithful, result new), awaiting maintainer sign-off"
     elif KIND_SETTLED in finding and not has_proof:
-        path, data, sha = SE_PATH, *get_file(SE_PATH)
-        data.setdefault("about", "Problems reported as already settled, checked by maintainers or by a community vote (tools/review_vote.py).")
-        data.setdefault("entries", {})
-        if pid in data["entries"]:
-            comment(num, "\n".join(lines + ["Already recorded."]))
-            return
-        data["entries"][pid] = {"reason": reason, "source": (links or [issue_url])[0], "issue": issue_url,
-                                "date": entry["date"], "reporter": reporter, "confirmed_by": confirms}
+        path, state = SE_PATH, "entries"
+        payload = {"reason": reason, "source": (links or [issue_url])[0], "issue": issue_url,
+                   "date": entry["date"], "reporter": reporter, "confirmed_by": confirms}
         what = "recorded as settled elsewhere"
     else:
         state = "known" if KIND_SETTLED in finding else "flagged"
-        path, data, sha = CR_PATH, *get_file(CR_PATH)
-        data.setdefault("about", "Statement reviews decided by a community vote (tools/review_vote.py). Read together with content/open_review.json, which takes precedence.")
-        data.setdefault("flagged", {})
-        data.setdefault("known", {})
-        if pid in data["flagged"] or pid in data["known"]:
-            comment(num, "\n".join(lines + ["Already recorded."]))
-            return
-        data[state][pid] = entry
+        path, payload = CR_PATH, entry
         what = "recorded as " + ("already known" if state == "known" else "mis-stated (the proof does not solve the problem)")
+    item = {"issue": issue, "num": num, "pid": pid, "path": path, "state": state, "payload": payload,
+            "what": what, "lines": lines, "reporter": reporter, "confirms": confirms}
     if DRY:
+        data, _ = get_file(path)
+        ok, skip_msg = apply_entry(path, data, item)
+        if not ok:
+            comment(num, "\n".join(lines + [skip_msg]))
+            return
         print(f"#{num}: would write {path}: {pid} {what}")
         return
+    if _pending is not None:
+        needed = reserved_writes(_pending) + (0 if _pending.get(path) else 1) + 2
+        if _writes["n"] + needed > MAX_WRITES:
+            raise WriteBudget()
+        _pending.setdefault(path, []).append(item)
+        return "queued"
     if _writes["n"] + 3 > MAX_WRITES:  # record, comment and close together, never a recorded finding left open
         raise WriteBudget()
-    try:
-        put_file(path, data, sha, f"Community review: {pid} {what} (issue {num})")
-    except RuntimeError:  # someone wrote in between: read again and retry once
-        data2, sha2 = get_file(path)
-        if path == SE_PATH:
-            data2.setdefault("entries", {})[pid] = data["entries"][pid]
-        else:
-            data2.setdefault(state, {})[pid] = entry
-        put_file(path, data2, sha2, f"Community review: {pid} {what} (issue {num})")
-    comment(num, "\n".join(lines + [f"**Recorded:** `{pid}` {what}, crediting @{reporter} and "
-                                    + ", ".join("@" + c for c in confirms) + ". It shows on the site after the next deploy. "
-                                    "A maintainer can still revert it."]))
-    write(f"repos/{REPO}/issues/{num}", "PATCH", {"state": "closed", "state_reason": "completed"})
-    print(f"#{num}: {pid} {what}")
-    return True
+    wrote, _ = flush_batch({path: [item]}, {})
+    return True if wrote else None
+
+
+def reserved_writes(pending):
+    """Worst-case writes needed to flush pending batches: 1 PUT per touched file + 2 writes (comment, close) per item."""
+    return sum(1 + 2 * len(items) for items in pending.values() if items)
+
+
+def apply_entry(path, data, item):
+    """Apply one finding to a parsed JSON file in place. Returns (added, skip_message)."""
+    pid, state, payload = item["pid"], item["state"], item["payload"]
+    if path == SE_PATH:
+        data.setdefault("about", "Problems reported as already settled, checked by maintainers or by a community vote (tools/review_vote.py).")
+        data.setdefault("entries", {})
+        if pid in data["entries"]:
+            return False, "Already recorded."
+        data["entries"][pid] = payload
+        return True, None
+    if state == "checked":
+        data.setdefault("checked", {})
+        if pid in data.get("flagged", {}) or pid in data.get("known", {}):
+            return False, f"`{pid}` already has a community finding against it; a maintainer decides."
+        if pid in data["checked"]:
+            return False, "Already recorded."
+        data["checked"][pid] = payload
+        return True, None
+    data.setdefault("about", "Statement reviews decided by a community vote (tools/review_vote.py). Read together with content/open_review.json, which takes precedence.")
+    data.setdefault("flagged", {})
+    data.setdefault("known", {})
+    if pid in data["flagged"] or pid in data["known"]:
+        return False, "Already recorded."
+    data[state][pid] = payload
+    return True, None
+
+
+def _batch_message(items):
+    if len(items) == 1:
+        x = items[0]
+        return f"Community review: {x['pid']} {x['what']} (issue {x['num']})"
+    refs = ", ".join(f"#{x['num']}" for x in items[:8]) + ("..." if len(items) > 8 else "")
+    return f"Community review: record {len(items)} findings ({refs})"
+
+
+def _remember(state_map, issue):
+    state_map[str(issue["number"])] = {"u": issue["updated_at"], "t": pv.NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                                       **issue.get("_votes", {})}
+
+
+def flush_batch(pending, state_map):
+    """Commit all queued findings with one PUT per touched file, then comment and close each recorded issue."""
+    wrote = done = 0
+    batch = dict(pending)
+    pending.clear()
+    for path, items in batch.items():
+        if not items:
+            continue
+        data, sha = get_file(path)
+        to_commit, skipped = [], []
+        for item in items:
+            ok, msg = apply_entry(path, data, item)
+            if ok:
+                to_commit.append(item)
+            else:
+                skipped.append((item, msg))
+        if to_commit:
+            try:
+                put_file(path, data, sha, _batch_message(to_commit))
+            except RuntimeError:  # someone wrote in between: read again, re-apply non-duplicates, and retry once
+                data2, sha2 = get_file(path)
+                retry_commit = []
+                for item in to_commit:
+                    ok, msg = apply_entry(path, data2, item)
+                    if ok:
+                        retry_commit.append(item)
+                    else:
+                        skipped.append((item, msg))
+                to_commit = retry_commit
+                if to_commit:
+                    put_file(path, data2, sha2, _batch_message(to_commit))
+            for item in to_commit:
+                num, pid, what = item["num"], item["pid"], item["what"]
+                comment(num, "\n".join(item["lines"] + [
+                    f"**Recorded:** `{pid}` {what}, crediting @{item['reporter']} and "
+                    + ", ".join("@" + c for c in item["confirms"]) + ". It shows on the site after the next deploy. "
+                    "A maintainer can still revert it."]))
+                write(f"repos/{REPO}/issues/{num}", "PATCH", {"state": "closed", "state_reason": "completed"})
+                print(f"#{num}: {pid} {what}")
+                _remember(state_map, item["issue"])
+                wrote += 1
+                done += 1
+        for item, msg in skipped:
+            comment(item["num"], "\n".join(item["lines"] + [msg]))
+            _remember(state_map, item["issue"])
+            done += 1
+    return wrote, done
 
 
 def is_report(i):
@@ -447,6 +523,7 @@ def order(fresh, labeled, state):
 
 
 def main():
+    global _pending
     start = time.monotonic()
     fresh, labeled = list_reports()
     state = load_state()
@@ -461,9 +538,21 @@ def main():
     ids, _ = proposal_check.known_catalogue()
     reviewed = maintainer_reviewed()
     wrote = done = 0
+    _pending = {}
+
+    def flush():
+        nonlocal wrote, done
+        if not _pending:
+            return
+        w, d = flush_batch(_pending, state)
+        wrote += w
+        done += d
+        save_state(state)
+
     try:
         for k, it in enumerate(found):
             if MAX_SECONDS and time.monotonic() - start > MAX_SECONDS:
+                flush()
                 print(f"time budget of {MAX_SECONDS:.0f} s reached after {k} reports: the rest waits for the next pass")
                 break
             try:
@@ -473,17 +562,28 @@ def main():
             except Exception as e:
                 print(f"#{it['number']}: error {e}")
                 continue
+            if r == "queued":
+                if sum(len(v) for v in _pending.values()) >= BATCH_SIZE or k + 1 == n_now:
+                    flush()
+                continue
             wrote += r is True
             if r != "retry":
                 # updated_at as listed: if this pass wrote the tally, the next pass reads the report once more and
                 # finds nothing to change, after which it is skipped until someone touches it
-                state[str(it["number"])] = {"u": it["updated_at"], "t": pv.NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
-                                            **it.get("_votes", {})}
+                _remember(state, it)
                 done += 1
                 if done % SAVE_EVERY == 0 or k + 1 == n_now:  # a pass cut by the job's time limit keeps what it read
+                    flush()
                     save_state(state)
+        flush()
     except WriteBudget:
+        try:
+            flush()
+        except WriteBudget:
+            pass
         print(f"write budget of {MAX_WRITES} reached: the rest waits for the next pass")
+    finally:
+        _pending = None
     save_state(state)
     print(f"{done} reports read, {wrote} recorded, {_writes['n']} writes, {time.monotonic() - start:.0f} s")
     if wrote and not DRY:
