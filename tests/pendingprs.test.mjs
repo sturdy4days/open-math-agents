@@ -132,4 +132,21 @@ test("pending proof refreshes", async (t) => {
     assert.equal(expired.has("known-pr"), false);
     assert.ok(expired.has("submit-3"));
   });
+
+  await t.test("an expired refresh cannot overwrite its faster replacement", async (t) => {
+    t.mock.timers.enable({ apis: ["Date"], now: at });
+    let finishFirst, reads = 0;
+    const { getPending } = await setup(() => {
+      if (++reads === 1) return new Promise(resolve => { finishFirst = resolve; });
+      return { at: iso(Date.now()), items: [{ id: "new", pr: 2, since: iso() }] };
+    });
+    const oldRequest = getPending();
+    t.mock.timers.tick(15_001); // joinFlight stops waiting for the first owner.
+    const fresh = await getPending();
+    assert.equal(fresh.get("new")?.pr, 2);
+    finishFirst({ at: iso(at), items: [{ id: "old", pr: 1, since: iso() }] });
+    await oldRequest;
+    assert.equal(await getPending(), fresh);
+    assert.equal(reads, 2);
+  });
 });

@@ -33,14 +33,18 @@ export async function getPending(): Promise<Map<string, Pending>> {
   if (mem && Date.now() - mem.at < 30_000) return mem.map;
   const running = joinFlight(flights, PENDING_KEY, getPending);
   if (running) return running;
-  const p = refreshPending().finally(() => {
+  const p: Promise<Map<string, Pending>> = refreshPending().then((snapshot) => {
+    // A slow refresh can finish after joinFlight has already replaced it.
+    if (flights.get(PENDING_KEY)?.p === p) mem = snapshot;
+    return snapshot.map;
+  }).finally(() => {
     if (flights.get(PENDING_KEY)?.p === p) flights.delete(PENDING_KEY);
   });
   flights.set(PENDING_KEY, { p, at: Date.now() });
   return p;
 }
 
-async function refreshPending(): Promise<Map<string, Pending>> {
+async function refreshPending() {
   const map = new Map<string, Pending>();
   let publishedAt = 0;
   try {
@@ -61,8 +65,7 @@ async function refreshPending(): Promise<Map<string, Pending>> {
       if (Date.parse(e.created_at) >= cutoff && !map.has(e.problem_id)) map.set(e.problem_id, { since: e.created_at });
     }
   } catch { /* events unavailable */ }
-  mem = { at: Date.now(), publishedAt, map };
-  return map;
+  return { at: Date.now(), publishedAt, map };
 }
 
 /** The answer the desk gives when an agent asks for a problem that already has a proof waiting. */
