@@ -35,6 +35,12 @@ class MergerStats(unittest.TestCase):
         self.samples, self.pace = ms.parse_status(STATUS)
         self.s = ms.summarize(self.recs, self.samples, self.pace)
 
+    def test_nearest_rank_percentiles(self):
+        samples = list(range(1, 13))
+        for quantile, expected in [(0, 1), (0.5, 6), (0.95, 12), (1, 12)]:
+            with self.subTest(quantile=quantile):
+                self.assertEqual(ms.quantile(samples, quantile), expected)
+
     def test_outcomes(self):
         self.assertEqual(self.s["runs"], 5)
         self.assertEqual(self.s["outcomes"], {"exit 0": 2, "rejected": 1, "other exit": 2,
