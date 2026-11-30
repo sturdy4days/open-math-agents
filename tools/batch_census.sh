@@ -84,7 +84,25 @@ if newest bcensus "$T/prev"; then
   fi
 fi
 : > "$OUT/routes.tsv"
+declare -A SEEN_SHARDS=()
+ACTIVE_SHARDS=$(sed -n 's/^SHARDS = \([0-9][0-9]*\).*/\1/p' "$(dirname "$0")/batch_check_yml.py" 2>/dev/null || true)
+ACTIVE_SHARDS=${ACTIVE_SHARDS:-$MAX_SHARDS}
+if (( ACTIVE_SHARDS > MAX_SHARDS )); then ACTIVE_SHARDS=$MAX_SHARDS; fi
+if (( ACTIVE_SHARDS > 0 )) && python3 -I "$(dirname "$0")/batch_artifacts.py" "$REPO" "$ACTIVE_SHARDS" > "$T/by_run.tsv" 2>/dev/null; then
+  while IFS=$'\t' read -r AID NAME RID; do
+    [[ "$AID" =~ ^[0-9]+$ && "$RID" =~ ^[0-9]+$ && "$NAME" =~ ^bv-([0-9]+)$ ]] || continue
+    K="${BASH_REMATCH[1]}"
+    rm -rf "$T/s$K"; mkdir -p "$T/s$K"
+    if timeout 30 gh api "repos/$REPO/actions/artifacts/$AID/zip" > "$T/s$K/a.zip" && (cd "$T/s$K" && unzip -o -q a.zip); then
+      echo "$NAME: run $RID"
+      cat "$T/s$K/done.tsv" >> "$T/done.tsv" 2>/dev/null; cat "$T/s$K/verdicts.jsonl" >> "$T/verdicts.jsonl" 2>/dev/null
+      if [[ -s "$T/s$K/routes.tsv" ]]; then cat "$T/s$K/routes.tsv" >> "$OUT/routes.tsv"; fi
+      SEEN_SHARDS[$K]=1
+    fi
+  done < "$T/by_run.tsv"
+fi
 for K in $(seq 0 $(( MAX_SHARDS - 1 ))); do
+  [[ -z "${SEEN_SHARDS[$K]:-}" ]] || continue
   if newest "bv-$K" "$T/s$K"; then
     cat "$T/s$K/done.tsv" >> "$T/done.tsv" 2>/dev/null; cat "$T/s$K/verdicts.jsonl" >> "$T/verdicts.jsonl" 2>/dev/null
     if [[ -s "$T/s$K/routes.tsv" ]]; then cat "$T/s$K/routes.tsv" >> "$OUT/routes.tsv"; fi
@@ -176,10 +194,12 @@ if [[ -s "$T/rejection-gaps.tsv" ]]; then REJECTION_FILE=rej-partial.tsv; fi
 # that already carry a comment (a verdict was reported) stay skipped. Search API: its own budget, ~1 call per 100.
 REJ_FROM="${REJ_FROM:-2026-11-28T08:30:00Z}"
 : > "$T/commented.txt"
-for PAGE in $(seq 1 10); do
-  timeout 30 gh api "search/issues?q=repo:$REPO+is:pr+is:open+comments:%3E0&per_page=100&page=$PAGE" --jq '.items[].number' >> "$T/commented.txt" 2>/dev/null || break
-  [ "$(wc -l < "$T/commented.txt")" -lt $(( PAGE * 100 )) ] && break
-done
+if [[ -s "$T/runs.tsv" ]] && awk -F'\t' -v f="$REJ_FROM" 'NF >= 3 && $3 < f { found = 1; exit } END { exit !found }' "$T/runs.tsv"; then
+  for PAGE in $(seq 1 10); do
+    timeout 30 gh api "search/issues?q=repo:$REPO+is:pr+is:open+comments:%3E0&per_page=100&page=$PAGE" --jq '.items[].number' >> "$T/commented.txt" 2>/dev/null || break
+    [ "$(wc -l < "$T/commented.txt")" -lt $(( PAGE * 100 )) ] && break
+  done
+fi
 # Run IDs are provisional. Only a PR + full head disposition can suppress a
 # redundant batch check. A failed read leaves the ordinary census in force.
 STATE_SHA=""

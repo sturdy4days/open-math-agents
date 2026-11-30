@@ -211,4 +211,34 @@ grep -q "^7	$H6	" "$T/out/rej.tsv"
 cmp "$T/control-rej" "$T/out/rej.tsv"
 cmp "$T/control-cursor" "$T/out/cursor"
 [[ ! -e "$T/out/rejection-gaps.tsv" ]]
-echo "batch census: newest-first slices, retries, window splits, listing budgets, always-finish (bootstrap and all-fail) and exact-head recovery after a pagination failure passed."
+# Normal runs after REJ_FROM skip the commented-PR Search API calls completely.
+! grep -q 'search/issues' "$T/calls"
+# A pre-REJ_FROM run still triggers the commented-PR lookup.
+run env REJ_FROM="2099-01-01T00:00:00Z" || { cat "$T/log"; exit 1; }
+grep -q 'search/issues' "$T/calls"
+# When batch-check runs/artifacts listings are available, batch_census uses batch_artifacts.py instead of per-shard name queries.
+mkdir -p "$T/s0" "$T/s1"
+printf '51\t%s\t%s\n' "$H1" "$now" > "$T/s0/done.tsv"; : > "$T/s0/verdicts.jsonl"
+printf '52\t%s\t%s\n' "$H2" "$now" > "$T/s1/done.tsv"; : > "$T/s1/verdicts.jsonl"
+(cd "$T/s0" && zip -q "$T/s0.zip" done.tsv verdicts.jsonl)
+(cd "$T/s1" && zip -q "$T/s1.zip" done.tsv verdicts.jsonl)
+cat > "$T/gh_byrun" <<'EOF'
+#!/usr/bin/env bash
+[[ $1 == api ]] || exit 9; shift
+url="" jq="."
+while (( $# )); do case $1 in --paginate) ;; -H) shift ;; --jq) jq=$2; shift ;; *) url=$1 ;; esac; shift; done
+echo "$url" >> "$FAKE/calls"
+case $url in
+  *workflows/batch-check.yml/runs\?*) body="{\"total_count\":1,\"workflow_runs\":[{\"id\":7,\"status\":\"completed\",\"updated_at\":\"$(date -u -d "@$FIXTURE_NOW" +%FT%TZ)\",\"event\":\"schedule\",\"path\":\".github/workflows/batch-check.yml\",\"head_branch\":\"main\",\"repository\":{\"full_name\":\"o/r\"},\"head_repository\":{\"full_name\":\"o/r\"}}]}" ;;
+  *actions/runs/7/artifacts\?*) body="{\"total_count\":2,\"artifacts\":[{\"id\":101,\"name\":\"bv-0\",\"expired\":false,\"created_at\":\"$(date -u -d "@$FIXTURE_NOW" +%FT%TZ)\",\"workflow_run\":{\"id\":7}},{\"id\":102,\"name\":\"bv-1\",\"expired\":false,\"created_at\":\"$(date -u -d "@$FIXTURE_NOW" +%FT%TZ)\",\"workflow_run\":{\"id\":7}}]}" ;;
+  *actions/artifacts/101/zip) cat "$FAKE/s0.zip"; exit 0 ;;
+  *actions/artifacts/102/zip) cat "$FAKE/s1.zip"; exit 0 ;;
+  *) exec "$FAKE/gh" api ${jq:+--jq "$jq"} "$url" ;;
+esac
+jq -r "$jq" <<< "$body"
+EOF
+chmod +x "$T/gh_byrun"; ln -sf "$T/gh_byrun" "$T/bin/gh"
+run || { cat "$T/log"; exit 1; }
+! grep -q 'actions/artifacts?name=bv-' "$T/calls"
+grep -q "^51	$H1	" "$T/out/done.tsv" && grep -q "^52	$H2	" "$T/out/done.tsv"
+echo "batch census: newest-first slices, retries, window splits, listing budgets, Search API skip, by-run discovery, always-finish and exact-head recovery passed."

@@ -379,7 +379,7 @@ if cands:
     c = min(cands, key=lambda c: c[1]) if n % 3 == 2 else max(settled(cands) if n % 3 == 1 else cands, key=lambda c: (c[0], -c[1]))
     # On fresh turns only, prefer an eligible file whose first filing still needs a check.
     # A queued result is a scheduling hint. Keep the oldest turn and the all-green fallback.
-    if n % 3 != 2 and shards == 64 and 32 <= shard < 40:
+    if n % 3 != 2:
         try:
             with open(os.path.join(os.environ.get("BATCH_CENSUS", "/mnt/oma/census"), "green-queue.tsv")) as source:
                 age = time.time() - int(source.readline())
@@ -476,8 +476,8 @@ worker() {
     : > "$BC/deferred.tsv"
     log "batch: incomplete individual history; exact-head lookups for the first $probes_left picks on this shard"
   fi
-  if (( SHARDS == 64 && SHARD >= 40 && SHARD < 48 )); then
-    receipt_refresh_at=$(( $(date -u +%s) + 900 ))
+  if (( SHARDS > 1 )); then
+    receipt_refresh_at=$(( $(date -u +%s) + 900 + (SHARD % 16) * 15 ))
   fi
   local -a SOLO=()
   local -A SHARED_EXTRA=()

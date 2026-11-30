@@ -167,6 +167,14 @@ echo 'Only the lost decision was checked again, and the new receipt drained it.'
   printf 'm1\t%s\t1\t1\t%s\t1\nm2\t%s\t2\t1\t%s\t1\nm3\t%s\t3\t1\t%s\t1\n' "$head1" "$path1" "$head2" "$path2" "$head3" "$path1" > "$BC/meta.tsv"
   [[ $(pick 0) == "12 $head2 m2" ]]
   [[ $(pick 2) == "11 $head1 m1" ]]
+  # Other shards (not just the original 32..39 cohort) also prefer unchecked filings.
+  path0a=$(python3 -I -c 'import zlib; print(next(p for i in range(2000) if zlib.crc32((p := f"proofs/z{i}.lean").encode()) % 64 == 0))')
+  path0b=$(python3 -I -c 'import zlib; print(next(p for i in range(2000) if zlib.crc32((p := f"proofs/y{i}.lean").encode()) % 64 == 0))')
+  SHARD=0; SHARDS=64
+  printf 'm1\t%s\t1\t1\t%s\t1\nm2\t%s\t2\t1\t%s\t1\n' "$head1" "$path0a" "$head2" "$path0b" > "$BC/meta.tsv"
+  [[ $(pick 0) == "12 $head2 m2" ]]
+  SHARD=32; SHARDS=64
+  printf 'm1\t%s\t1\t1\t%s\t1\nm2\t%s\t2\t1\t%s\t1\nm3\t%s\t3\t1\t%s\t1\n' "$head1" "$path1" "$head2" "$path2" "$head3" "$path1" > "$BC/meta.tsv"
   LANE_ITEM[1]="12 $head2 m2"
   [[ $(pick 1) == "11 $head1 m1" ]]
   unset 'LANE_ITEM[1]'
