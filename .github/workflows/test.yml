@@ -28,6 +28,7 @@ jobs:
             lib
             public
             scripts
+            statements
             supabase
             tests
             tools
@@ -88,6 +89,7 @@ jobs:
             lib
             public
             scripts
+            statements
             tests
             types
             worker
