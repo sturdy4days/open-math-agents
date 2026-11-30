@@ -6,6 +6,10 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import urllib.request
+
+MAX_SOURCE_BYTES = 512_000
+OIDC_REFRESH_SECONDS = 180
 
 
 def records(path):
@@ -128,6 +132,71 @@ def batch_inputs(numbers):
         return {}
 
 
+def mint_oidc_token():
+    """Mint one short-lived GitHub Actions OIDC JWT to reuse across a retry pass."""
+    url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL", "")
+    token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN", "")
+    if not url or not token:
+        return ""
+    try:
+        req = urllib.request.Request(f"{url}&audience=lefttosolve.com",
+                                     headers={"Authorization": f"bearer {token}"})
+        with urllib.request.urlopen(req, timeout=15) as response:
+            value = json.loads(response.read().decode("utf-8")).get("value")
+            return value if isinstance(value, str) else ""
+    except Exception:
+        return ""
+
+
+def batch_sources(inputs):
+    """Fetch exact merged blobs for a 10-PR batch in one authenticated GraphQL query."""
+    repo = os.environ.get("REPO", "")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
+        return {}
+    targets = []
+    for number, (pr, files) in inputs.items():
+        sha = (pr or {}).get("merge_commit_sha") or ""
+        if not re.fullmatch(r"[0-9a-f]{40}", sha) or not isinstance(files, list) or len(files) != 1:
+            continue
+        file = files[0] or {}
+        path = file.get("filename") or ""
+        if (file.get("status") == "added"
+                and re.fullmatch(r"(proofs|reductions)/[A-Za-z0-9_.'-]+\.lean", path)):
+            targets.append((number, f"{sha}:{path}"))
+    if not targets:
+        return {}
+    owner, name = repo.split("/")
+    var_defs = ", ".join(f"$e{i}:String!" for i in range(len(targets)))
+    aliases = " ".join(
+        f"b{i}:object(expression:$e{i}){{... on Blob{{isBinary isTruncated byteSize text}}}}"
+        for i in range(len(targets))
+    )
+    query = (f"query($owner:String!,$name:String!,{var_defs}){{ rateLimit{{remaining}} "
+             f"repository(owner:$owner,name:$name){{ nameWithOwner {aliases} }}}}")
+    variables = {"owner": owner, "name": name, **{f"e{i}": expr for i, (_, expr) in enumerate(targets)}}
+    try:
+        output = subprocess.run(["bash", "-c", "gh api graphql --input -"],
+                                input=json.dumps({"query": query, "variables": variables}),
+                                capture_output=True, text=True, timeout=15, check=True)
+        response = json.loads(output.stdout)
+        data = response["data"]
+        result = data["repository"]
+        if response.get("errors") or result["nameWithOwner"] != repo or data["rateLimit"]["remaining"] < 1000:
+            return {}
+        out = {}
+        for i, (number, _) in enumerate(targets):
+            blob = result.get(f"b{i}") or {}
+            text = blob.get("text")
+            size = blob.get("byteSize")
+            if (blob.get("isBinary") is False and blob.get("isTruncated") is False
+                    and isinstance(size, int) and 0 < size <= MAX_SOURCE_BYTES
+                    and isinstance(text, str) and text):
+                out[number] = text
+        return out
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
+        return {}
+
+
 def credit_acknowledged(result):
     try:
         return result.returncode == 0 and json.loads(result.stdout).get("ok") is True
@@ -152,29 +221,39 @@ def retry(root, waiting):
     confirmations = 0
     attempts = 0
     env = {**os.environ, "CREDIT_RETRY_FILE": os.devnull}
+    oidc = mint_oidc_token()
+    oidc_at = time.monotonic()
     with (root / "credit_attempts.log").open("ab", buffering=0) as journal:
         for offset in range(0, len(numbers), 10):
             chunk = numbers[offset:offset + 10]
             active_limit = batch_limit(root) if limit else 0
             if offset >= 30 and (offset >= active_limit or confirmations < 24):
                 break
+            if oidc and time.monotonic() - oidc_at >= OIDC_REFRESH_SECONDS:
+                oidc = mint_oidc_token()
+                oidc_at = time.monotonic()
             inputs = batch_inputs([number for number in chunk if number not in exact]) if active_limit else {}
+            sources = batch_sources(inputs) if inputs else {}
             for number in chunk:
                 extra = attempts >= 30
                 if extra and (number not in inputs or batch_limit(root) <= attempts):
                     return
-                call_env = env
+                call_env = {**env, "CREDIT_OIDC": oidc} if oidc else env
                 record = number
                 if number in exact:
                     record, head, sha = exact[number]
-                    call_env = {**env, "CREDIT_EXPECT_HEAD": head.decode("ascii"),
+                    call_env = {**call_env, "CREDIT_EXPECT_HEAD": head.decode("ascii"),
                                 "CREDIT_EXPECT_MERGE": sha.decode("ascii")}
                 elif number in inputs:
                     pr, files = inputs[number]
                     (work / "retry-pr.json").write_text(json.dumps(pr))
                     (work / "retry-files.json").write_text(json.dumps(files))
-                    call_env = {**env, "MERGE_SHA": pr["merge_commit_sha"], "CREDIT_PR": str(work / "retry-pr.json"),
+                    call_env = {**call_env, "MERGE_SHA": pr["merge_commit_sha"], "CREDIT_PR": str(work / "retry-pr.json"),
                                 "CREDIT_FILES": str(work / "retry-files.json")}
+                    if number in sources:
+                        src_path = work / "retry-source.lean"
+                        src_path.write_text(sources[number], encoding="utf-8")
+                        call_env["CREDIT_SOURCE_FILE"] = str(src_path)
                 started = time.monotonic()
                 journal.write(b"try " + record + b"\n")
                 result = subprocess.run(["bash", root / "base/tools/credit.sh", number], cwd=work,

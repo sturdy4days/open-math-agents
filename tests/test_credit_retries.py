@@ -211,6 +211,97 @@ class RetryRecovery(unittest.TestCase):
                 module.retry(root, numbers)
                 lookup.assert_not_called()
 
+    def test_credit_sh_sends_source_from_env_or_local_commit_and_reuses_oidc(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            base = root / "base"
+            subprocess.run(["git", "init", "-q", "-b", "main", str(base)], check=True)
+            subprocess.run(["git", "-C", str(base), "config", "user.name", "t"], check=True)
+            subprocess.run(["git", "-C", str(base), "config", "user.email", "t@e"], check=True)
+            (base / "reductions").mkdir()
+            lean = "def H1 : Prop := True\ndef H2 : Prop := True\n"
+            (base / "reductions/Demo.R1.lean").write_text(lean, encoding="utf-8")
+            subprocess.run(["git", "-C", str(base), "add", "."], check=True)
+            subprocess.run(["git", "-C", str(base), "commit", "-qm", "merge"], check=True)
+            sha = subprocess.check_output(["git", "-C", str(base), "rev-parse", "HEAD"], text=True).strip()
+            curl_log = root / "curl.log"
+            (root / "curl").write_text(
+                '#!/bin/sh\nprintf "%s\\n" "$*" >> "$CURL_LOG"\ncp credit.json "$POSTED"\necho \'{"ok":true}\'\n'
+            )
+            (root / "curl").chmod(0o755)
+            pr_file = root / "pr.json"
+            files_file = root / "files.json"
+            posted = root / "posted.json"
+            ledger = root / "ledger.jsonl"
+            pr_file.write_text(json.dumps({
+                "number": 21, "merged": True, "base": {"ref": "main"},
+                "user": {"login": "alice"}, "body": "Agent: test",
+                "html_url": "https://github.com/owner/repo/pull/21",
+                "created_at": "2026-11-30T00:00:00Z", "merge_commit_sha": sha,
+            }))
+            files_file.write_text(json.dumps([{"filename": "reductions/Demo.R1.lean", "status": "added"}]))
+            env = {
+                **os.environ,
+                "PATH": f"{root}:{os.environ['PATH']}",
+                "REPO": "owner/repo",
+                "CREDIT_PR": str(pr_file),
+                "CREDIT_FILES": str(files_file),
+                "MERGE_SHA": sha,
+                "CREDIT_RETRY_FILE": os.devnull,
+                "CREDIT_OIDC": "cached-jwt",
+                "ACTIONS_ID_TOKEN_REQUEST_URL": "http://127.0.0.1:1/should-not-be-called",
+                "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "unused",
+                "LEDGER_FILE": str(ledger),
+                "CURL_LOG": str(curl_log),
+                "POSTED": str(posted),
+            }
+            # 1) Automatically resolves exact blob from local base/ at MERGE_SHA without minting a new OIDC token.
+            subprocess.run(["bash", HELPER.with_name("credit.sh"), "21"], cwd=root, env=env,
+                           check=True, capture_output=True)
+            payload = json.loads(posted.read_text(encoding="utf-8"))
+            self.assertEqual(payload["source"], lean)
+            self.assertEqual(payload["oidc"], "cached-jwt")
+            self.assertEqual(len(curl_log.read_text().splitlines()), 1)
+            self.assertEqual(json.loads(ledger.read_text().splitlines()[-1])["hyps"], 2)
+            # 2) Explicit CREDIT_SOURCE_FILE takes precedence even when base/ does not exist.
+            override = root / "override.lean"
+            override.write_text("theorem OMA.disproof : False := sorry\n", encoding="utf-8")
+            files_file.write_text(json.dumps([{"filename": "proofs/Demo.lean", "status": "added"}]))
+            env2 = {**env, "CREDIT_SOURCE_FILE": str(override)}
+            subprocess.run(["bash", HELPER.with_name("credit.sh"), "21"], cwd=root, env=env2,
+                           check=True, capture_output=True)
+            payload2 = json.loads(posted.read_text(encoding="utf-8"))
+            self.assertEqual(payload2["source"], "theorem OMA.disproof : False := sorry\n")
+            self.assertEqual(json.loads(ledger.read_text().splitlines()[-1])["polarity"], "disproof")
+
+    def test_batch_sources_filters_blobs_and_handles_quotes(self):
+        repo = "owner/repo"
+        sha = "a" * 40
+        inputs = {
+            b"1": ({"merge_commit_sha": sha}, [{"filename": "proofs/O'Neil.lean", "status": "added"}]),
+            b"2": ({"merge_commit_sha": sha}, [{"filename": "statements/mo-1.lean", "status": "added"}]),
+            b"3": ({"merge_commit_sha": sha}, [{"filename": "proofs/short.lean", "status": "modified"}]),
+            b"4": ({"merge_commit_sha": sha}, [{"filename": "reductions/Big.R1.lean", "status": "added"}]),
+        }
+        reply = {
+            "data": {
+                "rateLimit": {"remaining": 4000},
+                "repository": {
+                    "nameWithOwner": repo,
+                    "b0": {"isBinary": False, "isTruncated": False, "byteSize": 18, "text": "theorem x := rfl\n"},
+                    "b1": {"isBinary": False, "isTruncated": True, "byteSize": 600000, "text": "cut"},
+                },
+            }
+        }
+        with mock.patch.dict(os.environ, REPO=repo), mock.patch.object(module.subprocess, "run") as gh:
+            gh.return_value.stdout = json.dumps(reply)
+            got = module.batch_sources(inputs)
+            self.assertEqual(got, {b"1": "theorem x := rfl\n"})
+            sent = json.loads(gh.call_args.kwargs["input"])
+            self.assertEqual(sent["variables"]["e0"], f"{sha}:proofs/O'Neil.lean")
+            self.assertEqual(sent["variables"]["e1"], f"{sha}:reductions/Big.R1.lean")
+            self.assertNotIn("e2", sent["variables"])
+
 
 if __name__ == "__main__":
     unittest.main()

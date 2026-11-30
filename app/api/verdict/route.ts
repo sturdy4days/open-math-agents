@@ -10,6 +10,7 @@ import { verifyWorkflowToken } from "@/lib/ghoidc";
 import { creditCandidates, verdict3 } from "@/lib/team";
 import { stripComments, usedNotes } from "@/lib/snippet";
 import { dbDown } from "@/lib/deskoffline";
+import { resolveTrustedSource } from "@/lib/verdictsource";
 
 const GH = "https://api.github.com";
 const ghHeaders: Record<string, string> = {
@@ -85,7 +86,9 @@ async function post(req: Request) {
   type PR = { merged: boolean; base: string; handle: string; body: string; mergeSha: string; url: string; openedAt: string | null; files: { filename: string; status: string }[] };
   const when = (x: unknown) => (typeof x === "string" && !Number.isNaN(Date.parse(x)) ? new Date(x).toISOString() : null);
   let pr: PR;
+  let trusted = false;
   if (((maintainer && Array.isArray(b.files)) || (b.oidc && (await verifyWorkflowToken(b.oidc)))) && Array.isArray(b.files) && b.pr === n) {
+    trusted = true;
     pr = {
       merged: b.merged === true, base: String(b.base), handle: String(b.handle ?? "unknown"), body: String(b.body ?? ""),
       mergeSha: String(b.mergeSha ?? ""), url: String(b.url ?? ""), openedAt: when(b.openedAt),
@@ -125,9 +128,13 @@ async function post(req: Request) {
   const red = path.match(REDUCTION_FILE_RE);
   if (!red && !id) return json({ error: "not_a_proof" }, 409);
   // Both reduction hypotheses and proof polarity require the actual merged source.
-  const raw = await fetch(`https://raw.githubusercontent.com/${REPO}/${pr.mergeSha}/${path}`, { cache: "no-store" });
-  if (!raw.ok) return githubBusy(raw.status);
-  const src = await raw.text();
+  // Trusted workflow calls may send the merged blob inline to avoid unauthenticated raw.githubusercontent.com 429s.
+  let src = resolveTrustedSource(trusted, b.source);
+  if (src === null) {
+    const raw = await fetch(`https://raw.githubusercontent.com/${REPO}/${pr.mergeSha}/${path}`, { cache: "no-store" });
+    if (!raw.ok) return githubBusy(raw.status);
+    src = await raw.text();
+  }
 
   // A reduction: register its hypotheses as new steps.
   if (red) {

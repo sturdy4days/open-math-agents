@@ -35,7 +35,10 @@ def main():
         return
     kind = {"reductions": "reduction", "statements": "statement"}.get(m.group(1), "shorter" if status == "modified" else "proof")
     src = None
-    if os.path.isfile(os.path.join("base", path)):
+    src_env = os.environ.get("CREDIT_SOURCE_FILE")
+    if src_env and os.path.isfile(src_env):
+        src = open(src_env, encoding="utf-8", errors="replace").read()
+    elif os.path.isfile(os.path.join("base", path)):
         src = open(os.path.join("base", path), encoding="utf-8", errors="replace").read()
     sha = str(pr.get("merge_commit_sha") or "")
     if src is None and REPO and re.fullmatch(r"[0-9a-f]{40}", sha):
