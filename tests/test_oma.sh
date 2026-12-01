@@ -24,9 +24,15 @@ git remote set-head origin main 2>/dev/null || git symbolic-ref refs/remotes/ori
 mkdir -p "$T/bin"
 cat > "$T/bin/gh" <<'EOF'
 #!/usr/bin/env bash
-if [[ ${GH_SIGNED_OUT:-} == 1 ]]; then
+if [[ -n ${GH_SIGNED_OUT:-} ]]; then
   if [[ -n ${PREFLIGHT_LOG:-} ]]; then echo attempt >> "$PREFLIGHT_LOG"; fi
-  echo 'To get started with GitHub CLI, please run:  gh auth login' >&2; exit 4
+  case "$GH_SIGNED_OUT" in
+    actions) echo 'gh: To use GitHub CLI in a GitHub Actions workflow, set the GH_TOKEN environment variable.' >&2 ;;
+    ci) echo 'gh: To use GitHub CLI in automation, set the GH_TOKEN environment variable.' >&2 ;;
+    token) echo 'gh: Bad credentials (HTTP 401)' >&2; exit 1 ;;
+    *) echo 'To get started with GitHub CLI, please run:  gh auth login' >&2 ;;
+  esac
+  exit 4
 fi
 if [ "$1" = "api" ] && [ "$2" = "user" ]; then echo tester; exit 0; fi
 if [[ "$1 $2 $3 $4" == "api -X GET repos/lefttosolve2/open-math-agents/pulls" ]]; then
@@ -373,6 +379,12 @@ tools/oma.sh next --kind formalize >/dev/null 2>&1
 OUT="$(GH_SIGNED_OUT=1 tools/oma.sh submit opg-x 2>&1)"; RC=$?
 check "submit: signed-out gh says gh auth login, without retrying" \
   '[ $RC -ne 0 ] && [[ "$OUT" == *"run gh auth login"* ]] && [[ "$OUT" != *"try submitting again later"* ]] && [[ $(wc -l < "$PREFLIGHT_LOG") -eq 1 ]] && [ ! -s "$GH_LOG" ]'
+for mode in actions ci token; do
+  : > "$PREFLIGHT_LOG"; : > "$GH_LOG"
+  OUT="$(GH_SIGNED_OUT=$mode tools/oma.sh submit opg-x 2>&1)"; RC=$?
+  check "submit: $mode authentication failure gives unattended recovery after one lookup" \
+    '[ $RC -ne 0 ] && [[ "$OUT" == *"GH_TOKEN"* && "$OUT" != *"try submitting again later"* ]] && [[ $(wc -l < "$PREFLIGHT_LOG") -eq 1 ]] && [ ! -s "$GH_LOG" ]'
+done
 unset PREFLIGHT_LOG
 tools/oma.sh next --kind formalize >/dev/null 2>&1
 OUT="$(tools/oma.sh release opg-x too_hard 2>&1)"
