@@ -449,6 +449,22 @@ class GroupedCommits(Base):
         self.assertEqual(gh.files[rv.CR_PATH]["flagged"]["p-12"], {"issue": 888})
         self.assertEqual(set(gh.closed()), {f"repos/{rv.REPO}/issues/11", f"repos/{rv.REPO}/issues/13"})
 
+    def test_large_registry_without_inline_contents_uses_git_data(self):
+        entry = {"issue": 888, "reason": "e" * (1 << 20)}
+        existing = {"flagged": {"prior": entry}}
+        gh = GitHub(self.ready, self.votes, files={rv.CR_PATH: existing})
+
+        def non_inline(path, *args, **kwargs):
+            if path.endswith(rv.CR_PATH + "?ref=main"):
+                return {"type": "file", "size": len(json.dumps(existing)), "encoding": "none", "content": ""}
+            return gh(path, *args, **kwargs)
+
+        with mock.patch.object(rv, "api", non_inline):
+            rv.main()
+        self.assertEqual(gh.files[rv.CR_PATH]["flagged"]["prior"], entry)
+        self.assertEqual(len(gh.commits), 1)
+        self.assertEqual(set(gh.closed()), {f"repos/{rv.REPO}/issues/{n}" for n in (11, 12, 13)})
+
     def test_unreadable_proof_is_retried_before_classifying_as_settled_elsewhere(self):
         item = report(14, created=NOW - dt.timedelta(hours=40), comments=3, finding=rv.KIND_SETTLED)
         gh = GitHub([item], {14: ["alice", "bob"]})

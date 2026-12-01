@@ -151,6 +151,9 @@ def get_file(path):
         if re.search(r"\bHTTP 404\b|\b404 Not Found\b", str(e)):
             return {}, None
         raise
+    if r.get("encoding") == "none" and r.get("content") == "":
+        # GitHub omits inline data for larger files; let the caller read the Git tree.
+        raise RuntimeError(f"Contents response omitted the data for {path}")
     return json.loads(base64.b64decode(r["content"]).decode("utf-8")), r["sha"]
 
 
