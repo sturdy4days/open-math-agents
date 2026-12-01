@@ -393,9 +393,41 @@ tick lintprep
     KIND=$(python3 -I -c 'import json,os;d=json.load(open(os.environ.get("RELINT","/tmp/relint.json")));print(d["type"] if d["type"] in ("reduction","statement") else d["kind"])')
   fi
 fi
+# The owner can enable this lookup before turning on live site intake. Only a trusted
+# merger checkout supplies the control file. A hold leaves this head pending for a later pass.
+site_receipt_turn() {
+  local author opened response decision
+  # The site accepts IDs up to 200 ASCII characters and rejects older, ineligible receipts
+  # before landing. A longer ID that the ordinary checker accepts can only arrive by PR.
+  (( ${#PID} <= 200 )) || return 0
+  author=$(jq -er '.user.login | strings | select(length > 0)' pr.json) &&
+    opened=$(jq -er '.created_at | fromdateiso8601' pr.json) || return 1
+  # A bot login with a [bot] suffix cannot own a signed receipt. Omit the exclusion so
+  # all outstanding receipts for that path are considered.
+  [[ $author =~ ^[A-Za-z0-9][A-Za-z0-9-]{0,38}$ ]] || author=""
+  response=$(curl -fsS --max-time 10 --get "${OMA_SITE:-https://lefttosolve.com}/api/queue" \
+    --data-urlencode view=earliest --data-urlencode "paths=$FPATH" --data-urlencode "by=$author") || return 1
+  decision=$(jq -er --arg p "$FPATH" --arg author "$author" --argjson opened "$opened" '
+    select(.enabled == true and (.earliest | type) == "object") | .earliest | select(all(keys[]; . == $p)) |
+    if has($p) then .[$p] |
+      select((.seq | type) == "number" and .seq > 0 and (.handle | type) == "string" and
+             (.handle | ascii_downcase) != ($author | ascii_downcase)) |
+      # GitHub publishes only seconds. Give GitHub the tie, as on the site runner.
+      if (.receivedAt | sub("\\.[0-9]{3}Z$"; "Z") | fromdateiso8601) < $opened then
+        "earlier site receipt " + (.seq | tostring)
+      else "clear" end
+    else "clear" end' <<< "$response") || return 1
+  if [[ $decision != clear ]]; then echo "$decision on $FPATH"; return 1; fi
+}
 tick lint
 case "$VERDICT" in
   accepted)
+    if [[ -n ${GITHUB_WORKSPACE:-} && -f $GITHUB_WORKSPACE/base/.github/merger-site-receipts ]] &&
+       ! site_receipt_turn; then
+      touch order_hold.flag
+      echo "held: waiting for site receipt filing order on $FPATH"
+      exit 0
+    fi
     if [[ -n ${OMA_ORDER_TICKET:-} && ${OMA_ORDER_MODE:-off} != off ]]; then
       tick orderstart
       if ORDER_RESULT=$(python3 -I base/tools/merger_turn.py "$OMA_ORDER_MODE" "$OMA_ORDER_TICKET" "$FPATH"); then

@@ -359,6 +359,7 @@ test("the queue: receipt order per path across jobs, deferrals, resending a reje
   // one job takes alice's submission; another cannot take bob's while alice's earlier receipt of proofs/p.lean is outstanding
   assert.deepEqual((await s.claim(1, 8e6, "claimalice1", 3600, t0, FAR)).map((f) => f.seq), [1]);
   assert.deepEqual(await s.claim(10, 8e6, "claimbob001", 3600, t0, FAR), []);
+  assert.equal((await s.earliestOutstanding(["proofs/p.lean"], "")).get("proofs/p.lean").handle, "alice");
   const early = await s.earliestOutstanding(["proofs/p.lean", "proofs/r.lean"], "carol");
   assert.equal(early.get("proofs/p.lean").handle, "alice");
   assert.equal(early.get("proofs/r.lean").handle, "bob");

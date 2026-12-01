@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 REPO = Path(__file__).resolve().parents[1]
 MISSING_STATEMENT = "lint: {id} has no Lean statement yet: send statements/{id}.lean first (it must be reviewed and merged)"
@@ -56,7 +57,7 @@ class FiledEarlyTest(unittest.TestCase):
         self.git("commit", "-qm", "prerequisite")
 
     def run_verdict(self, pid, verdict, reason, created="2026-11-30T07:00:00Z", added="2026-11-30T07:30:00Z", labels=(),
-                    merged_at=None, title=None, path=None, extra_env=None, history=None):
+                    merged_at=None, title=None, path=None, extra_env=None, history=None, author="alice"):
         path = path or f"proofs/{pid}.lean"
         main = self.git("rev-parse", "main")
         self.git("checkout", "-q", "-B", f"pr-{pid}")
@@ -76,7 +77,7 @@ class FiledEarlyTest(unittest.TestCase):
         (self.slot / "artifact/pr.txt").write_text("7\n")
         (self.slot / "artifact/verdict.json").write_text(json.dumps({"verdict": verdict, "reason": reason}))
         pr = {"number": 7, "state": "open", "base": {"ref": "main"}, "head": {"sha": head}, "changed_files": 1,
-              "created_at": created, "draft": False, "labels": [{"name": n} for n in labels]}
+              "created_at": created, "user": {"login": author}, "draft": False, "labels": [{"name": n} for n in labels]}
         if title is not None:
             pr["title"] = title
         (self.root / "pr.json").write_text(json.dumps(pr))
@@ -176,6 +177,65 @@ class FiledEarlyTest(unittest.TestCase):
                                               merged_at="2026-11-30T08:58:40Z")
         self.assert_open(calls)
         self.assertIn("api -X PUT repos/example/test/pulls/7/merge", calls)
+
+    def test_site_receipt_order_before_single_pr_merge(self):
+        marker = self.root / "base/.github/merger-site-receipts"
+        marker.parent.mkdir(parents=True)
+        url_log = self.root / "site-queries"
+        response = self.root / "site-response"
+        curl = self.bin / "curl"
+        curl.write_text('#!/bin/sh\nprintf "%s\\n" "$*" >> "$SITE_QUERIES"\ncat "$SITE_RESPONSE"\n')
+        curl.chmod(0o755)
+        env = {"GITHUB_WORKSPACE": str(self.root), "SITE_QUERIES": str(url_log), "SITE_RESPONSE": str(response)}
+        cases = [
+            ("disabled", False, "2026-11-30T08:59:59.999Z", True),
+            ("earlier", True, "2026-11-30T08:59:59.999Z", False),
+            ("later", True, "2026-11-30T09:00:01.000Z", True),
+            ("tie", True, "2026-11-30T09:00:00.000Z", True),
+            ("same-second", True, "2026-11-30T09:00:00.999Z", True),
+            ("bad-time", True, "unknown", False),
+            ("missing-map", True, None, False),
+            ("settled", True, "", True),
+            ("bot", True, "2026-11-30T08:59:59.999Z", False),
+            ("github-only", True, "", True),
+        ]
+        for name, enabled, at, should_merge in cases:
+            with self.subTest(name=name):
+                pid = "a" * 201 if name == "github-only" else "order-" + name
+                author = "some-app[bot]" if name == "bot" else "alice"
+                path = f"proofs/{pid}.lean"
+                self.on_main(f"statements/{pid}.lean")
+                if enabled:
+                    marker.touch()
+                payload = {"enabled": True}
+                if at is not None:
+                    payload["earliest"] = {path: {"seq": 1, "handle": "Bob", "receivedAt": at}} if at else {}
+                response.write_text(json.dumps(payload))
+                url_log.write_text("")
+                def run_again():
+                    # The fixture recreates the checked commit. Fix its date so a retry has the same head.
+                    with patch.dict(os.environ, {"GIT_AUTHOR_DATE": "2026-11-30T09:01:00Z",
+                                                  "GIT_COMMITTER_DATE": "2026-11-30T09:01:00Z"}):
+                        return self.run_verdict(pid, "accepted", "", created="2026-11-30T09:00:00Z",
+                                                merged_at="2026-11-30T07:00:00Z", extra_env=env, author=author)
+                _, calls, _ = run_again()
+                self.assertEqual("api -X PUT repos/example/test/pulls/7/merge" in calls, should_merge)
+                self.assertEqual((self.slot / "order_hold.flag").exists(), not should_merge)
+                reads = [line for line in url_log.read_text().splitlines() if "/api/queue" in line]
+                self.assertEqual(len(reads), int(enabled and name != "github-only"))
+                if reads:
+                    self.assertIn(f"paths={path}", reads[0])
+                    self.assertEqual(reads[0].split("by=")[-1], "" if name == "bot" else "alice")
+                if not should_merge:
+                    self.assertNotIn("/merge", calls)
+                    self.assertNotIn("/comments", calls)
+                if name == "earlier":
+                    head = self.git("rev-parse", f"pr-{pid}")
+                    response.write_text(json.dumps({"enabled": True, "earliest": {}}))
+                    _, retry, _ = run_again()
+                    self.assertEqual(self.git("rev-parse", f"pr-{pid}"), head)
+                    self.assertIn("api -X PUT repos/example/test/pulls/7/merge", retry)
+                    self.assertFalse((self.slot / "order_hold.flag").exists())
 
     def test_grandfathered_rejection_not_closed(self):
         out, calls, reason = self.run_verdict("mo-31", "rejected", MISSING_STATEMENT.format(id="mo-31"),

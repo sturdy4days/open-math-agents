@@ -13,14 +13,14 @@ const MAX_FILES = 200, MAX_BYTES = 8_000_000;
 /**
  * GET /api/queue: whether the site is live and how many receipts stand where (public).
  * GET /api/queue?view=earliest&paths=<file>,...&by=<author>: for each file, the earliest receipt not yet landed or
- * rejected from another author (the batch job's filing order: an earlier receipt goes before a later pull request).
+ * rejected. Supplying by excludes that receipt owner. An earlier receipt goes before a later pull request.
  */
 async function get(req: Request) {
   const store = submitStore();
   const sp = new URL(req.url).searchParams;
   if (sp.get("view") === "earliest") {
     const paths = (sp.get("paths") ?? "").split(",").filter(Boolean), by = sp.get("by") ?? "";
-    if (!paths.length || paths.length > 200 || !paths.every((p) => PATH_RE.test(p)) || !HANDLE_RE.test(by)) return json({ error: "bad_request" }, 400);
+    if (!paths.length || paths.length > 200 || !paths.every((p) => PATH_RE.test(p)) || (by && !HANDLE_RE.test(by))) return json({ error: "bad_request" }, 400);
     if (!store) return json({ enabled: false, earliest: {} });
     return json({ enabled: true, earliest: Object.fromEntries(await store.earliestOutstanding(paths, by)) });
   }

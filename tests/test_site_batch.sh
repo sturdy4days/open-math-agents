@@ -111,10 +111,35 @@ claim <<'EOF'
 13 statements/n8.lean gina n8
 EOF
 run || fail "filing order: $(tail -5 "$fx/err")"
-[[ $(reported 11) == "defer an earlier open pull request from another author (#50)"* ]] || fail "earlier PR: $(reported 11)"
-[[ $(reported 12) == "defer an earlier open batch from another author (#60)"* ]] || fail "earlier batch: $(reported 12)"
+[[ $(reported 11) == "defer open pull request #50 from another author has priority"* ]] || fail "earlier PR: $(reported 11)"
+[[ $(reported 12) == "defer open batch #60 from another author has priority"* ]] || fail "earlier batch: $(reported 12)"
 jq -e 'select(.seq == 11 and (.retryAt | length > 0))' "$MOCK_SITE/reports.log" > /dev/null || fail "a deferral without its time"
 [[ $(reported 13) == landed* ]] || fail "a later pull request held a receipt back: $(reported 13)"
+
+# GitHub reports whole seconds. An open single PR takes a tie, including a receipt later in that same second.
+setup
+second=$(date -u -d '1 hour ago' +%Y-%m-%dT%H:%M:%S)
+AT="$second.675Z" claim <<'EOF'
+1 statements/tie.lean alice same-second
+2 statements/invalid.lean alice unknown-pr-date
+3 statements/free.lean alice free
+EOF
+jq -n --arg at "${second}Z" '{asOf:"2099-01-01T00:00:00Z", earliest:{
+  "statements/tie.lean":{pr:51,since:$at}, "statements/invalid.lean":{pr:52,since:"invalid"}
+}}' > "$MOCK_SITE/earliest.json"
+run || fail "single-PR tie: $(tail -5 "$fx/err")"
+[[ $(reported 1) == "defer open pull request"* ]] || fail "site took the same second: $(reported 1)"
+[[ $(reported 2) == "defer the open pull request has no usable filing time"* ]] || fail "unknown time: $(reported 2)"
+[[ $(reported 3) == landed* ]] || fail "neighbor held: $(reported 3)"
+
+# A listing begun in the tie second cannot establish priority against a PR opened later in that second.
+setup
+AT="$second.675Z" claim <<'EOF'
+4 statements/horizon.lean alice horizon
+EOF
+jq -n --arg t "$second.700Z" '{asOf:"2099-01-01T00:00:00Z",listedFrom:$t,earliest:{}}' > "$MOCK_SITE/earliest.json"
+run || fail "listing covered only part of a second: $(tail -5 "$fx/err")"
+[[ $(reported 4) == "defer the list of open pull requests is not yet newer"* ]] || fail "partial-second listing: $(reported 4)"
 
 # A receipt issued for an overlong ID by an older intake is rejected without delaying its neighbor.
 setup
@@ -131,7 +156,7 @@ jq --arg early "$(ago 7200)" '{asOf:"2099-01-01T00:00:00Z", earliest: map({key:.
   "$MOCK_SITE/claim.json" > "$MOCK_SITE/earliest.json"
 run || fail "chunked filing order: $(tail -5 "$fx/err")"
 jq -se 'map(select(.path == "/api/pending")) | length > 1' "$MOCK_SITE/requests.log" >/dev/null || fail "filing order made one oversized query"
-jq -se 'length == 32 and all(.outcome == "defer" and (.reason | startswith("an earlier open pull request")))' \
+jq -se 'length == 32 and all(.outcome == "defer" and (.reason | startswith("open pull request")))' \
   "$MOCK_SITE/reports.log" >/dev/null || fail "a chunk missed its earlier pull request"
 
 # 4. A list of open pull requests not yet newer than the files: they go back to the queue.

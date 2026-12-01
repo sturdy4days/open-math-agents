@@ -206,21 +206,25 @@ check_filing_order() {
   # listedFrom (when the merger says when its listing began): every pull request opened before then is listed
   from=$(jq -r '.listedFrom // empty' <<< "$json" 2>/dev/null); [[ -n $from ]] && from=$(date -u -d "$from" +%s 2>/dev/null) || from=0
   (( from <= as_of )) || from=0   # never later than the list itself: else the margin decides
+  # A successful transport with a missing map does not establish that no earlier PR exists.
+  jq -e '(.earliest | type) == "object"' <<< "$json" >/dev/null 2>&1 || { as_of=0; from=0; }
   for i in "$@"; do
-    if (( from > 0 )); then ready=$(( from >= AT[i] )); else ready=$(( as_of >= AT[i] + ${ORDER_MARGIN:-1800} )); fi
+    # GitHub wins a tie within a reported second. The listing must cover that whole second.
+    if (( from > 0 )); then ready=$(( from > AT[i] )); else ready=$(( as_of > AT[i] + ${ORDER_MARGIN:-1800} )); fi
     if (( AT[i] == 0 || ! ready )); then REASON[$i]="the list of open pull requests is not yet newer than this file (filing order)"; WAIT[$i]=1; continue; fi
     e=$(jq -r --arg p "${PATHS[$i]}" '.earliest[$p] // empty | "\(.pr) \(.since)"' <<< "$json")
     if [[ -n $e ]]; then
       e_pr=${e%% *}; e_since=$(date -u -d "${e#* }" +%s 2>/dev/null || echo 0)
-      if (( e_since > 0 && e_since < AT[i] )); then
-        block "$i" "an earlier open pull request from another author (#$e_pr) is waiting with this problem: it goes first" 7200; continue
+      if (( e_since == 0 )); then REASON[$i]="the open pull request has no usable filing time"; WAIT[$i]=1; continue; fi
+      if (( e_since <= AT[i] )); then
+        block "$i" "open pull request #$e_pr from another author has priority by filing time (GitHub takes the same-second tie)" 7200; continue
       fi
     fi
     # (GitHub's opening times and the receipt's, both YYYY-MM-DDTHH:MM:SSZ, compare as text)
     b_pr=$(awk -F'\t' -v p="${PATHS[$i]}" -v me="${HANDLE[$i],,}" -v at="${AT_ISO[$i]}" \
-      '$1 == p && tolower($3) != me && $4 ~ /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$/ && $4 < at { print $2; exit }' "$BC/open-paths")
+      '$1 == p && tolower($3) != me && $4 ~ /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$/ && $4 <= at { print $2; exit }' "$BC/open-paths")
     if [[ $b_pr =~ ^[0-9]+$ ]]; then
-      block "$i" "an earlier open batch from another author (#$b_pr) has this file: it goes first" 7200
+      block "$i" "open batch #$b_pr from another author has priority by filing time (GitHub takes the same-second tie)" 7200
     fi
   done
   return 0
