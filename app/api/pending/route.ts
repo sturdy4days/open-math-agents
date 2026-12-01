@@ -5,12 +5,12 @@ import { pendingKv, PENDING_KEY } from "@/lib/pendingprs";
 import { PRS_KEY, getPrList, openRejections, submissionsOf, submissionMeaning, type PublishedPr } from "@/lib/submissions";
 import { getProfile } from "@/lib/db";
 import { HANDLE_RE } from "@/lib/params";
+import { PATH_RE as SUBMISSION_PATH_RE } from "@/lib/submitcore";
 import { NextResponse } from "next/server";
 
 const ID_RE = /^[A-Za-z0-9_.'-]{1,200}$/;
 const HEAD_RE = /^[0-9a-f]{40}$/;
 const STATES = new Set(["checking", "verdict", "rejected", "review"]);
-const SUBMISSION_PATH_RE = /^(proofs|reductions|statements)\/[A-Za-z0-9_.'-]{1,200}\.lean$/;
 
 function recoveredReasons(kv: PendingKv): Response {
   async function* chunks() {

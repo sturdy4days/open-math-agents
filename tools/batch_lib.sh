@@ -3,6 +3,24 @@
 # (tools/site_batch.sh). Sourced, never run. The functions read the caller's globals at call time: WS (the checkout of
 # main), REPO, BC (work dir), G (git -C "$WS"), BATCH_PUSH_GAP/BATCH_PUSH_STAMP (landing gap).
 
+# Both batch runners ask /api/pending for at most 200 paths and ~6,000 encoded bytes per URL.
+# Call the visitor with its encoded CSV and the matching indices into PATHS.
+visit_path_chunks() {
+  local visitor=$1 index encoded query=""
+  shift
+  local -a chunk=()
+  for index in "$@"; do
+    encoded=$(jq -rn --arg p "${PATHS[$index]}" '$p | @uri') || return 1
+    if (( ${#chunk[@]} && (${#query} + 1 + ${#encoded} > 6000 || ${#chunk[@]} >= 200) )); then
+      "$visitor" "$query" "${chunk[@]}" || return 1
+      chunk=(); query=""
+    fi
+    query="${query:+$query,}$encoded"
+    chunk+=("$index")
+  done
+  (( ${#chunk[@]} == 0 )) || "$visitor" "$query" "${chunk[@]}"
+}
+
 # Every open batch's files, for the filing order between batches: "<path> <number> <author> <opened>" lines in $2, from the
 # queue file $1 ("<number> <author> <opened>" lines), with one git fetch of their heads. Fails when anything cannot be read.
 build_open_paths() {

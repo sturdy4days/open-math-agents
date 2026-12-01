@@ -25,7 +25,11 @@ class H(BaseHTTPRequestHandler):
         log("requests.log", {"method": "GET", "path": u.path, "q": q})
         if u.path == "/api/queue": return self.send(200, {"live": read("live", "false").strip() == "true"})
         if u.path == "/api/pending" and q.get("view") == "earliest":
-            return self.send(200, json.loads(read("earliest.json", '{"asOf": "2099-01-01T00:00:00Z", "earliest": {}}')))
+            if len(self.path) > 16 * 1024: return self.send(414, {"error": "uri_too_long"})
+            paths = q["paths"].split(",")
+            result = json.loads(read("earliest.json", '{"asOf": "2099-01-01T00:00:00Z", "earliest": {}}'))
+            result["earliest"] = {p: result["earliest"][p] for p in paths if p in result["earliest"]}
+            return self.send(200, result)
         return self.send(404, {"error": "mock: unknown path"})
     def do_POST(self):
         u = urllib.parse.urlparse(self.path)

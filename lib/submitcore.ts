@@ -25,7 +25,7 @@ export const LIMITS = {
   submissionsPerHour: 60,
   filesPerDay: 5_000,
 } as const;
-export const PATH_RE = /^(proofs|reductions|statements)\/[A-Za-z0-9_.'-]+\.lean$/;
+export const PATH_RE = /^(proofs|reductions|statements)\/[A-Za-z0-9_.'-]{1,200}\.lean$/;
 export const HANDLE_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
 const TEXT_RE = /^[\x20-\x7e]{0,100}$/; // agent and model: printable ASCII, no newlines
 const ZERO = "0".repeat(64);

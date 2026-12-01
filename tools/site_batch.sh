@@ -21,7 +21,7 @@ REPO="${REPO:?}"; WS="${WS:?}"; BC="${BC:?}"
 SITE="${OMA_SITE:-https://lefttosolve.com}"; LANES="${LANES:-2}"; HOLD_HOURS="${HOLD_HOURS:-48}"
 CHECK="${CHECK:-$ROOT/tools/batch_check.sh}"
 G=(git -C "$WS")
-SUB_RE="^(proofs|reductions|statements)/[A-Za-z0-9_.'-]+\.lean$"
+SUB_RE="^(proofs|reductions|statements)/[A-Za-z0-9_.'-]{1,200}\.lean$"
 mkdir -p "$BC" || exit 1
 log() { echo "$(date -u +%H:%M:%S) $*" >&2; }
 die() { log "$1"; exit "${2:-1}"; }
@@ -180,7 +180,7 @@ done
 for (( i = 0; i < N; i++ )); do
   [[ -z ${VERDICT[$i]} ]] || continue
   p=${PATHS[$i]}
-  if [[ ! $p =~ $SUB_RE ]]; then VERDICT[$i]=rejected; REASON[$i]="not a submission path"; continue; fi
+  if [[ ! $p =~ $SUB_RE ]]; then VERDICT[$i]=rejected; REASON[$i]="invalid submission path (problem IDs must be 1 to 200 characters)"; continue; fi
   KIND[$i]=${p%%/*}
   for (( j = 0; j < i; j++ )); do
     if [[ ${PATHS[$j]} == "$p" ]]; then VERDICT[$i]=rejected; REASON[$i]="an earlier receipt (${SEQ[$j]}) has this file"; continue 2; fi
@@ -198,20 +198,15 @@ list_open_batches "$BC/open-queue" && build_open_paths "$BC/open-queue" "$BC/ope
   for (( i = 0; i < N; i++ )); do [[ -n ${VERDICT[$i]} ]] || REASON[$i]="the open batches could not be read (filing order)"; done
   report; die "cannot read the open batches (filing order): the claim's files return to the queue" 4
 }
-: > "$BC/earliest.tsv"
-for h in $(for (( i = 0; i < N; i++ )); do [[ -z ${VERDICT[$i]} ]] && printf '%s\n' "${HANDLE[$i]}"; done | sort -fu); do
-  q=""
-  for (( i = 0; i < N; i++ )); do
-    [[ -z ${VERDICT[$i]} && ${HANDLE[$i],,} == "${h,,}" ]] || continue
-    q="${q:+$q,}$(jq -rn --arg p "${PATHS[$i]}" '$p | @uri')"
-  done
-  json=$(curl -sS -m 30 --fail "$SITE/api/pending?view=earliest&paths=$q&by=$(jq -rn --arg a "$h" '$a | @uri')" 2>/dev/null) || json=""
+check_filing_order() {
+  local query=$1 i json as_of from ready e e_pr e_since b_pr
+  shift
+  json=$(curl -sS -m 30 --fail "$SITE/api/pending?view=earliest&paths=$query&by=$by_q" 2>/dev/null) || json=""
   as_of=$(jq -r '.asOf // empty' <<< "$json" 2>/dev/null); [[ -n $as_of ]] && as_of=$(date -u -d "$as_of" +%s 2>/dev/null) || as_of=0
   # listedFrom (when the merger says when its listing began): every pull request opened before then is listed
   from=$(jq -r '.listedFrom // empty' <<< "$json" 2>/dev/null); [[ -n $from ]] && from=$(date -u -d "$from" +%s 2>/dev/null) || from=0
   (( from <= as_of )) || from=0   # never later than the list itself: else the margin decides
-  for (( i = 0; i < N; i++ )); do
-    [[ -z ${VERDICT[$i]} && ${HANDLE[$i],,} == "${h,,}" ]] || continue
+  for i in "$@"; do
     if (( from > 0 )); then ready=$(( from >= AT[i] )); else ready=$(( as_of >= AT[i] + ${ORDER_MARGIN:-1800} )); fi
     if (( AT[i] == 0 || ! ready )); then REASON[$i]="the list of open pull requests is not yet newer than this file (filing order)"; WAIT[$i]=1; continue; fi
     e=$(jq -r --arg p "${PATHS[$i]}" '.earliest[$p] // empty | "\(.pr) \(.since)"' <<< "$json")
@@ -228,6 +223,15 @@ for h in $(for (( i = 0; i < N; i++ )); do [[ -z ${VERDICT[$i]} ]] && printf '%s
       block "$i" "an earlier open batch from another author (#$b_pr) has this file: it goes first" 7200
     fi
   done
+  return 0
+}
+for h in $(for (( i = 0; i < N; i++ )); do [[ -z ${VERDICT[$i]} ]] && printf '%s\n' "${HANDLE[$i]}"; done | sort -fu); do
+  by_q=$(jq -rn --arg a "$h" '$a | @uri')
+  indices=()
+  for (( i = 0; i < N; i++ )); do
+    [[ -z ${VERDICT[$i]} && ${HANDLE[$i],,} == "${h,,}" ]] && indices+=("$i")
+  done
+  visit_path_chunks check_filing_order "${indices[@]}" || die "cannot prepare filing-order lookup: the claim will be retried" 4
 done
 
 # a file whose statement or reduction in this claim waits, waits with it

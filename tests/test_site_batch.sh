@@ -116,6 +116,24 @@ run || fail "filing order: $(tail -5 "$fx/err")"
 jq -e 'select(.seq == 11 and (.retryAt | length > 0))' "$MOCK_SITE/reports.log" > /dev/null || fail "a deferral without its time"
 [[ $(reported 13) == landed* ]] || fail "a later pull request held a receipt back: $(reported 13)"
 
+# A receipt issued for an overlong ID by an older intake is rejected without delaying its neighbor.
+setup
+long_id=$(printf 'a%.0s' {1..201})
+printf '%s\n' "1 statements/$long_id.lean alice a" "2 statements/okay.lean alice b" | claim
+run || fail "old receipt with long ID: $(tail -5 "$fx/err")"
+[[ $(reported 1) == rejected* && $(reported 2) == landed* ]] || fail "invalid receipt delayed its neighbor"
+
+# Query each chunk with its own indices. The mock only returns filing-order entries for the paths it was asked about.
+setup
+prefix=$(printf 'a%.0s' {1..184})
+for i in $(seq 1 32); do echo "$i statements/$prefix-$i.lean alice f$i"; done | claim
+jq --arg early "$(ago 7200)" '{asOf:"2099-01-01T00:00:00Z", earliest: map({key:.path,value:{pr:50,since:$early}}) | from_entries}' \
+  "$MOCK_SITE/claim.json" > "$MOCK_SITE/earliest.json"
+run || fail "chunked filing order: $(tail -5 "$fx/err")"
+jq -se 'map(select(.path == "/api/pending")) | length > 1' "$MOCK_SITE/requests.log" >/dev/null || fail "filing order made one oversized query"
+jq -se 'length == 32 and all(.outcome == "defer" and (.reason | startswith("an earlier open pull request")))' \
+  "$MOCK_SITE/reports.log" >/dev/null || fail "a chunk missed its earlier pull request"
+
 # 4. A list of open pull requests not yet newer than the files: they go back to the queue.
 setup; echo '{"asOf": "2026-11-30T00:00:00Z", "earliest": {}}' > "$MOCK_SITE/earliest.json"
 echo "21 statements/w1.lean alice w1" | claim

@@ -101,6 +101,8 @@ test("manifests: exact format, consent, sorted paths, submission paths only", as
   const lines = ok.trimEnd().split("\n");
   assert.throws(() => parseManifest([...lines.slice(0, 7), lines[8], lines[7]].join("\n") + "\n"), /bad_manifest/);
   assert.throws(() => parseManifest(ok.replace("proofs/a.lean", "tools/a.lean")), /bad_path/);
+  assert.equal(parseManifest(ok.replace("proofs/a.lean", `proofs/${"a".repeat(200)}.lean`)).files.length, 2);
+  assert.throws(() => parseManifest(ok.replace("proofs/a.lean", `proofs/${"a".repeat(201)}.lean`)), /bad_path/);
   assert.throws(() => parseManifest(ok.trimEnd()), /bad_manifest/);
   assert.throws(() => parseManifest(ok.replace("handle alice", "handle -x")), /bad_handle/);
 });

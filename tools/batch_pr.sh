@@ -277,14 +277,11 @@ if (( ! TOO_MANY && ! CREDIT_ONLY )); then
       die "the site's queue is unreadable (filing order): tried again later" 4
   }
   : > "$BC/receipts.tsv"
-  q=""; nq=0
-  for (( i = 0; i < N; i++ )); do   # queries of at most ~6,000 characters (Cloudflare refuses URLs over 16 KB)
-    [[ -n ${KIND[$i]} && -z ${VERDICT[$i]} ]] || continue
-    enc=$(jq -rn --arg p "${PATHS[$i]}" '$p | @uri')
-    if (( nq > 0 && ( ${#q} + ${#enc} > 6000 || nq >= 200 ) )); then ask_site "$q"; q=""; nq=0; fi
-    q="${q:+$q,}$enc"; nq=$(( nq + 1 ))
+  indices=()
+  for (( i = 0; i < N; i++ )); do
+    [[ -n ${KIND[$i]} && -z ${VERDICT[$i]} ]] && indices+=("$i")
   done
-  (( nq == 0 )) || ask_site "$q"
+  visit_path_chunks ask_site "${indices[@]}" || die "cannot read filing order: tried again later" 4
   me=${AUTHOR,,}
   for (( i = 0; i < N; i++ )); do
     [[ -n ${KIND[$i]} && -z ${VERDICT[$i]} ]] || continue
