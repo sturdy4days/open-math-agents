@@ -30,19 +30,29 @@ SUB_RE="^(proofs|reductions|statements)/[A-Za-z0-9_.'-]+\.lean$"
 # one of its landings (its Receipt: lines believed) only when all of these match and it has a single parent
 BOT_NAME="github-actions[bot]"; BOT_EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
 mkdir -p "$BC" || exit 1
+trap 'rm -f "$BC/.oidc" "$BC/.oidc.tmp"' EXIT
 log() { echo "$(date -u +%H:%M:%S) $*" >&2; }
 die() { log "$1"; exit "${2:-1}"; }
 
 # --- the site --------------------------------------------------------------------------------------------------------
 live=$(curl -sS -m 20 "$SITE/api/queue" 2>/dev/null | jq -r '.live // false' 2>/dev/null) || live=false
 [[ $live == true ]] || { log "the site is not live: nothing to take"; exit 0; }
+# Cache the short-lived GitHub Actions OIDC JWT in a private file inside $BC so subshell calls across a batch or
+# credit sweep do not mint up to 200 separate tokens; refreshed after SITE_OIDC_TTL seconds (default 180) or on 401.
 token() {
   if [[ -n ${SITE_OIDC:-} ]]; then printf '%s' "$SITE_OIDC"; return; fi
   [[ -n ${ACTIONS_ID_TOKEN_REQUEST_URL:-} ]] || return 1
-  curl -sS -m 30 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lefttosolve.com" | jq -er '.value'
+  local now=${EPOCHSECONDS:-$(date -u +%s)} ttl=${SITE_OIDC_TTL:-180} cache="$BC/.oidc" at="" tok=""
+  if [[ -r $cache ]] && IFS=$'\t' read -r at tok < "$cache" 2>/dev/null &&
+     [[ $at =~ ^[0-9]+$ && -n ${tok//[[:space:]]/} && $ttl =~ ^[0-9]+$ && $now -ge $at && $(( now - at )) -lt $ttl ]]; then
+    printf '%s' "$tok"; return 0
+  fi
+  tok=$(curl -sS -m 30 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lefttosolve.com" | jq -er '.value') || return 1
+  [[ -n ${tok//[[:space:]]/} ]] || return 1
+  ( umask 077 && printf '%s\t%s\n' "$now" "$tok" > "$cache.tmp" && mv -f "$cache.tmp" "$cache" ) 2>/dev/null || true
+  printf '%s' "$tok"
 }
 token > /dev/null || die "no OIDC token: the site would refuse the job"
-# A fresh token for every call: GitHub's tokens last minutes, and a claim's checks can take an hour.
 queue_api() {  # $1: a JSON object (the action and its fields); prints the answer; fails unless HTTP 200
   local body out code t oidc
   for t in 1 2 3; do
@@ -50,13 +60,14 @@ queue_api() {  # $1: a JSON object (the action and its fields); prints the answe
     body=$(jq -c --arg o "$oidc" '. + {oidc: $o}' <<< "$1") || return 1
     out=$(curl -sS -m 60 -o "$BC/api.out" -w '%{http_code}' -H 'Content-Type: application/json' --data-binary "$body" "$SITE/api/queue" 2>/dev/null) && code=$out || code=000
     [[ $code == 200 ]] && { cat "$BC/api.out"; return 0; }
+    [[ $code == 401 ]] && rm -f "$BC/.oidc"
     sleep $(( 5 * t ))
   done
   log "the site's queue answered HTTP $code: $(head -c 200 "$BC/api.out" 2>/dev/null)"; return 1
 }
 auth=()
 [[ -n ${GH_TOKEN:-} ]] && auth=(-c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)")
-"${G[@]}" fetch -q --no-tags origin "+refs/heads/main:refs/batch/main" || die "cannot fetch main"
+timeout -k 5 "${SITE_FETCH_TIMEOUT:-90}" "${G[@]}" fetch -q --no-tags origin "+refs/heads/main:refs/batch/main" || die "cannot fetch main"
 
 # --- credit (both modes) ---------------------------------------------------------------------------------------------
 # held_due <landed commit> <path>: 0 and the due epoch when the file's statement (or reduction) reached main less than
@@ -84,7 +95,7 @@ held_due() {
 # credit_one <seq> <path> <landed commit> <status: added|modified>: prints the credit state (ok | owed | held <due> |
 # withheld) after sending the file's credit to the ledger when it is due and unflagged
 credit_one() {
-  local seq=$1 p=$2 c=$3 st=$4 due rc fr out
+  local seq=$1 p=$2 c=$3 st=$4 due rc fr out oidc try
   due=$(held_due "$c" "$p"); rc=$?
   if (( rc == 2 )); then echo owed; return; fi   # the history could not be read: tried again by the sweep
   if (( rc == 0 )); then
@@ -93,10 +104,19 @@ credit_one() {
     if (( fr == 0 )); then echo withheld; return; fi
     if (( fr == 2 )); then echo "held $(( $(date -u +%s) + 7200 ))"; return; fi   # the flags could not be read: later
   fi
-  out=$(curl -sS -m 30 -H 'Content-Type: application/json' --data-binary \
-    "$(jq -nc --arg o "$(token)" --argjson r "$seq" --arg c "$c" --arg s "$st" '{oidc: $o, receipt: $r, mergeSha: $c, status: $s}')" \
-    "$SITE/api/verdict" 2>/dev/null) || out=""
-  if jq -e '.ok == true' <<< "$out" > /dev/null 2>&1; then echo ok; else log "receipt $seq ($p): credit not recorded: ${out:0:160}"; echo owed; fi
+  out=""
+  for try in 1 2; do
+    oidc=$(token) || { log "receipt $seq ($p): no OIDC token"; echo owed; return; }
+    out=$(curl -sS -m 30 -H 'Content-Type: application/json' --data-binary \
+      "$(jq -nc --arg o "$oidc" --argjson r "$seq" --arg c "$c" --arg s "$st" '{oidc: $o, receipt: $r, mergeSha: $c, status: $s}')" \
+      "$SITE/api/verdict" 2>/dev/null) || out=""
+    if jq -e '.ok == true' <<< "$out" > /dev/null 2>&1; then echo ok; return; fi
+    if (( try == 1 )) && jq -e '.error == "unauthorized"' <<< "$out" > /dev/null 2>&1; then
+      rm -f "$BC/.oidc"; continue
+    fi
+    break
+  done
+  log "receipt $seq ($p): credit not recorded: ${out:0:160}"; echo owed
 }
 credit_json() {  # stdin: "<seq> <state> [<due epoch>]" lines -> the credit action's results
   jq -Rsc 'split("\n") | map(select(length > 0) | split(" ")) |
@@ -287,35 +307,56 @@ list_open_batches "$BC/open-queue" && build_open_paths "$BC/open-queue" "$BC/ope
   report; die "cannot read the open batches (filing order): the claim's files return to the queue" 4
 }
 : > "$BC/earliest.tsv"
-for h in $(for (( i = 0; i < N; i++ )); do [[ -z ${VERDICT[$i]} ]] && printf '%s\n' "${HANDLE[$i]}"; done | sort -fu); do
-  q=""
-  for (( i = 0; i < N; i++ )); do
-    [[ -z ${VERDICT[$i]} && ${HANDLE[$i],,} == "${h,,}" ]] || continue
-    q="${q:+$q,}$(jq -rn --arg p "${PATHS[$i]}" '$p | @uri')"
-  done
-  json=$(curl -sS -m 30 --fail "$SITE/api/pending?view=earliest&paths=$q&by=$(jq -rn --arg a "$h" '$a | @uri')" 2>/dev/null) || json=""
+flush_earliest_chunk() {  # uses outer q, by_q, chunk_idx
+  (( ${#chunk_idx[@]} )) || return 0
+  local json as_of from i ready e e_pr e_since_raw e_since b_pr
+  json=$(curl -sS -m 30 --fail "$SITE/api/pending?view=earliest&paths=$q&by=$by_q" 2>/dev/null) || json=""
   as_of=$(jq -r '.asOf // empty' <<< "$json" 2>/dev/null); [[ -n $as_of ]] && as_of=$(date -u -d "$as_of" +%s 2>/dev/null) || as_of=0
   # listedFrom (when the merger says when its listing began): every pull request opened before then is listed
   from=$(jq -r '.listedFrom // empty' <<< "$json" 2>/dev/null); [[ -n $from ]] && from=$(date -u -d "$from" +%s 2>/dev/null) || from=0
   (( from <= as_of )) || from=0   # never later than the list itself: else the margin decides
-  for (( i = 0; i < N; i++ )); do
-    [[ -z ${VERDICT[$i]} && ${HANDLE[$i],,} == "${h,,}" ]] || continue
-    if (( from > 0 )); then ready=$(( from >= AT[i] )); else ready=$(( as_of >= AT[i] + ${ORDER_MARGIN:-1800} )); fi
+  for i in "${chunk_idx[@]}"; do
+    # Whole seconds: listedFrom strictly after AT[i] ensures PRs opened in that second are included (as tools/batch_pr.sh).
+    if (( from > 0 )); then ready=$(( from > AT[i] )); else ready=$(( as_of >= AT[i] + ${ORDER_MARGIN:-1800} )); fi
     if (( AT[i] == 0 || ! ready )); then REASON[$i]="the list of open pull requests is not yet newer than this file (filing order)"; WAIT[$i]=1; continue; fi
-    e=$(jq -r --arg p "${PATHS[$i]}" '.earliest[$p] // empty | "\(.pr) \(.since)"' <<< "$json")
+    if ! e=$(jq -er --arg p "${PATHS[$i]}" '
+        if (.earliest | type) != "object" then error("bad earliest")
+        elif (.earliest | has($p)) then "\(.earliest[$p].pr // "")\t\(.earliest[$p].since // "")"
+        else "" end' <<< "$json" 2>/dev/null); then
+      REASON[$i]="the list of open pull requests was unreadable (filing order)"; WAIT[$i]=1; continue
+    fi
     if [[ -n $e ]]; then
-      e_pr=${e%% *}; e_since=$(date -u -d "${e#* }" +%s 2>/dev/null || echo 0)
-      if (( e_since > 0 && e_since < AT[i] )); then
+      IFS=$'\t' read -r e_pr e_since_raw <<< "$e"
+      e_since=$(date -u -d "$e_since_raw" +%s 2>/dev/null || echo 0)
+      if (( e_since == 0 )); then
+        REASON[$i]="an open pull request for this problem (${e_pr:+#$e_pr}) has an unreadable opening time (filing order)"; WAIT[$i]=1; continue
+      fi
+      # Whole seconds: a same-second tie goes to the pull request (matching open-paths and tools/site_receipt.sh).
+      if (( e_since <= AT[i] )); then
         block "$i" "an earlier open pull request from another author (#$e_pr) is waiting with this problem: it goes first" 7200; continue
       fi
     fi
-    # (GitHub's opening times and the receipt's, both YYYY-MM-DDTHH:MM:SSZ, compare as text)
+    # (GitHub's opening times and the receipt's, both YYYY-MM-DDTHH:MM:SSZ, compare as text; ties go to the batch)
     b_pr=$(awk -F'\t' -v p="${PATHS[$i]}" -v me="${HANDLE[$i],,}" -v at="${AT_ISO[$i]}" \
-      '$1 == p && tolower($3) != me && $4 ~ /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$/ && $4 < at { print $2; exit }' "$BC/open-paths")
+      '$1 == p && tolower($3) != me && $4 ~ /^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:]{8}Z$/ && $4 <= at { print $2; exit }' "$BC/open-paths")
     if [[ $b_pr =~ ^[0-9]+$ ]]; then
       block "$i" "an earlier open batch from another author (#$b_pr) has this file: it goes first" 7200
     fi
   done
+  q=""; chunk_idx=()
+}
+for h in $(for (( i = 0; i < N; i++ )); do [[ -z ${VERDICT[$i]} ]] && printf '%s\n' "${HANDLE[$i]}"; done | sort -fu); do
+  by_q=$(jq -rn --arg a "$h" '$a | @uri')
+  q=""; declare -a chunk_idx=()
+  for (( i = 0; i < N; i++ )); do   # queries of at most ~6,000 characters (matching tools/batch_pr.sh, under Cloudflare's 16 KB limit)
+    [[ -z ${VERDICT[$i]} && ${HANDLE[$i],,} == "${h,,}" ]] || continue
+    enc=$(jq -rn --arg p "${PATHS[$i]}" '$p | @uri')
+    if (( ${#chunk_idx[@]} > 0 && ( ${#q} + ${#enc} + 1 > ${SITE_EARLIEST_QUERY_MAX:-6000} || ${#chunk_idx[@]} >= 200 ) )); then
+      flush_earliest_chunk
+    fi
+    q="${q:+$q,}$enc"; chunk_idx+=("$i")
+  done
+  flush_earliest_chunk
 done
 
 # Open batches the map does not cover (tools/batch_lib.sh build_open_paths): <map>.missing lists those with a head on
@@ -488,7 +529,7 @@ if (( has_accepted )); then
   while (( ${#STACK[@]} && pushes < ${SITE_PUSH_MAX:-60} )); do
     ONLY=(); [[ ${STACK[0]} == "*" ]] || for i in ${STACK[0]}; do ONLY[$i]=1; done
     pushes=$(( pushes + 1 ))
-    "${G[@]}" fetch -q --no-tags origin "+refs/heads/main:refs/batch/main" || { sleep 5; continue; }
+    timeout -k 5 "${SITE_FETCH_TIMEOUT:-90}" "${G[@]}" fetch -q --no-tags origin "+refs/heads/main:refs/batch/main" || { sleep 5; continue; }
     LIVE=$("${G[@]}" rev-parse refs/batch/main)
     w=$(gap_wait_for "$LIVE")
     if (( w > 0 && gap_waits < 40 )); then log "push gap: landing in ${w}s"; gap_waits=$(( gap_waits + 1 )); pushes=$(( pushes - 1 )); sleep "$w"; continue; fi

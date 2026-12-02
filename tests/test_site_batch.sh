@@ -524,5 +524,47 @@ jq -e 'select(.seq == 43 and .credit == "ok")' "$MOCK_SITE/credits.log" > /dev/n
 HOLD_HOURS=0 run --sweep || fail "sweep due: $(tail -5 "$fx/err")"
 jq -e 'select(.receipt == 42)' "$MOCK_SITE/verdicts.log" > /dev/null || fail "held credit not sent once due"
 
+# 8. Filing-order queries are chunked under SITE_EARLIEST_QUERY_MAX so large claims never overflow URL limits.
+setup
+claim <<'EOF'
+501 statements/chunk_alpha_0001.lean alice alpha1
+502 statements/chunk_beta_0002.lean alice beta2
+503 statements/chunk_gamma_0003.lean alice gamma3
+504 statements/chunk_delta_0004.lean alice delta4
+EOF
+SITE_EARLIEST_QUERY_MAX=60 run || fail "chunked earliest: $(tail -5 "$fx/err")"
+for s in 501 502 503 504; do [[ $(reported $s) == landed* ]] || fail "chunked earliest receipt $s: $(reported $s)"; done
+pending_calls=$(jq -r 'select(.path == "/api/pending") | .q.paths' "$MOCK_SITE/requests.log" | wc -l)
+(( pending_calls >= 2 )) || fail "expected chunked /api/pending calls, got $pending_calls"
+
+# 9. An unreadable .since timestamp on a matching PR fails closed (waits instead of landing ahead of the PR),
+# and a same-second tie goes to the pull request (consistent with open-paths and tools/site_receipt.sh).
+setup
+tie2=$(date -u -d "@$(( $(date +%s) - 3600 ))" +%Y-%m-%dT%H:%M:%S)
+jq -n --arg tie "${tie2}Z" \
+  '{asOf: "2099-01-01T00:00:00Z", earliest: {"statements/u_bad.lean": {pr: 801, by: "eve", since: "not-a-date"}, "statements/u_tie.lean": {pr: 802, by: "eve", since: $tie}}}' > "$MOCK_SITE/earliest.json"
+AT="${tie2}.500Z" claim <<'EOF'
+511 statements/u_bad.lean alice bad-date
+512 statements/u_tie.lean alice tie-date
+513 statements/u_ok.lean alice clear-date
+EOF
+run || fail "unreadable/tie PR date: $(tail -5 "$fx/err")"
+[[ $(reported 511) == "defer an open pull request for this problem (#801) has an unreadable opening time"* ]] || fail "unreadable .since did not fail closed: $(reported 511)"
+[[ $(reported 512) == "defer an earlier open pull request from another author (#802)"* ]] || fail "same-second tie did not yield to PR: $(reported 512)"
+[[ $(reported 513) == landed* ]] || fail "unrelated file did not land: $(reported 513)"
+
+# 10. OIDC token is cached across claim, renew, report and multiple verdict credits, and removed on exit.
+setup
+claim <<'EOF'
+521 statements/o1.lean alice o1
+522 statements/o2.lean bob o2
+523 statements/o3.lean carol o3
+EOF
+SITE_OIDC="" ACTIONS_ID_TOKEN_REQUEST_URL="$OMA_SITE/oidc?x=1" ACTIONS_ID_TOKEN_REQUEST_TOKEN="req-tok" run || fail "oidc cache: $(tail -5 "$fx/err")"
+for s in 521 522 523; do [[ $(reported $s) == landed* ]] || fail "oidc cache receipt $s: $(reported $s)"; done
+oidc_calls=$(jq -r 'select(.path == "/oidc") | .path' "$MOCK_SITE/requests.log" | wc -l)
+(( oidc_calls == 1 )) || fail "expected 1 cached OIDC fetch, got $oidc_calls"
+[[ ! -e "$fx/bc/.oidc" ]] || fail "cached OIDC file was not cleaned up on exit"
+
 echo
 if (( FAILS == 0 )); then echo "site batch: all checks passed"; else echo "site batch: $FAILS FAILED"; exit 1; fi

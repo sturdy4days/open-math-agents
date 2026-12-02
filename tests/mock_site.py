@@ -23,6 +23,7 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urllib.parse.urlparse(self.path); q = dict(urllib.parse.parse_qsl(u.query))
         log("requests.log", {"method": "GET", "path": u.path, "q": q})
+        if u.path == "/oidc": return self.send(200, {"value": "test-oidc"})
         if u.path == "/api/queue": return self.send(200, {"live": read("live", "false").strip() == "true"})
         if u.path == "/api/pending" and q.get("view") == "earliest":
             return self.send(200, json.loads(read("earliest.json", '{"asOf": "2099-01-01T00:00:00Z", "earliest": {}}')))
