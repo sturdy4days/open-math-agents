@@ -3,6 +3,8 @@
 all pages) and who may vote (qualifies(), shared with the review tallies). No network.
 Run: python3 -I tests/test_proposal_vote.py"""
 import datetime as dt
+import gzip
+import json
 import os
 import tempfile
 import sys
@@ -19,6 +21,45 @@ import proposal_vote as pv  # noqa: E402
 
 def pr(n, title):
     return {"number": n, "title": title}
+
+
+class ProposalCatalogue(unittest.TestCase):
+    def test_reuse_sources_but_observe_new_files_and_each_candidates_exclusion(self):
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(pv.proposal_check, "ROOT", directory):
+            data = Path(directory, "data")
+            data.mkdir()
+            for name in ("catalog.json", "extra.json"):
+                (data / name).write_text('{"problems": []}')
+            (data / "extra2.json").write_text('{"rows": []}')
+            archive = data / "extra3.json.gz"
+            with gzip.open(archive, "wt") as f:
+                json.dump({"rows": [[23, "Repeated title"]]}, f)
+            proposals = Path(directory, "content", "proposals")
+            proposals.mkdir(parents=True)
+            first = proposals / "first.json"
+            first.write_text('{"id": "first", "title": "Repeated title"}')
+
+            catalogue = pv.proposal_check.known_catalogue
+            with mock.patch.object(gzip, "open", wraps=gzip.open) as opens:
+                ids, titles = catalogue(skip_file=first.name)
+                self.assertEqual(ids, {"mo-23"})
+                self.assertEqual(titles, {"repeatedtitle"})
+                ids.clear()
+                titles.clear()
+
+                second = proposals / "second.json"
+                second.write_text('{"id": "second", "title": "Another long title"}')
+                ids, titles = catalogue(skip_file=second.name)
+                self.assertEqual(ids, {"mo-23", "first"})
+                self.assertEqual(titles, {"repeatedtitle"})
+                self.assertEqual(opens.call_count, 1)
+
+                (data / "extra2.json").write_text('{"rows": [["new-id", "Archive addition"]]}')
+                first.unlink()
+                ids, titles = catalogue()
+                self.assertEqual(ids, {"mo-23", "new-id", "second"})
+                self.assertEqual(titles, {"repeatedtitle", "archiveaddition", "anotherlongtitle"})
+                self.assertEqual(opens.call_count, 2)
 
 
 class FakeSearch:

@@ -7,6 +7,7 @@ Used by tools/proposal_vote.py (trusted, from main) and by anyone locally:
 A proposal is data only: it is never executed, rendered as HTML or compiled. The site shows its text through the
 same KaTeX/markdown path as every other problem statement.
 """
+from functools import lru_cache
 import gzip
 import json
 import os
@@ -42,33 +43,50 @@ def norm_title(t):
     return re.sub(r"[^a-z0-9]+", "", t)
 
 
+def add_problem(ids, titles, pid, title):
+    ids.add(pid)
+    normalized = norm_title(title or "")
+    if len(normalized) >= 8:
+        titles.add(normalized)
+
+
+@lru_cache(maxsize=1)
+def imported_catalogue(files):
+    """Reuse the normalized data files across proposals checked in the same process."""
+    ids, titles = set(), set()
+    for path, *_version in files:
+        name = os.path.basename(path)
+        opener = gzip.open if name.endswith(".gz") else open
+        with opener(path, "rt", encoding="utf-8") as f:
+            data = json.load(f)
+        if name in ("catalog.json", "extra.json"):
+            for p in data["problems"]:
+                add_problem(ids, titles, p["id"], p.get("title"))
+        else:
+            for row in data["rows"]:
+                pid = f"mo-{row[0]}" if name == "extra3.json.gz" else row[0]
+                add_problem(ids, titles, pid, row[1])
+    return ids, titles
+
+
 def known_catalogue(skip_file=None):
     """Ids and normalized titles already listed (core, extra sources, MathOverflow, accepted proposals)."""
-    ids, titles = set(), set()
-
-    def add(i, t):
-        ids.add(i)
-        n = norm_title(t or "")
-        if len(n) >= 8:
-            titles.add(n)
-
-    D = lambda f: json.load(open(os.path.join(ROOT, "data", f), encoding="utf-8"))
-    for p in D("catalog.json")["problems"]:
-        add(p["id"], p.get("title"))
-    for p in D("extra.json")["problems"]:
-        add(p["id"], p.get("title"))
-    for r in D("extra2.json")["rows"]:
-        add(r[0], r[1])
-    with gzip.open(os.path.join(ROOT, "data", "extra3.json.gz"), "rt", encoding="utf-8") as f:
-        for r in json.load(f)["rows"]:
-            add(f"mo-{r[0]}", r[1])
+    # A merger checkout can advance during a tally. Invalidate on replacement or in-place edits.
+    files = []
+    for name in ("catalog.json", "extra.json", "extra2.json", "extra3.json.gz"):
+        path = os.path.join(ROOT, "data", name)
+        stat = os.stat(path)
+        files.append((path, stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
+    imported_ids, imported_titles = imported_catalogue(tuple(files))
+    ids, titles = imported_ids.copy(), imported_titles.copy()
     pdir = os.path.join(ROOT, "content", "proposals")
     if os.path.isdir(pdir):
         for f in os.listdir(pdir):
             if f.endswith(".json") and f != skip_file:
                 try:
-                    p = json.load(open(os.path.join(pdir, f), encoding="utf-8"))
-                    add(p.get("id", f[:-5]), p.get("title"))
+                    with open(os.path.join(pdir, f), encoding="utf-8") as source:
+                        p = json.load(source)
+                    add_problem(ids, titles, p.get("id", f[:-5]), p.get("title"))
                 except Exception:
                     pass
     return ids, titles
