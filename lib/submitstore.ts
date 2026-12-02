@@ -170,6 +170,22 @@ export class D1SubmitStore implements SubmitStore, QueueStore {
     await this.init();
     return Boolean(await this.db.prepare("SELECT 1 AS x FROM sub_nonces WHERE handle = ? AND nonce = ?").bind(handle, nonce).first());
   }
+  async replayed(id: string, manifest: string) {
+    await this.init();
+    const s = await this.db.prepare(
+      "SELECT id, state, manifest, rejected FROM sub_submissions WHERE id = ?",
+    ).bind(id).first<{ id: string; state: string; manifest: string; rejected: string }>();
+    if (!s || s.manifest !== manifest || (s.state !== "shadow" && s.state !== "live")) return null;
+    const mode: "shadow" | "live" = s.state;
+    const r = await this.db.prepare(
+      "SELECT seq, path, sha256, entry_hash FROM sub_receipts WHERE submission = ? ORDER BY seq",
+    ).bind(id).all<{ seq: number; path: string; sha256: string; entry_hash: string }>();
+    return {
+      ok: true as const, status: 200 as const, mode, submission: s.id,
+      receipts: r.results.map((x) => ({ seq: Number(x.seq), path: x.path, sha256: x.sha256, entryHash: x.entry_hash })),
+      rejected: JSON.parse(String(s.rejected ?? "[]")) as SubmissionRow["rejected"],
+    };
+  }
   async reserve(handle: string, hold: Hold, bytes: number, now: Date, l: ReserveLimits): Promise<ReserveResult> {
     await this.init();
     const nowIso = now.toISOString(), stale = "key = ?1 AND state = 'held' AND at < ?2";

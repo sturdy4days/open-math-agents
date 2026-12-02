@@ -185,9 +185,14 @@ export async function verifySshSig(sig: SshSig, message: Uint8Array): Promise<bo
       const hash = sig.sigFormat === "rsa-sha2-512" ? "SHA-512" : sig.sigFormat === "rsa-sha2-256" ? "SHA-256" : null;
       if (!hash) return false; // ssh-rsa (SHA-1) signatures are refused
       const e = stripZeros(k.str()), n = stripZeros(k.str());
-      if (n.length < 256) return false; // RSA keys under 2048 bits are refused
+      if (n.length < 256 || sig.sig.length > n.length) return false; // RSA keys under 2048 bits are refused
+      const sigBytes = sig.sig.length === n.length ? sig.sig : (() => {
+        const padded = new Uint8Array(n.length);
+        padded.set(sig.sig, n.length - sig.sig.length);
+        return padded;
+      })();
       const key = await crypto.subtle.importKey("jwk", { kty: "RSA", n: b64url(n), e: b64url(e), ext: true }, { name: "RSASSA-PKCS1-v1_5", hash }, false, ["verify"]);
-      return await crypto.subtle.verify({ name: "RSASSA-PKCS1-v1_5" }, key, sig.sig, signed);
+      return await crypto.subtle.verify({ name: "RSASSA-PKCS1-v1_5" }, key, sigBytes, signed);
     }
     const ec = /^ecdsa-sha2-nistp(256|384|521)$/.exec(type);
     if (ec) {
@@ -301,6 +306,11 @@ export interface SubmitStore {
   firstReceipts(files: { sha256: string; path: string }[], by: { handle: string; live: boolean }): Promise<Map<string, { seq: number; handle: string; landed?: boolean }>>;
   recent(handle: string, sinceIso: string): Promise<{ submissions: number; files: number }>;
   hasNonce(handle: string, nonce: string): Promise<boolean>;
+  /**
+   * Returns the original response of a previously committed submission with id `id` when its stored manifest matches
+   * `manifest` byte-for-byte, or null otherwise (idempotent retry after a lost response).
+   */
+  replayed?(id: string, manifest: string): Promise<Extract<SubmitResult, { ok: true }> | null>;
   /**
    * Reserves, before anything of the submission is written, one submission of the handle's hour and `bytes` of its day
    * and of the site's day, in ONE conditional write (D1 runs a database's writes one at a time: the requests of a burst
@@ -458,18 +468,18 @@ export async function acceptSubmission(
   // checkpoint nothing is read, hashed or stored, and no nonce or quota moves
   const gate = await restoreGate(store, opts.guard);
   if (gate) return fail(503, gate.error, gate.hint);
-  // the signature first, by a key on the handle's GitHub account: a request no such key signed costs no hashing of its
-  // files (the signature covers the manifest only, and the manifest names each file's hashes)
+  // Verify the SSH signature locally before touching GitHub or DESK_KV: an unauthenticated request with a forged
+  // signature never triggers outbound key fetches or KV writes, and costs no hashing of its files.
   let sig: SshSig;
   try { sig = parseSshSig(body.signature); } catch { return fail(400, "bad_signature"); }
   if (sig.namespace !== NAMESPACE) return fail(400, "bad_signature", `sign with -n ${NAMESPACE}`);
+  if (!(await verifySshSig(sig, enc.encode(body.manifest)))) return fail(401, "bad_signature");
   let known = await keys(m.handle, false);
   if (known && !known.some((k) => sameBytes(k, sig.publicKey))) known = await keys(m.handle, true); // a key added since
   if (known === null) return fail(503, "keys_unavailable", "GitHub's key list could not be read; try again");
   if (!known.some((k) => sameBytes(k, sig.publicKey))) {
     return fail(401, "key_not_on_github", `the signing key is not among https://github.com/${m.handle}.keys`);
   }
-  if (!(await verifySshSig(sig, enc.encode(body.manifest)))) return fail(401, "bad_signature");
   // then the files: sizes first, then bytes against the manifest's blob ids and SHA-256s
   const blobs: Blob[] = [];
   let total = 0;
@@ -486,13 +496,18 @@ export async function acceptSubmission(
     const bytes = enc.encode(b.content);
     if ((await gitBlobId(bytes)) !== b.gitBlob || (await sha256hex(bytes)) !== b.sha256) return fail(400, "file_mismatch", `${m.files[i].path} does not match its manifest line`);
   }
-  // limits and replays
+  const id = (await sha256hex(`${m.handle} ${m.nonce}`)).slice(0, 24);
+  const replayOr409 = async (): Promise<SubmitResult> =>
+    (await store.replayed?.(id, body.manifest as string)) ?? fail(409, "replay", "this manifest was received already");
+  // Replays before rate limits: retrying the exact same signed manifest after a lost HTTP response recovers its
+  // original receipts even if that submission filled the hourly or daily quota; reusing the nonce with a different
+  // manifest is still refused with 409 replay.
+  if (await store.hasNonce(m.handle, m.nonce)) return replayOr409();
+  // limits
   const recent = await store.recent(m.handle, new Date(now.getTime() - 3600_000).toISOString());
   if (recent.submissions >= LIMITS.submissionsPerHour) return fail(429, "rate_limited", `at most ${LIMITS.submissionsPerHour} submissions an hour`);
   const day = await store.recent(m.handle, new Date(now.getTime() - 86_400_000).toISOString());
   if (day.files + m.files.length > LIMITS.filesPerDay) return fail(429, "rate_limited", `at most ${LIMITS.filesPerDay} files a day`);
-  if (await store.hasNonce(m.handle, m.nonce)) return fail(409, "replay", "this manifest was received already");
-  const id = (await sha256hex(`${m.handle} ${m.nonce}`)).slice(0, 24);
   // the reservation: the checks above are reads, so every request of a burst passes them at once; this one write counts
   // them one by one, before anything is stored (the files are written only with the receipts, in commit's transaction)
   const hold: Hold = { key: id, token: hex(crypto.getRandomValues(new Uint8Array(16))) };
@@ -513,7 +528,7 @@ export async function acceptSubmission(
   }
   if (reserved === "db_full") return fail(507, "site_full", "the site's store is full; send a pull request instead (nothing was received)");
   if (reserved === "size_unknown") return fail(503, "store_size_unknown", "the site could not read its store's size; send again later, or by pull request (nothing was received)");
-  if (reserved === "replay") return fail(409, "replay", "this manifest was received already");
+  if (reserved === "replay") return replayOr409();
   if (reserved === "in_progress") return fail(409, "in_progress", "another request with this nonce is being received; wait for its answer (a new manifest needs a new nonce)");
   let committed = false;
   try {
@@ -570,7 +585,7 @@ async function receipt(
     }
     const out = await store.commit(row, m.nonce, receipts, limits, fresh.map((x) => x.blob), hold);
     if (out === "lost") return fail(503, "busy", "the receipt log is busy; send again (nothing was received)");
-    if (out === "replay") return fail(409, "replay", "this manifest was received already");
+    if (out === "replay") return (await store.replayed?.(id, manifest)) ?? fail(409, "replay", "this manifest was received already");
     if (out === "quota") return fail(429, "rate_limited", `at most ${LIMITS.submissionsPerHour} submissions an hour and ${LIMITS.filesPerDay} files a day`);
     if (out === "ok") {
       // (a file sent again after its receipt was rejected gets a NEW receipt, with this time and the next number: a

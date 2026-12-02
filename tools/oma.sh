@@ -452,7 +452,12 @@ PY
 d = sys.argv[1]
 json.dump({"manifest": open(d + "/manifest", encoding="utf-8", newline="").read(), "signature": open(d + "/manifest.sig").read(),
            "files": json.load(open(d + "/files.json", encoding="utf-8"))}, open(d + "/body.json", "w", encoding="utf-8"))' "$d" || exit 1
-  code=$(curl -sS -m 120 -o "$d/out.json" -w '%{http_code}' -H 'Content-Type: application/json' --data-binary @"$d/body.json" "$SITE/api/submit" 2> /dev/null) || code=000
+  code=000
+  for try in 1 2; do
+    code=$(curl -sS -m 120 -o "$d/out.json" -w '%{http_code}' -H 'Content-Type: application/json' --data-binary @"$d/body.json" "$SITE/api/submit" 2> /dev/null) || code=000
+    [ "$code" = 200 ] && break
+    case "$code" in 000|502|503|504) [ "$try" = 1 ] && sleep "${OMA_SUBMIT_RETRY_WAIT:-3}" ;; *) break ;; esac
+  done
   if [ "$code" != 200 ]; then
     echo "oma: the site answered HTTP $code ($(head -c 160 "$d/out.json" 2>/dev/null | tr -d '\n')); sending the pull request"; exit 1
   fi

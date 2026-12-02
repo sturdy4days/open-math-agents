@@ -65,6 +65,12 @@ class MemStore {
     return { submissions: s.length, files: s.reduce((a, x) => a + x.files, 0) };
   }
   async hasNonce(h, nonce) { return this.nonces.has(`${h.toLowerCase()} ${nonce}`); }
+  async replayed(id, manifest) {
+    const s = this.subs.find((x) => x.id === id);
+    if (!s || s.manifest !== manifest) return null;
+    const receipts = this.receipts.filter((r) => r.submission === id).map((r) => ({ seq: r.seq, path: r.path, sha256: r.sha256, entryHash: r.entryHash }));
+    return { ok: true, status: 200, mode: s.state, submission: s.id, receipts, rejected: s.rejected };
+  }
   reserved = new Map();   // key -> {token, handle, at, bytes, state}, as lib/submitstore.ts reserve (decided and written at once)
   async reserve(handle, hold, bytes, now, l) {
     for (const [k, x] of this.reserved) if (x.at < l.sinceDay) this.reserved.delete(k);
@@ -158,8 +164,11 @@ test("the door: receipts for new files, chained; resends, copies and bad request
   const b = await body("alice", { "proofs/b.lean": "b" });
   assert.equal((await acceptSubmission(s, lookup, { ...b, files: { "proofs/b.lean": "c" } })).error, "file_mismatch");
   assert.equal((await acceptSubmission(s, lookup, await body("alice", { "proofs/c.lean": "c" }, OTHER.key))).error, "key_not_on_github");
-  assert.equal((await acceptSubmission(s, lookup, b)).ok, true);
-  assert.equal((await acceptSubmission(s, lookup, b)).error, "replay");
+  const rb = await acceptSubmission(s, lookup, b);
+  assert.equal(rb.ok, true);
+  assert.deepEqual(await acceptSubmission(s, lookup, b), rb);
+  const bNonce = parseManifest(b.manifest).nonce;
+  assert.equal((await acceptSubmission(s, lookup, await body("alice", { "proofs/b2.lean": "b2" }, ED.key, { nonce: bNonce }))).error, "replay");
   const old = await body("alice", { "proofs/d.lean": "d" }, ED.key, { time: "2020-01-01T00:00:00Z" });
   assert.equal((await acceptSubmission(s, lookup, old)).error, "bad_time");
   assert.equal((await acceptSubmission(s, lookup, await body("alice", { "proofs/e.lean": "e" }, ED.key, { ns: "file" }))).error, "bad_signature");
@@ -447,7 +456,9 @@ test("the D1 store: receipts, duplicates, replays, a moved chain and the submiss
   const b = await body("Alice", { "proofs/b.lean": "b", "proofs/a.lean": "a" });
   const r2 = await acceptSubmission(s, lookup, b);
   assert.deepEqual(r2.rejected, [{ path: "proofs/a.lean", reason: "already_received", receipt: 1 }]);
-  assert.equal((await acceptSubmission(s, lookup, b)).error, "replay");
+  assert.deepEqual(await acceptSubmission(s, lookup, b), r2);
+  const b2 = await body("Alice", { "proofs/b2.lean": "b2" }, ED.key, { nonce: parseManifest(b.manifest).nonce });
+  assert.equal((await acceptSubmission(s, lookup, b2)).error, "replay");
   // another writer took the next number: commit reports a conflict and nothing of the batch stands
   const h = await s.head();
   db.prepare("INSERT INTO sub_receipts VALUES (?, 'x', 'z', 'proofs/z.lean', ?, ?, 'zz', 'd', ?, ?)").run(h.seq + 1, "0".repeat(40), "1".repeat(64), h.hash, "2".repeat(64));
@@ -938,9 +949,11 @@ for (const n of [4, 30]) {
     assert.equal(count(db, "SELECT COUNT(*) AS n FROM sub_blobs"), 2);
     assert.equal(count(db, "SELECT COUNT(*) AS n FROM sub_blobs b WHERE NOT EXISTS (SELECT 1 FROM sub_receipts r WHERE r.sha256 = b.sha256)"), 0);
     assert.equal(count(db, "SELECT COUNT(*) AS n FROM sub_reserve"), 1);
-    // and once it is committed, the others sent again are replays (nothing more stored)
+    // and once it is committed, resending the winning manifest recovers its receipts while every other manifest on that nonce is a replay (nothing more stored)
     const again = await Promise.all(bodies.map((b) => acceptSubmission(s, lookup, b)));
-    assert.ok(again.every((r) => r.status === 409 && r.error === "replay"));
+    assert.deepEqual(again.filter((r) => r.ok), ok);
+    assert.equal(again.filter((r) => !r.ok).length, bodies.length - 1);
+    assert.ok(again.filter((r) => !r.ok).every((r) => r.status === 409 && r.error === "replay"));
     assert.equal(count(db, "SELECT COUNT(*) AS n FROM sub_blobs"), 2);
   });
   test(`door storage: ${n} requests at once near the handle's daily bytes store no more than it allows`, { skip: !sqlite && "node:sqlite unavailable" }, async () => {
@@ -1180,3 +1193,89 @@ test("door storage: reservations still held (requests in flight) count in the ha
   const later = await acceptSubmission(s, lookup, await body("alice", { "proofs/f3.lean": "f3" }), t0);
   assert.equal(later.ok, true, JSON.stringify(later));
 });
+
+test("signature is verified locally before fetching GitHub keys or touching KV", async () => {
+  const s = new MemStore();
+  let keyLookups = 0;
+  const spyKeys = async (h, fresh) => { keyLookups++; return lookup(h, fresh); };
+  const valid = await body("alice", { "proofs/sigfirst.lean": "x" }, ED.key);
+  // Tamper the manifest text while keeping a syntactically valid signature for another manifest: rejected with 0 key lookups
+  const forged = await body("alice", { "proofs/other.lean": "y" }, ED.key);
+  const bad = await acceptSubmission(s, spyKeys, { manifest: valid.manifest, signature: forged.signature, files: valid.files });
+  assert.deepEqual([bad.status, bad.error, keyLookups], [401, "bad_signature", 0]);
+  // Valid signature from a key not listed on GitHub still checks GitHub keys and returns key_not_on_github
+  const unlisted = await acceptSubmission(s, spyKeys, await body("alice", { "proofs/sigfirst.lean": "x" }, OTHER.key));
+  assert.equal(unlisted.status, 401);
+  assert.equal(unlisted.error, "key_not_on_github");
+  assert.ok(keyLookups >= 1);
+});
+
+test("RSA signatures stripped of leading zero bytes are left-padded before WebCrypto verification", async () => {
+  const { generateKeyPairSync, createSign } = await import("node:crypto");
+  const { publicKey, privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const jwk = publicKey.export({ format: "jwk" });
+  const fromB64Url = (s) => Uint8Array.from(Buffer.from(s, "base64url"));
+  const mpint = (b) => {
+    const pad = b[0] & 0x80 ? Uint8Array.from([0, ...b]) : b;
+    const out = new Uint8Array(4 + pad.length);
+    new DataView(out.buffer).setUint32(0, pad.length);
+    out.set(pad, 4);
+    return out;
+  };
+  const sshStr = (b) => {
+    const out = new Uint8Array(4 + b.length);
+    new DataView(out.buffer).setUint32(0, b.length);
+    out.set(b, 4);
+    return out;
+  };
+  const concat = (...ps) => {
+    const out = new Uint8Array(ps.reduce((a, p) => a + p.length, 0));
+    let o = 0;
+    for (const p of ps) { out.set(p, o); o += p.length; }
+    return out;
+  };
+  const pubBlob = concat(sshStr(enc.encode("ssh-rsa")), mpint(fromB64Url(jwk.e)), mpint(fromB64Url(jwk.n)));
+  // Find a manifest whose RSA-SHA256 signature begins with 0x00 (~256 tries on average, <100 ms)
+  let shortSig = null, msgBytes = null;
+  for (let i = 0; i < 4096; i++) {
+    const m = enc.encode(`manifest-${i}\n`);
+    const h = new Uint8Array(await crypto.subtle.digest("SHA-512", m));
+    const signed = concat(enc.encode("SSHSIG"), sshStr(enc.encode(NAMESPACE)), sshStr(new Uint8Array(0)), sshStr(enc.encode("sha512")), sshStr(h));
+    const raw = new Uint8Array(createSign("RSA-SHA256").update(signed).sign(privateKey));
+    if (raw[0] === 0) {
+      let off = 0;
+      while (off < raw.length - 1 && raw[off] === 0) off++;
+      shortSig = { publicKey: pubBlob, namespace: NAMESPACE, hashAlg: "sha512", sigFormat: "rsa-sha2-256", sig: raw.subarray(off), raw: new Uint8Array(0) };
+      msgBytes = m;
+      break;
+    }
+  }
+  assert.ok(shortSig && shortSig.sig.length < 256, "expected a short RSA signature with stripped leading zero");
+  assert.equal(await verifySshSig(shortSig, msgBytes), true);
+  // Oversized RSA signature is refused
+  const oversized = { ...shortSig, sig: new Uint8Array(257) };
+  assert.equal(await verifySshSig(oversized, msgBytes), false);
+});
+
+test("idempotent replay recovers original receipts and stored mode even when hourly quota is full", { skip: !sqlite && "node:sqlite unavailable" }, async () => {
+  const db = new sqlite.DatabaseSync(":memory:"), s = new D1SubmitStore(d1(db));
+  await s.init();
+  const t0 = new Date();
+  // Seed to 59 submissions in the last hour so the next submission fills the 60/hour limit
+  seedHour(db, "alice", LIMITS.submissionsPerHour - 1, t0.toISOString());
+  const sent = await body("alice", { "proofs/last_slot.lean": "last\n" }, ED.key, { time: t0.toISOString().replace(/\.\d+Z$/, "Z") });
+  const first = await acceptSubmission(s, lookup, sent, t0, { live: false });
+  assert.equal(first.ok, true, JSON.stringify(first));
+  assert.equal(first.mode, "shadow");
+  // Retrying the exact same signed manifest (even after the site flipped live and the hourly quota is full)
+  // recovers the original shadow response with zero new rows
+  const recovered = await acceptSubmission(s, lookup, sent, t0, { live: true });
+  assert.deepEqual(recovered, first);
+  assert.equal(count(db, "SELECT COUNT(*) AS n FROM sub_receipts"), 1);
+  // Different-case handle reusing the same nonce has a different manifest and gets 409 replay
+  const nonce = parseManifest(sent.manifest).nonce;
+  const caseDiff = await body("Alice", { "proofs/last_slot.lean": "last\n" }, ED.key, { nonce, time: t0.toISOString().replace(/\.\d+Z$/, "Z") });
+  const refused = await acceptSubmission(s, lookup, caseDiff, t0, { live: true });
+  assert.deepEqual([refused.status, refused.error], [409, "replay"]);
+});
+

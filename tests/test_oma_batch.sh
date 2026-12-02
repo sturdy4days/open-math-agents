@@ -417,8 +417,12 @@ check "OMA_SUBMIT=site: a copy kept past OMA_SITE_WAIT_DAYS goes by pull request
 site_files d; : > "$MOCK_LOG"; : > "$GH_LOG"; echo shadow > "$T/submit_mode"
 OUT="$(OMA_SUBMIT=site OMA_SSH_KEY="$T/sshkey" PR_NUMBER=98 tools/oma.sh send 2>&1)"; RC=$?
 check "OMA_SUBMIT=site while the site is in shadow mode: the pull request goes out too" '[ $RC -eq 0 ] && [ "$(site_calls)" = 1 ] && [[ "$OUT" == *"/pull/98"* ]]'
+site_files r503; : > "$MOCK_LOG"; : > "$GH_LOG"; echo 503-then-live > "$T/submit_mode"
+OUT="$(OMA_SUBMIT=site OMA_SUBMIT_RETRY_WAIT=0 OMA_SSH_KEY="$T/sshkey" PR_NUMBER=107 tools/oma.sh send 2>&1)"; RC=$?
+check "OMA_SUBMIT=site: transient 503 retries the exact same signed manifest and avoids a duplicate PR" \
+  '[ $RC -eq 0 ] && [ "$(site_calls)" = 2 ] && [ ! -s "$GH_LOG" ] && [[ "$OUT" == *"the site receipted 1 files"* ]]'
 site_files e; : > "$GH_LOG"; echo 503 > "$T/submit_mode"
-OUT="$(OMA_SUBMIT=site OMA_SSH_KEY="$T/sshkey" PR_NUMBER=99 tools/oma.sh send 2>&1)"; RC=$?
+OUT="$(OMA_SUBMIT=site OMA_SUBMIT_RETRY_WAIT=0 OMA_SSH_KEY="$T/sshkey" PR_NUMBER=99 tools/oma.sh send 2>&1)"; RC=$?
 check "OMA_SUBMIT: a site that fails falls back to the pull request" '[ $RC -eq 0 ] && [[ "$OUT" == *"the site answered HTTP 503"*"sending the pull request"* ]] && [[ "$OUT" == *"/pull/99"* ]]'
 # the door's limits (429 rate_limited: the handle's hour or bytes; 507 site_full_today: the site's bytes): by pull request
 for st in 429 507; do

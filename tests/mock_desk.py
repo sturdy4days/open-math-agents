@@ -119,10 +119,18 @@ class H(BaseHTTPRequestHandler):
             # test asked for (a file "submit_mode" next to the log: shadow, live or an HTTP status)
             ctl = os.path.join(os.path.dirname(LOG), "submit_mode")
             mode = open(ctl).read().strip() if os.path.exists(ctl) else "shadow"
+            if mode == "503-then-live":
+                open(ctl, "w").write("live-same-manifest")
+                open(os.path.join(os.path.dirname(LOG), "first_manifest"), "w").write(json.loads(body)["manifest"])
+                return self.send(503, {"error": "busy"})
             if mode.isdigit(): return self.send(int(mode), {"error": "mock says " + mode})
             import subprocess, tempfile
             d = json.loads(body)
             m, files = d["manifest"], d["files"]
+            if mode == "live-same-manifest":
+                first = open(os.path.join(os.path.dirname(LOG), "first_manifest")).read()
+                if m != first: return self.send(400, {"error": "manifest_changed_on_retry"})
+                mode = "live-all"
             with tempfile.TemporaryDirectory() as t:
                 open(t + "/sig", "w").write(d["signature"])
                 r = subprocess.run(["ssh-keygen", "-Y", "check-novalidate", "-n", "lefttosolve-submit", "-s", t + "/sig"], input=m.encode(), capture_output=True)
