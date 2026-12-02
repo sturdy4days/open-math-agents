@@ -584,12 +584,21 @@ read_open_refs() {
 # diffs the head against its parent (main's commit) and reads the file from the head, as it does from a merge commit.
 # Not proved (or not fetched in time): no submission for this job; it waits for the next census or its merge ref.
 describe_heads() {  # $1 rows "pr head"
-  local main pr head path reason t
+  local main pr head path reason t batched=0
+  local -A times=()
   fetch_heads "$1"
   main=$(git -C "$WS" rev-parse HEAD) && head_graph "$main" || { log "heads: main's commit graph unavailable"; return 0; }
   python3 -I "$WS/tools/batch_heads.py" describe "$WS" "$BC/graph.git" "$main" < "$1" > "$BC/heads_described.txt" || return 0
+  [[ -s "$BC/heads_described.txt" ]] || return 0
+  # A missing commit gets time 0 without preventing reads of the other heads.
+  if cut -f2 "$BC/heads_described.txt" | git --no-lazy-fetch -C "$WS" log --no-walk=unsorted --ignore-missing \
+       --stdin --format='%H %ct' > "$BC/head_times.txt" 2>/dev/null; then
+    while read -r head t; do times[$head]=$t; done < "$BC/head_times.txt"
+    batched=1
+  fi
   while IFS=$'\t' read -r pr head path reason _; do
-    t=$(git --no-lazy-fetch -C "$WS" log -1 --format=%ct "$head" 2>/dev/null) || t=0
+    if (( batched )); then t=${times[$head]:-0}
+    else t=$(git --no-lazy-fetch -C "$WS" log -1 --format=%ct "$head" 2>/dev/null) || t=0; fi
     if [[ $path == - ]]; then
       printf '%s\t%s\t%s\t0\t\t0\n' "$head" "$head" "$t"
       log "#$pr ${head:0:10}: no merge ref and not described from its head ($reason)" >&2

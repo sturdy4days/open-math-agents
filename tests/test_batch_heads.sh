@@ -120,6 +120,25 @@ grep -q "^101 $(H 101) $(H 101)$" "$T/s$other-bc/open.txt"
 # the owner proves it from the head and picks it with the head in place of the merge commit
 [[ $(shard "$owner") == "101 $(H 101) $(H 101)" ]]
 grep -q "^$(H 101)"$'\t'"$(H 101)"$'\t'"[0-9]*"$'\t'"1"$'\t'"proofs/new.lean"$'\t'"1$" "$T/s$owner-bc/meta.tsv"
+# One timestamp read serves the whole group, including a missing head and the same head filed twice.
+(
+  export WS="$T/s$owner-ws" BC="$T/s$owner-bc"
+  source <(sed '/^case "\$CMD" in/,$d' "$repo/tools/batch_check.sh")
+  fetch_heads() { :; }  # keep the deliberately missing commit local
+  head=$(H 101); main=$(git -C "$WS" rev-parse HEAD); missing=$(printf 'f%.0s' {1..40})
+  printf '201 %s\n202 %s\n203 %s\n204 %s\n' "$head" "$missing" "$main" "$head" > "$BC/timing-rows"
+  head_time=$(git -C "$WS" log -1 --format=%ct "$head"); main_time=$(git -C "$WS" log -1 --format=%ct "$main")
+  printf '%s\t%s\n' "$head" "$head_time" "$missing" 0 "$main" "$main_time" "$head" "$head_time" > "$BC/expected-times"
+  : > "$BC/meta.tsv"
+  GIT_TRACE="$BC/timing.trace" describe_heads "$BC/timing-rows" 2>/dev/null
+  cmp "$BC/expected-times" <(cut -f2,3 "$BC/meta.tsv")
+  [[ $(grep -c 'built-in: git log ' "$BC/timing.trace") == 1 ]]
+  # A failed batched Git read falls back per head, retaining the same metadata.
+  git() { [[ " $* " != *' --ignore-missing '* ]] && command git "$@"; }
+  : > "$BC/meta.tsv"
+  describe_heads "$BC/timing-rows" 2>/dev/null
+  cmp "$BC/expected-times" <(cut -f2,3 "$BC/meta.tsv")
+)
 # prepare(): the same file and content for the check as through GitHub's merge commit
 (
   export WS="$T/s$owner-ws" BC="$T/s$owner-bc"
