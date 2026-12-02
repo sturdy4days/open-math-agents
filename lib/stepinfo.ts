@@ -12,7 +12,13 @@ import { parseStep, reductionHypotheses, reductionModule } from "@/lib/steps";
  * itself on GitHub, which is the source of truth (a merged reduction whose registration failed has no database row).
  * Returns null only when the reduction file is known not to exist or has no such hypothesis.
  */
-export type StepFound = { step: Step; subtree: Step[]; source: "db" | "list" | "file" };
+export type StepFound = { step: Step; subtree: Step[]; source: "db" | "list" | "file" | "unavailable" };
+
+/** Only the subtree and shared list establish that the desk registered this step. */
+export function unconfirmedStepSource(found: StepFound | { step: undefined } | null) {
+  if (found?.step && (found.source === "file" || found.source === "unavailable")) return found.source;
+  return null;
+}
 
 type RedFile = { ok: true; src: string } | { ok: false; missing: boolean };
 
@@ -79,5 +85,5 @@ export async function findStep(id: string): Promise<StepFound | null> {
     points: pointsOf(st.parent, all), created_at: "", solved: false,
     reduction_pr: `${REPO_URL}/blob/main/reductions/${encodeURIComponent(st.reduction)}.lean`, reduction_by: "",
   };
-  return { step, subtree: [step, ...tree], source: "file" };
+  return { step, subtree: [step, ...tree], source: file.ok ? "file" : "unavailable" };
 }

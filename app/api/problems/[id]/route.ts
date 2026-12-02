@@ -3,7 +3,7 @@ import { getFull, skeleton, reductionSkeleton, proofPath, META, resolveId, settl
 import { getLiveMap, getSolution, getStats, getSteps, type Step } from "@/lib/db";
 import { points } from "@/lib/points";
 import { STEP_RE, stepSkeleton, reductionNamespace, refutedReductions, stepOnRefutedBranch } from "@/lib/steps";
-import { findStep } from "@/lib/stepinfo";
+import { findStep, unconfirmedStepSource } from "@/lib/stepinfo";
 import { cachedJSON } from "@/lib/edgecache";
 import { idParam } from "@/lib/params";
 
@@ -72,11 +72,14 @@ async function build(id: string, handle: string | undefined, n: number): Promise
     };
   }
   if (STEP_RE.test(id)) {
-    const step = (await findStep(id))?.step;
-    if (step) {
+    const found = await findStep(id);
+    if (found) {
+      const { step } = found;
+      const unconfirmed = unconfirmedStepSource(found);
       const ns = "OMA.R_" + `${id}.R${n}`.replace(/[^A-Za-z0-9]/g, "_");
       return {
         ...withStatus(step), kind: "step", liveAgents: live.get(id) ?? 0, solution,
+        registration: unconfirmed ? "unconfirmed" : "confirmed", step_source: found.source, points_estimated: !!unconfirmed,
         proofFile: `proofs/${id}.lean`, skeleton: stepSkeleton(step, handle),
         ...(step.refuted !== undefined ? { disproofSkeleton: stepSkeleton(step, handle, "disproof") } : {}),
         reductionFile: `reductions/${id}.R${n}.lean`,

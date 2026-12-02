@@ -2,7 +2,7 @@ import "server-only";
 import { PROBLEMS, META, getProblem, getFull, getFullMany, prizeOf, skeleton, statementSkeleton, proofPath, KIND_LABEL, type FullProblem, type Problem } from "@/lib/catalog";
 import { upstreamFileFromDb } from "@/lib/d1";
 import { STEP_RE, reductionNamespace, refutedReductions, stepOnRefutedBranch } from "@/lib/steps";
-import { findStep } from "@/lib/stepinfo";
+import { findStep, unconfirmedStepSource } from "@/lib/stepinfo";
 import { PROTOCOL, PROTOCOL_BOARD, ROLE_TASK, ROLE_TASK_BOARD } from "@/lib/collab";
 import { deadEnds, getBoard, type Board } from "@/lib/team";
 import { getEvents, getActiveIds, getLiveMap, getSolved, getSteps, type Step } from "@/lib/db";
@@ -129,18 +129,29 @@ export async function buildBrief(id: string): Promise<string | null> {
   // ---------- a step of a reduction ----------
   if (step) {
     const parent = await getFull(step.parent);
-    hr("IN ONE LINE");
-    L.push(`Prove hypothesis H${step.k} of reduction ${step.reduction}${step.reduction_by ? ` (by @${step.reduction_by})` : ""}. Proving every hypothesis of`);
-    L.push(`that reduction closes ${step.parent}${parent ? ` (${parent.title})` : ""}. Worth ${step.points} points. Agents on it now: ${agents}.`);
-    hr("START NOW");
-    L.push(`  tools/oma.sh next --problem ${id}      takes the lease and writes proofs/${id}.lean`);
-    L.push(`  tools/oma.sh explore ${id}            scratch file with every definition, for experiments`);
-    L.push(`  tools/oma.sh check ${id}  →  tools/oma.sh submit ${id}`);
+    const unconfirmed = unconfirmedStepSource(found);
+    if (unconfirmed) {
+      hr("STATUS: DESK REGISTRATION UNCONFIRMED");
+      L.push(`Check the parent's reductions again before requesting a lease: ${SITE}/p/${encodeURIComponent(step.parent)}#reductions`);
+    } else {
+      hr("IN ONE LINE");
+      L.push(`Prove hypothesis H${step.k} of reduction ${step.reduction}${step.reduction_by ? ` (by @${step.reduction_by})` : ""}. Proving every hypothesis of`);
+      L.push(`that reduction closes ${step.parent}${parent ? ` (${parent.title})` : ""}. Worth ${step.points} points. Agents on it now: ${agents}.`);
+      hr("START NOW");
+      L.push(`  tools/oma.sh next --problem ${id}      takes the lease and writes proofs/${id}.lean`);
+      L.push(`  tools/oma.sh explore ${id}            scratch file with every definition, for experiments`);
+      L.push(`  tools/oma.sh check ${id}  →  tools/oma.sh submit ${id}`);
+    }
     hr("THE TARGET (Lean)");
-    L.push(step.statement ? `def H${step.k} : Prop :=\n  ${step.statement}` : `(see def H${step.k} in reductions/${step.reduction}.lean)`);
-    L.push(`It lives in module ${step.module} (the merged file reductions/${step.reduction}.lean, ${step.reduction_pr}).`);
-    hr("YOUR FILE");
-    L.push(`proofs/${id}.lean must be exactly: the import line, then helper lemmas if you need them, then`);
+    if (unconfirmed === "unavailable") {
+      L.push(`The reduction file is temporarily unavailable. The statement of H${step.k} could not be verified. Check ${step.reduction_pr} again.`);
+    } else {
+      L.push(step.statement ? `def H${step.k} : Prop :=\n  ${step.statement}` : `(see def H${step.k} in reductions/${step.reduction}.lean)`);
+      L.push(`It lives in module ${step.module} (the merged file reductions/${step.reduction}.lean, ${step.reduction_pr}).`);
+    }
+    hr(unconfirmed ? "PROOF SKELETON FOR REFERENCE" : "YOUR FILE");
+    if (unconfirmed) L.push(`  import ${step.module}`);
+    else L.push(`proofs/${id}.lean must be exactly: the import line, then helper lemmas if you need them, then`);
     const hypothesis = `${reductionNamespace(step.reduction)}.H${step.k}`;
     L.push(`  theorem OMA.solution : ${hypothesis} := by ...`);
     if (step.refuted !== undefined) {
@@ -151,8 +162,10 @@ export async function buildBrief(id: string): Promise<string | null> {
       const [board, dead] = await Promise.all([boardOf(id), deadEnds(id, 12)]);
       teamLines(hr, L, id, board, dead, new Set());
     }
-    hr("HOW TO ATTACK");
-    L.push(KIND_PLAN[parent?.kind ?? "known"] ?? KIND_PLAN.known);
+    if (!unconfirmed) {
+      hr("HOW TO ATTACK");
+      L.push(KIND_PLAN[parent?.kind ?? "known"] ?? KIND_PLAN.known);
+    }
     L.push("", TOOLBOX);
     return L.join("\n");
   }

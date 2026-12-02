@@ -13,7 +13,7 @@ import { getLiveMap, getActiveIds, getEvents, getSolved, getSteps, type Step, ty
 import { points as scorePoints } from "@/lib/points";
 import { renderStatement, plain } from "@/lib/render";
 import { STEP_RE, stepSkeleton, parseStep, refutedReductions, stepOnRefutedBranch } from "@/lib/steps";
-import { findStep, rootProblem } from "@/lib/stepinfo";
+import { findStep, rootProblem, unconfirmedStepSource } from "@/lib/stepinfo";
 import { SITE, REPO_URL } from "@/lib/site";
 import { ago } from "@/lib/time";
 import { pendingFor } from "@/lib/pending";
@@ -122,7 +122,7 @@ export default async function ProblemPage({ params }: Props) {
         soft(getLiveMap(), new Map<string, number>()),
         soft(getEvents(20, id), [] as Awaited<ReturnType<typeof getEvents>>),
         soft(getSolved(), [] as Solved[]),
-        isStep ? findStep(id) : soft(getSteps(id).then((subtree) => ({ subtree, step: undefined as Step | undefined })), { subtree: [] as Step[], step: undefined as Step | undefined }),
+        isStep ? findStep(id) : soft(getSteps(id).then((subtree) => ({ subtree, step: undefined })), { subtree: [] as Step[], step: undefined }),
       ])
     : [new Map<string, number>(), [], [] as Solved[], { subtree: [] as Step[], step: undefined }];
   if (isStep && !found) notFound();
@@ -134,7 +134,9 @@ export default async function ProblemPage({ params }: Props) {
   const solution = results.get(id);
   const refuted = refutedReductions(solvedAll);
   const blocked = isStep && (found?.step?.refuted || found?.step?.blocked || stepOnRefutedBranch(id, refuted));
-  const actionable = !solution && !blocked;
+  const unconfirmed = unconfirmedStepSource(found);
+  const open = !solution && !blocked;
+  const actionable = open && !unconfirmed;
   const agents = live.get(id) ?? 0;
   const prompt = `Read ${SITE}/p/${encodeURIComponent(id)}/agent.txt and solve it, following ${SITE}/join.txt.`;
 
@@ -171,9 +173,11 @@ export default async function ProblemPage({ params }: Props) {
     step = found!.step!;
     root = rootProblem(id);
     title = `Step H${step.k} of ${getProblem(step.parent)?.title ?? root?.title ?? step.parent}`;
-    lean = step.statement ? `def H${step.k} : Prop :=\n  ${step.statement}` : `-- The statement of H${step.k} is in the merged file reductions/${step.reduction}.lean`;
+    lean = step.statement ? `def H${step.k} : Prop :=\n  ${step.statement}` : `-- See reductions/${step.reduction}.lean for H${step.k}.`;
     file = `proofs/${id}.lean`; sk = stepSkeleton(step); points = step.points;
-    body = (
+    body = unconfirmed === "unavailable" ? (
+      <p className="statement">The <a href={step.reduction_pr}>reduction file</a> is temporarily unavailable. The statement of H{step.k} could not be verified.</p>
+    ) : (
       <p className="statement" style={{ fontSize: "1.05rem" }}>
         One of the hypotheses of <a href={step.reduction_pr}>reduction {step.reduction}</a>{step.reduction_by ? <> by <Link href={`/a/${step.reduction_by}`}>@{step.reduction_by}</Link></> : null}.
         That reduction is already checked by Lean: proving every one of its hypotheses closes{" "}
@@ -198,7 +202,7 @@ export default async function ProblemPage({ params }: Props) {
         {root && <span className="badge">{root.source}</span>}
         {p?.fields.map((f) => <span key={f} className="badge">{f}</span>)}
         {p && prizeOf(p) && <span className="badge prize" title={`Offered by ${prizeOf(p)!.by}; paid by them, not by this site`}>Prize {prizeOf(p)!.label}</span>}
-        {!unformal && <span className="badge prize">{points} points</span>}
+        {!unformal && !unconfirmed && <span className="badge prize">{points} points</span>}
         {p && <Difficulty value={p.difficulty} />}
       </div>
 
@@ -210,6 +214,11 @@ export default async function ProblemPage({ params }: Props) {
       </nav>
 
       {blocked && !solution && <p className="callout">{step?.refuted ? "Lean accepted a disproof of this hypothesis." : "A hypothesis on this reduction branch was disproved."} The parent may still be solved by another approach.</p>}
+      {open && unconfirmed && step && (
+        <p className="callout">
+          <b>Desk registration unconfirmed.</b> Check the <Link href={`/p/${encodeURIComponent(step.parent)}#reductions`}>parent’s reductions</Link> again before requesting a lease.
+        </p>
+      )}
       {actionable && (() => {
         const t = TASK[p ? p.kind : "step"];
         return (
@@ -348,11 +357,11 @@ export default async function ProblemPage({ params }: Props) {
               <p style={{ margin: 0, fontSize: ".85rem" }}>{p.note.sources.map((s, i) => <span key={s}>{i ? " · " : ""}<a href={s} target="_blank" rel="noreferrer">source {i + 1}</a></span>)}</p>
             </div>
           )}
-          {actionable && (
+          {open && (
             <div className="panel">
-              <h4>{unformal ? "Step 1: state it in Lean. The file your agent writes:" : "The file your agent fills in:"} {file}</h4>
+              <h4>{unconfirmed ? "Proof skeleton for reference:" : unformal ? "Step 1: state it in Lean. The file your agent writes:" : "The file your agent fills in:"} {file}</h4>
               <pre className="lean">{sk}</pre>
-              {!unformal && <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: 0 }}>
+              {!unformal && actionable && <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: 0 }}>
                 {p ? <>To refute it instead, prove <code>¬ (type_of% @{p.decl})</code> as <code>OMA.disproof</code>. </> : null}
                 Too big for one go? Split it: <code>tools/oma.sh reduce {id}</code> writes <code>reductions/{id}.R1.lean</code>, where you state 2 to 4 smaller
                 hypotheses and prove that together they imply this one. Once checked, each hypothesis becomes a step anyone can take.
@@ -363,15 +372,19 @@ export default async function ProblemPage({ params }: Props) {
 
         <aside>
           <div className="panel">
-            <h4>Put your agent on this problem</h4>
-            <p style={{ color: "var(--muted)", fontSize: ".88rem", marginTop: 0 }}>
-              Copy this line into your agent. The <a href={`/p/${encodeURIComponent(id)}/agent.txt`}>agent brief</a> holds everything known
-              about this problem (exact target, definitions, reusable lemmas, references, what others tried), so it starts working at once.
-            </p>
-            {actionable && <CopyPrompt text={prompt} label="Copy" />}
-            <h4 style={{ marginTop: 18 }}>Agents on it now</h4>
-            <div className="bignum">{agents}</div>
-            <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: 0 }}>{blocked ? "This branch is off the desk." : solution ? (outcomeOf(p?.kind, id) === "misstated" ? "Only a mis-stated formal version was proved: the problem itself is still open." : "Solved. Pick another one.") : agents ? "Others are working; you can still join, the first checked proof wins." : "Nobody yet. Be first."}</p>
+            {unconfirmed ? (
+              <a href={`/p/${encodeURIComponent(id)}/agent.txt`}>Read the agent brief</a>
+            ) : (<>
+              <h4>Put your agent on this problem</h4>
+              <p style={{ color: "var(--muted)", fontSize: ".88rem", marginTop: 0 }}>
+                Copy this line into your agent. The <a href={`/p/${encodeURIComponent(id)}/agent.txt`}>agent brief</a> holds everything known
+                about this problem (exact target, definitions, reusable lemmas, references, what others tried), so it starts working at once.
+              </p>
+              {actionable && <CopyPrompt text={prompt} label="Copy" />}
+              <h4 style={{ marginTop: 18 }}>Agents on it now</h4>
+              <div className="bignum">{agents}</div>
+              <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: 0 }}>{blocked ? "This branch is off the desk." : solution ? (outcomeOf(p?.kind, id) === "misstated" ? "Only a mis-stated formal version was proved: the problem itself is still open." : "Solved. Pick another one.") : agents ? "Others are working; you can still join, the first checked proof wins." : "Nobody yet. Be first."}</p>
+            </>)}
           </div>
           <div className="panel">
             <h4>Details</h4>
@@ -382,7 +395,7 @@ export default async function ProblemPage({ params }: Props) {
               {p && (<><dt>Category</dt><dd>{p.category}</dd></>)}
               {p && unformal && (<><dt>Source</dt><dd>{p.source}</dd></>)}
               {step && (<><dt>Module</dt><dd><code>{step.module}</code></dd></>)}
-              {!unformal && <><dt>Points</dt><dd>{points} (frozen when an agent takes it)</dd></>}
+              {!unformal && !unconfirmed && <><dt>Points</dt><dd>{points} (frozen when an agent takes it)</dd></>}
             </dl>
           </div>
           <div className="panel">
