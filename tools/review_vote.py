@@ -162,12 +162,28 @@ def put_file(path, data, sha, message):
     write(f"repos/{REPO}/contents/{urllib.parse.quote(path)}", "PUT", body)
 
 
-def exists_on_main(path):
-    try:
-        api(f"repos/{REPO}/contents/{urllib.parse.quote(path)}?ref=main")
-        return True
-    except RuntimeError:
+def proof_on_main(pid):
+    """Read the proof's type without downloading it. An incomplete lookup defers this report to the next pass."""
+    owner, name = REPO.split("/")
+    query = """query($owner: String!, $name: String!, $path: String!) {
+      repository(owner: $owner, name: $name) {
+        main: ref(qualifiedName: "refs/heads/main") { target { __typename } }
+        proof: object(expression: $path) { __typename }
+      }
+    }"""
+    response = api("graphql", "POST", {"query": query, "variables": {
+        "owner": owner, "name": name, "path": f"refs/heads/main:proofs/{pid}.lean"}})
+    if response.get("errors"):
+        raise RuntimeError("proof lookup returned GraphQL errors")
+    repository = response["data"]["repository"]
+    if (repository["main"] or {}).get("target") != {"__typename": "Commit"}:
+        raise RuntimeError("main did not resolve to a commit")
+    proof = repository["proof"]
+    if proof is None:
         return False
+    if proof != {"__typename": "Blob"}:
+        raise RuntimeError("unexpected proof object on main")
+    return True
 
 
 def proof_authors(pid):
@@ -404,7 +420,7 @@ def process(issue, ids, reviewed):
 
     authors = set()
     if check:
-        if not exists_on_main(f"proofs/{pid}.lean"):
+        if not proof_on_main(pid):
             comment(num, "\n".join(head + [f"`{pid}` has no accepted proof on main, so there is no result to confirm yet. "
                                            "A statement that is wrong can be reported with the first option of the form."]))
             return
@@ -474,7 +490,6 @@ def process(issue, ids, reviewed):
     reason = (f"Community review (issue {num}): " + clean(evidence, 1200))
     entry = {"date": pv.NOW.date().isoformat(), "evidence": links + [issue_url], "reason": reason,
              "reporter": reporter, "confirmed_by": confirms, "issue": num}
-    has_proof = check or exists_on_main(f"proofs/{pid}.lean")
     if any(f["pid"] == pid for f in PENDING):
         print(f"#{num}: {pid} already waits in this pass under another report: read again next pass")
         return "retry"
@@ -492,7 +507,7 @@ def process(issue, ids, reviewed):
         elif pid in data.get("checked", {}):
             comment(num, "\n".join(lines + ["Already recorded."]))
             return
-    elif KIND_SETTLED in finding and not has_proof:
+    elif KIND_SETTLED in finding and not proof_on_main(pid):
         path, (data, _) = SE_PATH, get_file(SE_PATH)
         state = "entries"
         entry = {"reason": reason, "source": (links or [issue_url])[0], "issue": issue_url,

@@ -275,6 +275,8 @@ class GitHub:
             self.commits.append((self._message, sorted(self._staged)))
             self.head += 1
             return {}
+        if path == "graphql":
+            return {"data": {"repository": {"main": {"target": {"__typename": "Commit"}}, "proof": {"__typename": "Blob"}}}}
         if path.startswith("search/issues"):
             return {"items": []}
         if path.startswith(f"repos/{rv.REPO}/issues?"):
@@ -297,6 +299,41 @@ class GitHub:
 
     def closed(self):
         return [p for m, p in self.calls if m == "PATCH" and re.search(r"/issues/\d+$", p)]
+
+
+class ProofLookup(Base):
+    def test_unavailable_proof_lookup_retries_without_changing_either_report(self):
+        ready = [report(11, created=NOW - dt.timedelta(days=3), comments=2, finding=rv.KIND_CONFIRM),
+                 report(12, created=NOW - dt.timedelta(days=3), comments=2, finding=rv.KIND_SETTLED)]
+        gh = GitHub(ready, {11: ["alice", "bob"], 12: ["alice", "bob"]})
+
+        def unavailable(path, method="GET", fields=None, paginate=False):
+            if path == "graphql":
+                raise RuntimeError("GitHub returned HTTP 502")
+            return gh(path, method, fields, paginate)
+
+        with mock.patch.object(rv, "api", unavailable), \
+                mock.patch.object(rv.proposal_check, "known_catalogue", return_value=({"p-11", "p-12"}, None)), \
+                mock.patch.object(rv.pv, "qualifies", return_value=(True, "contributor")):
+            rv.main()
+        self.assertEqual(self.saved(), {})
+        self.assertEqual(gh.commits, [])
+        self.assertEqual([path for method, path in gh.calls if method != "GET"], [])
+
+    def test_distinguishes_a_present_proof_from_an_absent_proof(self):
+        for obj, expected in (({"__typename": "Blob"}, True), (None, False)):
+            response = {"data": {"repository": {"main": {"target": {"__typename": "Commit"}}, "proof": obj}}}
+            with self.subTest(proof=obj), mock.patch.object(rv, "api", return_value=response) as read:
+                self.assertIs(rv.proof_on_main("p-11"), expected)
+                self.assertEqual(read.call_args.args[2]["variables"]["path"], "refs/heads/main:proofs/p-11.lean")
+
+    def test_missing_proof_requires_a_resolved_main_and_complete_response(self):
+        for response in ({"data": {"repository": {"main": None, "proof": None}}},
+                         {"data": {"repository": {"main": {"target": {"__typename": "Commit"}}, "proof": None}},
+                          "errors": [{"message": "temporary failure"}]}):
+            with self.subTest(response=response), mock.patch.object(rv, "api", return_value=response):
+                with self.assertRaises(RuntimeError):
+                    rv.proof_on_main("p-11")
 
 
 class DecidableFirst(Base):
@@ -506,9 +543,9 @@ class GroupedCommits(Base):
 
         class NoProof(GitHub):
             def __call__(s, path, method="GET", fields=None, paginate=False):
-                if "/contents/proofs" in path:
+                if path == "graphql":
                     s.calls.append((method, path))
-                    raise RuntimeError("404 Not Found")
+                    return {"data": {"repository": {"main": {"target": {"__typename": "Commit"}}, "proof": None}}}
                 return super().__call__(path, method, fields, paginate)
         gh = NoProof(self.ready + [settled], votes)
         with mock.patch.object(rv, "api", gh):
