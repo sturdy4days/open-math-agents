@@ -4,13 +4,14 @@ import { json } from "@/lib/desk";
 import { pendingKv, PENDING_KEY } from "@/lib/pendingprs";
 import { PRS_KEY, getPrList, openRejections, submissionsOf, submissionMeaning, type PublishedPr } from "@/lib/submissions";
 import { getProfile } from "@/lib/db";
+import { earliestForPaths, fileObservation, scoutCacheAge, SUBMISSION_PATH_RE } from "@/lib/pending-matches";
+import { REPO } from "@/lib/site";
 import { HANDLE_RE } from "@/lib/params";
 import { NextResponse } from "next/server";
 
 const ID_RE = /^[A-Za-z0-9_.'-]{1,200}$/;
 const HEAD_RE = /^[0-9a-f]{40}$/;
 const STATES = new Set(["checking", "verdict", "rejected", "review"]);
-const SUBMISSION_PATH_RE = /^(proofs|reductions|statements)\/[A-Za-z0-9_.'-]{1,200}\.lean$/;
 
 function recoveredReasons(kv: PendingKv): Response {
   async function* chunks() {
@@ -50,7 +51,7 @@ function recoveredReasons(kv: PendingKv): Response {
  * Only a request proved by the workflow's GitHub OIDC token is accepted.
  */
 export async function POST(req: Request) {
-  const b = (await req.json().catch(() => null)) as { oidc?: string; recoverReasons?: boolean; items?: unknown[]; prs?: unknown[]; queue?: { running?: unknown; queued?: unknown; perHour?: unknown }; listedFrom?: unknown } | null;
+  const b = (await req.json().catch(() => null)) as { oidc?: string; recoverReasons?: boolean; items?: unknown[]; prs?: unknown[]; queue?: { running?: unknown; queued?: unknown; perHour?: unknown }; listedFrom?: unknown; evidenceComplete?: unknown; evidenceListedFrom?: unknown } | null;
   if (!b || typeof b.oidc !== "string" || (b.recoverReasons !== true && !Array.isArray(b.items))) return json({ error: "bad_request" }, 400);
   if (!(await verifyWorkflowToken(b.oidc))) return json({ error: "unauthorized" }, 401);
   const kv = pendingKv();
@@ -70,24 +71,39 @@ export async function POST(req: Request) {
   await writeSnapshot(kv, PENDING_KEY, "items", { at }, items);
   let prs = 0;
   if (Array.isArray(b.prs)) {
+    const scoutRows: PublishedPr[] = [];
     const list: PublishedPr[] = b.prs
-      .map((x) => x as { pr?: unknown; id?: unknown; by?: unknown; since?: unknown; st?: unknown; reason?: unknown; reasonHead?: unknown; f?: unknown })
-      .filter((x) => Number.isInteger(x.pr) && typeof x.id === "string" && ID_RE.test(x.id) && typeof x.by === "string" && HANDLE_RE.test(x.by.replace(/\[bot\]$/, "")))
-      .map((x) => ({
-        pr: x.pr as number, id: x.id as string, by: x.by as string, since: typeof x.since === "string" ? x.since.slice(0, 25) : "",
-        ...(typeof x.st === "string" && STATES.has(x.st) ? { st: x.st } : {}),
-        ...(x.st === "rejected" && typeof x.reason === "string" && x.reason &&
-          typeof x.reasonHead === "string" && HEAD_RE.test(x.reasonHead) ? { reasonHead: x.reasonHead } : {}),
-        ...(typeof x.reason === "string" && x.reason ? { reason: x.reason.replace(/\s+/g, " ").slice(0, 300) } : {}),
-        // the submitted file, when the merger sends it: view=earliest matches by it instead of the title
-        ...(typeof x.f === "string" && SUBMISSION_PATH_RE.test(x.f) ? { f: x.f } : {}),
-      }));
+      .map((x) => x as { pr?: unknown; id?: unknown; by?: unknown; since?: unknown; st?: unknown; reason?: unknown; reasonHead?: unknown; f?: unknown; matchEvidence?: unknown })
+      .filter((x) => Number.isInteger(x.pr) && typeof x.by === "string" && HANDLE_RE.test(x.by.replace(/\[bot\]$/, "")))
+      .flatMap((x) => {
+        const author = { pr: x.pr as number, by: x.by as string, since: typeof x.since === "string" ? x.since.slice(0, 25) : "" };
+        const matchEvidence = fileObservation(x.matchEvidence, REPO, at);
+        if (typeof x.id !== "string" || !ID_RE.test(x.id)) {
+          // An edited statement or reduction can have a nonstandard title. Retain the observed file
+          // separately from the rows used by filing order, queue estimates and contributor history.
+          if (matchEvidence && x.st !== "rejected") scoutRows.push({ ...author, id: "", matchEvidence });
+          return [];
+        }
+        return [{ ...author, id: x.id, matchEvidence,
+          ...(typeof x.st === "string" && STATES.has(x.st) ? { st: x.st } : {}),
+          ...(x.st === "rejected" && typeof x.reason === "string" && x.reason &&
+            typeof x.reasonHead === "string" && HEAD_RE.test(x.reasonHead) ? { reasonHead: x.reasonHead } : {}),
+          ...(typeof x.reason === "string" && x.reason ? { reason: x.reason.replace(/\s+/g, " ").slice(0, 300) } : {}),
+          // the submitted file, when the merger sends it: view=earliest matches by it instead of the title
+          ...(typeof x.f === "string" && SUBMISSION_PATH_RE.test(x.f) ? { f: x.f } : {}),
+        }];
+      });
     const n = (v: unknown) => (Number.isInteger(v) && (v as number) >= 0 ? (v as number) : null);
     const queue = { running: n(b.queue?.running) ?? 0, queued: n(b.queue?.queued), perHour: n(b.queue?.perHour) };
     // when the merger's listing began, if it says (filing order: every pull request opened before then is listed)
     const listedFrom = typeof b.listedFrom === "string" && !Number.isNaN(Date.parse(b.listedFrom)) && Date.parse(b.listedFrom) <= Date.parse(at)
       ? new Date(b.listedFrom).toISOString() : undefined;
-    await writeSnapshot(kv, PRS_KEY, "prs", { at, queue, ...(listedFrom ? { listedFrom } : {}) }, list);
+    const coverage = b.evidenceComplete === true && typeof b.evidenceListedFrom === "string" &&
+      Date.parse(b.evidenceListedFrom) <= Date.parse(at)
+      ? { evidenceComplete: true, evidenceListedFrom: new Date(b.evidenceListedFrom).toISOString() } : {};
+    // Page both sets of rows together so the observations refer to this exact generation.
+    await writeSnapshot(kv, PRS_KEY, "prs", { at, queue, ...(listedFrom ? { listedFrom } : {}), ...coverage,
+      ...(scoutRows.length ? { scoutStart: list.length } : {}) }, scoutRows.length ? list.concat(scoutRows) : list);
     prs = list.length;
   }
   return json({ ok: true, items: items.length, prs });
@@ -109,23 +125,8 @@ export async function GET(req: Request) {
     }
     const list = await getPrList();
     if (!list) return json({ error: "submission_list_unavailable" }, 503);
-    const byPath = new Map<string, string>(), byId = new Map<string, string[]>();
-    for (const x of paths) {
-      byPath.set(x, x);
-      const id = x.slice(x.indexOf("/") + 1, -5).toLowerCase();
-      byId.set(id, [...(byId.get(id) ?? []), x]);
-    }
-    const earliest: Record<string, { pr: number; by: string; since: string }> = {};
-    for (const p of list.prs) {
-      if (p.st === "rejected" || (p.by ?? "").toLowerCase() === by) continue;
-      const hits = typeof p.f === "string" ? (byPath.has(p.f) ? [p.f] : []) : (byId.get(String(p.id).toLowerCase()) ?? []);
-      for (const x of hits) {
-        const e = earliest[x];
-        if (!e || p.pr < e.pr) earliest[x] = { pr: p.pr, by: p.by, since: p.since };
-      }
-    }
-    return NextResponse.json({ asOf: list.at, ...(list.listedFrom ? { listedFrom: list.listedFrom } : {}), earliest },
-      { headers: { "Cache-Control": "public, s-maxage=60" } });
+    const result = earliestForPaths(list, paths, by, params.get("evidence") === "1");
+    return NextResponse.json(result, { headers: { "Cache-Control": `public, s-maxage=${scoutCacheAge(result.evidence)}` } });
   }
   const handle = params.get("handle") ?? "";
   if (!HANDLE_RE.test(handle)) return json({ error: "bad_request", hint: "GET /api/pending?handle=<your GitHub handle>" }, 400);

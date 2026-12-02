@@ -39,7 +39,7 @@ export async function writeSnapshot<T>(
 }
 
 export async function readSnapshot<T, F extends Feed, S extends Snapshot<T, F>>(
-  kv: PendingKv, key: string, field: F,
+  kv: PendingKv, key: string, field: F, onFallback?: (snapshot: S) => S,
 ): Promise<S | null> {
   const root = await kv.get(key, { type: "json", cacheTtl: 60 }) as S | null;
   if (!root?.overflow) return root;
@@ -48,7 +48,8 @@ export async function readSnapshot<T, F extends Feed, S extends Snapshot<T, F>>(
   } catch (error) {
     const previous = await kv.get(`${key}:${root.overflow.generation}:previous`, { type: "json", cacheTtl: 60 }) as S | null;
     if (!previous || !(Date.now() - Date.parse(previous.at) < ROOT_TTL * 1000)) throw error;
-    return loadPages(kv, key, field, previous);
+    const recovered = await loadPages(kv, key, field, previous);
+    return onFallback ? onFallback(recovered) : recovered;
   }
 }
 

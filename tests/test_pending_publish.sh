@@ -49,7 +49,9 @@ touch "$ROOT/verdicts.log"
 sleep() { :; }
 FLAKY_PAGE=1 publish_pending
 [[ -e "$ROOT/retried" ]]
-jq -e '(.items|length) == 100 and (.prs|length) == 103 and
+jq -e '.evidenceComplete == true and .evidenceListedFrom == "2020-01-01T00:00:00Z" and
+       (has("listedFrom")|not) and all(.prs[]; has("matchEvidence")|not) and
+       (.items|length) == 100 and (.prs|length) == 103 and
        .prs[0].st == "checking" and .prs[1].st == "verdict" and
        .prs[2].reason == "fix this" and .prs[102].st == "review" and
        .items[0].id == "p-4" and .queue.queued == 123' "$ROOT/posted" >/dev/null
@@ -101,6 +103,20 @@ touch "$ROOT/done/pr.3.$third"
 publish_pending
 jq -e '.prs[2].st=="rejected" and (.prs[2]|has("reason")|not)' "$ROOT/posted" >/dev/null
 unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+# The incremental index may supply an exact file for some of the same rows.
+# Publish it for scouts while keeping the desk's legacy items unchanged.
+(
+  list_pending_pulls() {
+    jq -c --arg h "$sha" --arg repo "$REPO" 'if .number == 4 then .head=$h |
+      .matchEvidence={path:"statements/p-4.lean",head:$h,repository:$repo,base:"main",observedAt:"2021-01-01T00:00:00Z"}
+      else . end' "$ROOT/open" > open_all.jsonl
+  }
+  publish_pending
+  jq -e --arg h "$sha" --arg repo "$REPO" '.evidenceComplete == true and
+    ([.prs[] | select(has("matchEvidence")) | .matchEvidence] ==
+      [{path:"statements/p-4.lean",head:$h,repository:$repo,base:"main",observedAt:"2021-01-01T00:00:00Z"}]) and
+    all(.items[]; has("matchEvidence")|not)' "$ROOT/posted" >/dev/null
+)
 rm "$ROOT/posted"
 FAIL_PAGE=1; if publish_pending; then exit 1; fi
 [[ ! -e "$ROOT/posted" ]]

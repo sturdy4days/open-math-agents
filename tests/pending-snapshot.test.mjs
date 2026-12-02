@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { earliestForPaths, fileObservation, scoutCacheAge, separateScoutRows } from "../lib/pending-matches.ts";
 import { readSnapshot, snapshotPages, writeSnapshot } from "../lib/pending-snapshot.ts";
 
 function memoryKv() {
@@ -56,7 +57,8 @@ test("a failed overflow upload keeps the old root; retry creates a fresh generat
   const root = await kv.get("desk");
   assert.deepEqual((await readSnapshot(kv, "desk", "items")).items, items);
   kv.values.delete(`desk:${root.overflow.generation}:1`);
-  assert.deepEqual((await readSnapshot(kv, "desk", "items")).items, [100]);
+  const recovered = await readSnapshot(kv, "desk", "items", list => ({ ...list, fallback: true }));
+  assert.deepEqual(recovered, { at, items: [100], fallback: true });
   kv.values.delete(`desk:${root.overflow.generation}:previous`);
   await assert.rejects(readSnapshot(kv, "desk", "items"), /Missing pending page/);
 });
@@ -114,4 +116,81 @@ test("a cold publisher reads immutable pages and can detect incomplete recovery"
   await assert.rejects(async () => {
     for await (const page of snapshotPages(kv, "status", "prs")) assert.ok(page.length);
   }, /Missing pending page/);
+});
+
+const scoutAt = "2026-12-01T14:00:00.000Z";
+const now = Date.parse(scoutAt);
+const repository = "lefttosolve2/open-math-agents";
+const paths = ["proofs/X.lean", "statements/X.lean", "reductions/X.lean", "proofs/X-step-1.lean", "proofs/x.lean"];
+const observation = { path: paths[0], repository, base: "main", head: "b".repeat(40), observedAt: scoutAt };
+const row = { pr: 2, id: "X", by: "alice", since: "2026-12-01" };
+const list = { at: scoutAt, evidenceListedFrom: scoutAt, evidenceComplete: true, prs: [
+  row, { ...row, pr: 3, matchEvidence: observation }, { ...row, pr: 1, by: "Bob", matchEvidence: observation },
+  { ...row, pr: 1, st: "rejected", matchEvidence: observation },
+  { ...row, pr: 4, id: "X-step-1", f: paths[3] },
+] };
+
+test("opt-in scouts prefer verified paths and retain separate legacy filing order", () => {
+  const filing = { pr: 2, by: "alice", since: row.since };
+  const legacy = { asOf: scoutAt, earliest: { [paths[0]]: filing, [paths[1]]: filing, [paths[2]]: filing,
+    [paths[3]]: { ...filing, pr: 4 }, [paths[4]]: filing } };
+  assert.deepEqual(earliestForPaths(list, paths, "bob", false, now), legacy);
+  const { evidence, ...existing } = earliestForPaths(list, paths, "bob", true, now);
+  assert.deepEqual(existing, legacy);
+  assert.deepEqual(evidence.matches[paths[0]], {
+    kind: "verified-file", pr: 3, by: "alice", ...observation, validUntil: "2026-12-01T16:00:00.000Z",
+  });
+  for (const path of [paths[1], paths[2], paths[4]]) assert.deepEqual(evidence.matches[path], { kind: "title-hint", pr: 2, by: "alice" });
+  assert.deepEqual(evidence.matches[paths[3]], { kind: "path-hint", pr: 4, by: "alice" });
+});
+
+test("file evidence never widens to another namespace, case spelling or sibling step", () => {
+  const found = earliestForPaths({ ...list, prs: [{ ...row, matchEvidence: observation }] }, paths, "bob", true, now);
+  assert.deepEqual(Object.keys(found.evidence.matches), [paths[0]]);
+  assert.equal(earliestForPaths({ ...list, prs: [] }, paths, "bob", true, now).evidence.matches[paths[0]], undefined);
+});
+
+test("past, partial and fallback generations, expired or future observations produce only hints", () => {
+  const expired = "2026-12-01T12:00:00.000Z";
+  const next = "2026-12-01T15:00:00.000Z";
+  for (const [snapshot, observedAt, fresh, complete, fallback] of [
+    [{ evidenceListedFrom: expired }, scoutAt, false, true, false], [{}, expired, true, true, false],
+    [{}, next, true, true, false], [{ evidenceComplete: undefined }, scoutAt, true, false, false],
+    [{ fallback: true }, scoutAt, true, true, true],
+  ]) {
+    const prs = [{ ...row, matchEvidence: { ...observation, observedAt } }];
+    const { evidence } = earliestForPaths({ ...list, ...snapshot, prs }, paths, "bob", true, now);
+    assert.deepEqual([evidence.fresh, evidence.complete, evidence.fallback], [fresh, complete, fallback]);
+    assert.deepEqual(evidence.matches[paths[0]], { kind: "path-hint", pr: 2, by: "alice" });
+  }
+});
+
+test("only valid file evidence for the upstream base and observation time survives ingestion", () => {
+  assert.deepEqual(fileObservation(observation, repository, scoutAt), observation);
+  for (const bad of [{ head: "" }, { path: "proofs/X.txt" }, { base: "other" }, { repository: "other/fork" },
+                     { observedAt: "not a date" }, { observedAt: "2026-12-01T14:00:00.001Z" }]) {
+    assert.equal(fileObservation({ ...observation, ...bad }, repository, scoutAt), undefined);
+  }
+});
+
+test("verified edits with an unrecognized title survive paging without entering contributor history or filing order", async () => {
+  const kv = memoryKv();
+  const extra = { ...row, id: "", matchEvidence: { ...observation, path: paths[2] } };
+  const rows = Array(20_000).fill(row);
+  await writeSnapshot(kv, "status", "prs", { at: scoutAt, evidenceListedFrom: scoutAt, evidenceComplete: true, scoutStart: rows.length }, [...rows, extra]);
+  const saved = separateScoutRows(await readSnapshot(kv, "status", "prs"));
+  assert.equal(saved.prs.length, rows.length);
+  assert.deepEqual(saved.scoutRows, [extra]);
+  const scout = earliestForPaths(saved, paths, "bob", true, now);
+  assert.equal(scout.evidence.matches[paths[2]].kind, "verified-file");
+  assert.deepEqual(scout.earliest, earliestForPaths({ ...saved, scoutRows: [] }, paths, "bob", false, now).earliest);
+  assert.deepEqual(earliestForPaths(saved, paths, "alice", true, now).evidence.matches, {});
+});
+
+test("an edge response cannot outlive a verified observation or its census", () => {
+  const beforeExpiry = now + 2 * 3600_000 - 8_200;
+  const { evidence } = earliestForPaths(list, paths, "bob", true, beforeExpiry);
+  assert.equal(scoutCacheAge(evidence, beforeExpiry), 8);
+  assert.equal(scoutCacheAge(evidence, beforeExpiry + 9_000), 0);
+  assert.equal(scoutCacheAge(undefined, beforeExpiry), 60);
 });

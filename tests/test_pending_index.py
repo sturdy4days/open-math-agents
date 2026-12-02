@@ -135,7 +135,7 @@ class PendingIndexTest(unittest.TestCase):
             self.assertEqual(index.meta(self.db,"watermark"),str(NOW))
 
     def test_nonstandard_titles_follow_verified_single_file_revisions(self):
-        rows = [dict(pr(n), id=str(n), baseRefName="main", title="A new submission") for n in range(1, 9)]
+        rows = [dict(pr(n), id=str(n), baseRefName="main", title="A new submission") for n in range(1, 12)]
         rows[0]["title"] = "Proof: problem-1"
         rows[1]["baseRefName"] = "other"
         index.refresh(self.db, Pages((True, None, page(rows)), (False, None, page([]))), NOW)
@@ -147,17 +147,30 @@ class PendingIndexTest(unittest.TestCase):
                 path = "statements/id.lean" if node == "4" else "proofs/id.lean"
                 if node == "6":
                     path = "notes/id.lean"
+                change = "MODIFIED" if node in ("3", "4") else "ADDED"
+                if node == "9":
+                    change = "DELETED"
                 reply.append(dict(row, headRefOid="0"*40 if node == "8" else row["headRefOid"],
+                                  baseRefName="other" if node == "10" else row["baseRefName"],
+                                  state="CLOSED" if node == "11" else row["state"],
                                   changedFiles=2 if node == "5" else 1,
-                                  files={"nodes": [{"path":path, "changeType":"MODIFIED" if node in ("3","4") else "ADDED"}]}))
+                                  files={"nodes": [{"path":path, "changeType":change}]}))
             return reply
         api.files.side_effect = files
-        index.refresh_file_titles(self.db, api)
-        self.assertEqual(set(api.files.call_args.args[0]), {"3","4","5","6","7","8"})
+        with unittest.mock.patch.object(index.time, "time", return_value=NOW):
+            index.refresh_file_titles(self.db, api)
+        self.assertEqual(set(api.files.call_args.args[0]), {str(n) for n in range(3, 12)})
         self.assertEqual([r["number"] for r in self.rows() if r["title"] == "id"], [7,3])
+        observed = {r["number"]: r["matchEvidence"] for r in self.rows() if "matchEvidence" in r}
+        self.assertEqual(set(observed), {3, 4, 7})
+        for n, evidence in observed.items():
+            self.assertEqual(evidence, {"path": "statements/id.lean" if n == 4 else "proofs/id.lean",
+                                        "head": rows[n-1]["headRefOid"], "base": "main",
+                                        "repository": "example/test", "observedAt": index.utc(NOW)})
         api.files.reset_mock()
         index.refresh_file_titles(self.db, api)
-        api.files.assert_called_once_with(["8"])
+        self.assertEqual(set(api.files.call_args.args[0]), {"8", "10", "11"})
+        self.assertEqual(observed, {r["number"]: r["matchEvidence"] for r in self.rows() if "matchEvidence" in r})
 
         # Edit the title on one head, revise another and close a third. A stale
         # cached path or an unavailable GitHub lookup must never overwrite these.
@@ -175,6 +188,37 @@ class PendingIndexTest(unittest.TestCase):
         self.assertNotIn(4, published)
         self.assertEqual(published[3], "proof: renamed")
         self.assertEqual(published[7], "A new submission")
+        self.assertFalse(any("matchEvidence" in r for r in self.rows()))
+
+    def test_same_head_retarget_does_not_revive_path_evidence(self):
+        row = dict(pr(1), id="PR_1", baseRefName="main", title="Working on a reduction")
+        index.refresh(self.db, Pages((True, None, page([row])), (False, None, page([]))), NOW)
+        api = Mock(remaining=1000)
+        api.files.return_value = [dict(row, changedFiles=1, files={"nodes": [
+            {"path": "reductions/p-1.lean", "changeType": "ADDED"}]})]
+        index.refresh_file_titles(self.db, api)
+        self.assertEqual(self.rows()[0]["matchEvidence"]["path"], "reductions/p-1.lean")
+        api.remaining = 0
+        for base in ("other", "main"):
+            index.refresh(self.db, Pages((False, None, page([dict(row, baseRefName=base)]))), NOW+1)
+            index.refresh_file_titles(self.db, api)
+            self.assertNotIn("matchEvidence", self.rows()[0])
+        api.files.assert_called_once_with(["PR_1"])
+
+    def test_legacy_file_title_never_acquires_unobserved_evidence(self):
+        row = dict(pr(1), id="PR_1", baseRefName="main", title="A new submission")
+        index.refresh(self.db, Pages((True, None, page([row])), (False, None, page([]))), NOW)
+        with self.db:
+            self.db.execute("DROP TABLE file_titles")
+            self.db.execute("CREATE TABLE file_titles(pr INTEGER PRIMARY KEY, head TEXT NOT NULL, problem TEXT)")
+            self.db.execute("INSERT INTO file_titles VALUES(?,?,?)", (1, row["headRefOid"], "id"))
+        self.db.close()
+        self.db = index.open_index(self.db_path, "example/test")
+        api = Mock(remaining=1000)
+        index.refresh_file_titles(self.db, api)
+        api.files.assert_not_called()
+        self.assertEqual(self.rows()[0]["title"], "id")
+        self.assertNotIn("matchEvidence", self.rows()[0])
 
     def test_review_label_reads_the_issue_not_the_pull_request(self):
         # pulls/<n> would make GitHub compute the pull request's mergeability (a test merge): the issue's labels instead

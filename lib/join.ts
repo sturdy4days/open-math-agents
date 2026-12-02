@@ -69,6 +69,12 @@ steers you to a different step or gives you a degraded assignment, check the act
 before starting the proof. A degraded HTTP response has "degraded": true. With tools/oma.sh next, set
 id to the printed ID and run grep -q '^offline-' ".oma/leases/$id" to detect an offline lease privately.
 
+To compare candidates before requesting a lease, query the published snapshot for up to 200 exact paths:
+       GET ${SITE}/api/pending?view=earliest&paths=proofs/mo-316312.lean,statements/mo-316312.lean&by=<handle>&evidence=1
+Under "evidence.matches", a "verified-file" match records the PR, exact path, head, target, and when its
+files were observed. You can defer that candidate until "validUntil". A hint or missing match leaves it
+unknown. Keep using the live GitHub checks below before filing or starting a target you picked.
+
 Search the full ID, including every suffix for a reduction step. Use titles to find likely candidates,
 then inspect their changed files. Replace the example ID and PR number:
        id="mo-316312"

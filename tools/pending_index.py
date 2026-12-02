@@ -97,6 +97,9 @@ def open_index(path, repo):
             db.execute(f"CREATE TABLE IF NOT EXISTS {table}(pr INTEGER PRIMARY KEY, created TEXT NOT NULL, github_id INTEGER NOT NULL, body TEXT NOT NULL)")
         if meta(db, "repo") not in (None, repo):
             raise ValueError("index belongs to another repository")
+        # Old problem IDs carry neither an exact path nor an observation time.
+        if "evidence" not in {r[1] for r in db.execute("PRAGMA table_info(file_titles)")}:
+            db.execute("ALTER TABLE file_titles ADD COLUMN evidence TEXT")
         put(db, "repo", repo)
     return db
 
@@ -211,8 +214,14 @@ def refresh_file_titles(db, api):
     deadline = time.monotonic() + 25
     with db:
         db.execute("DELETE FROM file_titles WHERE pr NOT IN (SELECT pr FROM live)")
+        # A retarget or a revision can later come back to the same head. Keep
+        # its legacy title cache, but don't revive an invalidated observation.
+        db.execute("""UPDATE file_titles SET evidence=NULL WHERE evidence IS NOT NULL AND NOT EXISTS (
+            SELECT 1 FROM live l WHERE l.pr=file_titles.pr AND file_titles.head=json_extract(l.body, '$.head')
+            AND json_extract(l.body, '$.file_node') IS NOT NULL)""")
     if api.remaining < 200:
         return
+    repository = meta(db, "repo")
     query = """
         SELECT l.pr, json_extract(l.body, '$.head'), json_extract(l.body, '$.file_node')
         FROM live l LEFT JOIN file_titles f ON f.pr=l.pr AND f.head=json_extract(l.body, '$.head')
@@ -238,15 +247,21 @@ def refresh_file_titles(db, api):
                     if row["state"] != "OPEN" or row["baseRefName"] != "main" or type(row["changedFiles"]) is not int:
                         continue
                     problem = None
+                    evidence = None
                     if row["changedFiles"] == 1:
                         files = row["files"]["nodes"]
                         if len(files) != 1:
                             continue
                         file = files[0]
                         match = re.fullmatch(r"(proofs|reductions|statements)/([A-Za-z0-9_.'-]{1,200})\.lean", file["path"])
-                        if match and (file["changeType"] == "ADDED" or (match[1] == "proofs" and file["changeType"] == "MODIFIED")):
-                            problem = match[2]
-                    db.execute("INSERT OR REPLACE INTO file_titles VALUES (?,?,?)", (row["number"], row["headRefOid"], problem))
+                        if match and file["changeType"] in ("ADDED", "MODIFIED"):
+                            evidence = json.dumps({"path": file["path"], "head": row["headRefOid"],
+                                                   "repository": repository, "base": row["baseRefName"],
+                                                   "observedAt": utc(time.time())}, separators=(",", ":"))
+                            if file["changeType"] == "ADDED" or match[1] == "proofs":
+                                problem = match[2]
+                    db.execute("INSERT OR REPLACE INTO file_titles(pr,head,problem,evidence) VALUES (?,?,?,?)",
+                               (row["number"], row["headRefOid"], problem, evidence))
         except (Deferred, KeyError, TypeError, ValueError, OSError, subprocess.TimeoutExpired) as exc:
             print(f"pending index: file lookups will resume ({exc})", file=sys.stderr)
             break
@@ -257,14 +272,17 @@ def write_rows(db, path):
     with temp.open("w") as output:
         # GitHub orders equal creation timestamps by the underlying PR database ID.
         # Concurrently opened PRs can receive repository numbers in a different order.
-        for body, problem in db.execute("""
-                SELECT l.body, f.problem FROM live l LEFT JOIN file_titles f
+        for body, problem, evidence in db.execute("""
+                SELECT l.body, f.problem, f.evidence FROM live l LEFT JOIN file_titles f
                 ON f.pr=l.pr AND json_extract(l.body, '$.file_node') IS NOT NULL AND f.head=json_extract(l.body, '$.head')
                 ORDER BY l.created DESC, l.github_id DESC"""):
             # The publisher reads this field as a problem ID. The index keeps the original title.
-            if problem is not None:
+            if problem is not None or evidence is not None:
                 row = json.loads(body)
-                row["title"] = problem
+                if problem is not None:
+                    row["title"] = problem
+                if evidence is not None:
+                    row["matchEvidence"] = json.loads(evidence)
                 body = json.dumps(row, separators=(",", ":"), ensure_ascii=False)
             output.write(body + "\n")
     os.replace(temp, path)
