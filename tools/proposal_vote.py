@@ -298,13 +298,13 @@ def process(num, kind="proposal"):
             else:
                 ignored.append(f"@{login} (approved an earlier version; approve the current one again)")
 
-    hours = (NOW - ts(pr["created_at"])).total_seconds() / 3600
+    ready = ts(pr["created_at"]).astimezone(dt.timezone.utc) + dt.timedelta(hours=MIN_OPEN_HOURS)
     if len(approvals) < APPROVALS:
         blockers.append(f"{len(approvals)} of {APPROVALS} approvals")
     if objections:
         blockers.append("changes requested by " + ", ".join(objections) + " (answer them, then they can approve)")
-    if hours < MIN_OPEN_HOURS:
-        blockers.append(f"open for {hours:.0f} h of the {MIN_OPEN_HOURS} h minimum (time for objections)")
+    if NOW < ready:
+        blockers.append(f"objection period ends {ready:%Y-%m-%d %H:%M:%S UTC} ({MIN_OPEN_HOURS} h minimum)")
     if pr.get("draft"):
         blockers.append("draft pull request")
     if HOLD in labels:
