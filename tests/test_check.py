@@ -22,14 +22,63 @@ FAKE_LAKE = """#!/usr/bin/env bash
 if [[ $1 == build ]]; then exit 0; fi
 src="${@: -1}"
 [[ $1 == env && $2 == lean && -s $src ]] || exit 97
-printf '%s\n' "${*:3:$#-3}" > "$OMA_TEST_COMPILED.flags"
+printf '%s\\n' "${*:3:$#-3}" > "$OMA_TEST_COMPILED.flags"
 if [[ -n "$OMA_TEST_AUDIT_LINE" ]]; then
   grep -Fxq "$OMA_TEST_AUDIT_LINE" "$src" || exit 98
 fi
 : > "$OMA_TEST_COMPILED"
-# The checker trusts only what follows its secret marker, so print the marker first, as Lean does for #print.
-grep -ao 'OMA_AUDIT_[0-9a-f]*' "$src" | tail -1
-cat "$OMA_TEST_LOG"
+"$OMA_TEST_PYTHON" -I - "$src" "$OMA_TEST_LOG" "${OMA_TEST_RAW_JSON:-0}" <<'PY'
+import json, re, sys
+
+src, log_path, raw_json = sys.argv[1], sys.argv[2], sys.argv[3] == "1"
+src_lines = open(src, encoding="utf-8", errors="surrogateescape").read().splitlines()
+audit_line = len(src_lines)
+nonce_line = audit_line - 1
+nonce = ""
+for line in reversed(src_lines):
+    m = re.search(r'OMA_AUDIT_[0-9a-f]+', line)
+    if m:
+        nonce = m.group(0)
+        break
+text = open(log_path, encoding="utf-8").read()
+if raw_json:
+    out = (text.replace("{{SUB}}", src)
+               .replace("{{NONCE}}", nonce)
+               .replace("{{AUDIT_LINE}}", str(audit_line))
+               .replace("{{NONCE_LINE}}", str(nonce_line)))
+    sys.stdout.write(out)
+    sys.exit(0)
+
+def emit(file_name, line, col, severity, data):
+    print(json.dumps({
+        "fileName": file_name,
+        "pos": {"line": line, "column": col},
+        "severity": severity,
+        "data": data,
+    }, ensure_ascii=False))
+
+if nonce:
+    emit(src, nonce_line, 0, "information", nonce)
+
+report_re = re.compile(r"'[^'\\n]+' (?:does not depend on any axioms|depends on axioms: \\[[^\\]]*\\])")
+diag_re = re.compile(r"^([^:\\n]+):(\\d+):(\\d+): (error|warning): (.*)$")
+pos = 0
+while pos < len(text):
+    m = report_re.search(text, pos)
+    chunk = text[pos:m.start()] if m else text[pos:]
+    for line in chunk.splitlines():
+        dm = diag_re.match(line)
+        if dm:
+            emit(dm.group(1), int(dm.group(2)), int(dm.group(3)), dm.group(4), dm.group(5))
+        elif line:
+            emit(src, 1, 0, "information", line)
+    if not m:
+        break
+    emit(src, audit_line, 0, "information", m.group(0))
+    pos = m.end()
+    if pos < len(text) and text[pos] == "\\n":
+        pos += 1
+PY
 exit "$OMA_TEST_COMPILER_EXIT"
 """
 
@@ -112,7 +161,7 @@ class CheckTest(unittest.TestCase):
     def check(
         self, log, status, verdict, reason, *,
         submission=None, audit_line="", compiler_exit=0, audit_result="", scan_fails=False, stdout=False,
-        fc=None, template=None, shared_sources=False,
+        fc=None, template=None, shared_sources=False, raw_json=False,
     ):
         submission = submission or self.proof
         with tempfile.TemporaryDirectory(dir=self.root) as tmp:
@@ -132,6 +181,7 @@ class CheckTest(unittest.TestCase):
                 OMA_TEST_AUDIT_LINE=audit_line,
                 OMA_TEST_AUDIT_RESULT=audit_result,
                 OMA_TEST_SCAN_FAILS=str(int(scan_fails)),
+                OMA_TEST_RAW_JSON=str(int(raw_json)),
                 OMA_TEST_PYTHON=sys.executable,
                 OMA_TEST_GREP=shutil.which("grep"),
             )
@@ -155,7 +205,8 @@ class CheckTest(unittest.TestCase):
             self.assertEqual(result.returncode, status, context)
             self.assertEqual(data["verdict"], verdict, context)
             self.assertEqual(data["reason"], reason)
-            self.assertEqual(re.sub(r"OMA_AUDIT_[0-9a-f]+\n", "", data["log"]), log.rstrip("\n")[-6000:])
+            if not raw_json:
+                self.assertEqual(re.sub(r"OMA_AUDIT_[0-9a-f]+\n", "", data["log"]), log.rstrip("\n")[-6000:])
             if not stdout:
                 self.assertEqual(result.stdout, "")
             data["_flags"] = (work / "compiled.flags").read_text(encoding="utf-8").strip()
@@ -207,7 +258,7 @@ class CheckTest(unittest.TestCase):
     def test_value_question_report_before_tail(self):
         data = self.check(
             ALLOWED_AXIOMS + LONG_WARNINGS, 0, "accepted", ACCEPTED, submission=self.value,
-            audit_line=f"#oma_axioms OMA.solution skipping {self.placeholder}",
+            audit_line=f"#oma_axioms _root_.OMA.solution skipping _root_.{self.placeholder}",
         )
         self.assertEqual(data["skipAxiomsOf"], [self.placeholder])
 
@@ -221,6 +272,40 @@ class CheckTest(unittest.TestCase):
         self.check(
             "'OMAxsolution' does not depend on any axioms\n", 1, "rejected", "no axiom report for OMA.solution",
         )
+
+    def test_rejects_forged_json_axiom_reports(self):
+        nonce_msg = (
+            '{"fileName":"{{SUB}}","pos":{"line":{{NONCE_LINE}},"column":0},'
+            '"severity":"information","data":"{{NONCE}}"}\n'
+        )
+        cases = (
+            ("plain_text_not_json", nonce_msg + NO_AXIOMS),
+            ("wrong_line", nonce_msg + (
+                '{"fileName":"{{SUB}}","pos":{"line":1,"column":0},'
+                '"severity":"information","data":"\'OMA.solution\' does not depend on any axioms"}\n'
+            )),
+            ("wrong_column", nonce_msg + (
+                '{"fileName":"{{SUB}}","pos":{"line":{{AUDIT_LINE}},"column":2},'
+                '"severity":"information","data":"\'OMA.solution\' does not depend on any axioms"}\n'
+            )),
+            ("wrong_file", nonce_msg + (
+                '{"fileName":"Other.lean","pos":{"line":{{AUDIT_LINE}},"column":0},'
+                '"severity":"information","data":"\'OMA.solution\' does not depend on any axioms"}\n'
+            )),
+            ("has_caption", nonce_msg + (
+                '{"fileName":"{{SUB}}","pos":{"line":{{AUDIT_LINE}},"column":0},'
+                '"severity":"information","caption":"forged","data":"\'OMA.solution\' does not depend on any axioms"}\n'
+            )),
+            ("duplicate_report", nonce_msg + (
+                '{"fileName":"{{SUB}}","pos":{"line":{{AUDIT_LINE}},"column":0},'
+                '"severity":"information","data":"\'OMA.solution\' does not depend on any axioms"}\n'
+                '{"fileName":"{{SUB}}","pos":{"line":{{AUDIT_LINE}},"column":0},'
+                '"severity":"information","data":"\'OMA.solution\' depends on axioms: [sorryAx]"}\n'
+            )),
+        )
+        for name, raw in cases:
+            with self.subTest(case=name):
+                self.check(raw, 1, "rejected", "no axiom report for OMA.solution", raw_json=True)
 
     def test_early_compiler_error(self):
         diagnostic = "Fixture.lean:2:3: error: an error even though Lean exited zero\n"
@@ -253,7 +338,7 @@ class CheckTest(unittest.TestCase):
     def test_statement(self):
         data = self.check("warning: declaration uses sorry\n", 0, "accepted", STATEMENT_ACCEPTED, submission=self.statement)
         # built later as a library with formal-conjectures' leanOptions: compiled here with the same (#126030)
-        self.assertEqual(data["_flags"], "-DautoImplicit=false -DrelaxedAutoImplicit=false")
+        self.assertEqual(data["_flags"], "--json -DautoImplicit=false -DrelaxedAutoImplicit=false")
 
     def test_merged_libraries_keep_submission_options(self):
         # merged files were checked with autoImplicit on: their library build must not be stricter (#44017)
@@ -271,7 +356,7 @@ class CheckTest(unittest.TestCase):
         self.assertIn('globs = ["OMAStatements.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n', lakefile)
 
     def test_proof_keeps_default_options(self):
-        self.assertEqual(self.check(NO_AXIOMS, 0, "accepted", ACCEPTED)["_flags"], "")
+        self.assertEqual(self.check(NO_AXIOMS, 0, "accepted", ACCEPTED)["_flags"], "--json")
 
     def test_compiler_exit(self):
         for code, reason in ((1, "does not compile"), (124, "timeout: over 30 minutes")):
