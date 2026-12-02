@@ -80,12 +80,21 @@ fi
 : > merged_source; blob=""
 file=$(jq -r 'if length == 1 and .[0].status == "added" then .[0].filename else "" end' <<< "$files" 2>/dev/null) || file=""
 if [[ $file =~ ^(proofs|reductions)/[A-Za-z0-9_.\'-]+\.lean$ && -n $merge_sha ]]; then
-  git=(timeout 20 git -C "$(dirname "$0")/..")
-  for rev in "$merge_sha" "$head_sha"; do
-    [ -n "$rev" ] && blob=$("${git[@]}" rev-parse -q --verify "$rev:$file" 2>/dev/null) \
-      && "${git[@]}" cat-file blob "$blob" > merged_source 2>/dev/null && break
-    blob=""
-  done
+  if [[ -n ${CREDIT_SOURCE_FILE:-} && -r ${CREDIT_SOURCE_FILE} && ${CREDIT_SOURCE_BLOB:-} =~ ^[0-9a-f]{40}$ ]]; then
+    if cp "$CREDIT_SOURCE_FILE" merged_source 2>/dev/null && [[ $(git hash-object merged_source) == "$CREDIT_SOURCE_BLOB" ]]; then
+      blob="$CREDIT_SOURCE_BLOB"
+    else
+      : > merged_source
+    fi
+  fi
+  if [ -z "$blob" ]; then
+    git=(timeout 20 git -C "$(dirname "$0")/..")
+    for rev in "$merge_sha" "$head_sha"; do
+      [ -n "$rev" ] && blob=$("${git[@]}" rev-parse -q --verify "$rev:$file" 2>/dev/null) \
+        && "${git[@]}" cat-file blob "$blob" > merged_source 2>/dev/null && break
+      blob=""
+    done
+  fi
   if [ -z "$blob" ] && merge_commit; then
     blob=$(jq -r --arg f "$file" '[(.files // [])[] | select(.filename == $f and .status == "added")][0].sha // ""' <<< "$commit" 2>/dev/null) || blob=""
     jq -j --arg f "$file" '[(.files // [])[] | select(.filename == $f and .status == "added")][0].patch // ""
@@ -100,10 +109,12 @@ fi
 # way of the credit itself.
 if [ -n "${LEDGER_FILE:-}" ]; then
   { printf '%s' "$pr" > ledger_pr.json && printf '%s' "$files" > ledger_files.json \
-    && timeout 40 python3 -I "$(dirname "$0")/ledger_entry.py" ledger_pr.json ledger_files.json; } >/dev/null 2>&1 || true
+    && CREDIT_SOURCE_FILE="${blob:+$PWD/merged_source}" timeout 40 python3 -I "$(dirname "$0")/ledger_entry.py" ledger_pr.json ledger_files.json; } >/dev/null 2>&1 || true
 fi
 oidc=""
-if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+if [[ -n ${CREDIT_OIDC:-} && -n ${CREDIT_OIDC//[[:space:]]/} ]]; then
+  oidc="$CREDIT_OIDC"
+elif [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
   oidc=$(curl -sS -m 30 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=lefttosolve.com" | jq -r '.value // ""')
 fi
 jq -n --argjson pr "$pr" --argjson files "$files" --arg oidc "$oidc" --rawfile source merged_source --arg blob "$blob" '{

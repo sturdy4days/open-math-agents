@@ -1,4 +1,5 @@
 """Checkpoint and retry merger credits, including exact grouped merge receipts."""
+import hashlib
 import json
 import os
 import re
@@ -6,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import urllib.request
 
 # Failed tries carried over a hand-over: "COUNT RECORD" lines, written by `snapshot TRIES_OUT` into the merger-state
 # checkpoint and restored next to the inbox by state_load (tools/merger_loop.sh). Without them every new runner
@@ -14,6 +16,9 @@ import time
 # never retried at all (12,600 records on 1 Dec, nothing above #55,000 ever reached).
 TRIES = "credit_tries.txt"
 ERROR_RE = re.compile(rb'"error":"([a-z_]{1,40})"')
+OIDC_REFRESH_SECONDS = 180
+MAX_SOURCE_BYTES = 512_000
+SOURCE_PATH_RE = re.compile(r"^(?:proofs|reductions)/[A-Za-z0-9_.'-]+\.lean$")
 
 
 def records(path):
@@ -151,6 +156,84 @@ def batch_inputs(numbers, *, exact=None):
         return {}
 
 
+def mint_oidc_token():
+    """Mint one GitHub Actions OIDC token for the site so a retry pass does not mint one per PR."""
+    url = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL") or ""
+    token = os.environ.get("ACTIONS_ID_TOKEN_REQUEST_TOKEN") or ""
+    if not url or not token:
+        return None
+    try:
+        req = urllib.request.Request(
+            f"{url}&audience=lefttosolve.com",
+            headers={"Authorization": f"bearer {token}"},
+        )
+        with urllib.request.urlopen(req, timeout=30) as response:
+            value = json.loads(response.read().decode("utf-8")).get("value")
+            if isinstance(value, str) and value.strip():
+                return value.strip()
+    except (OSError, ValueError, TypeError, AttributeError):
+        pass
+    return None
+
+
+def git_blob_oid(raw):
+    return hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
+
+
+def batch_sources(inputs):
+    """Fetch merged file blobs for added proofs/reductions in one GraphQL call per chunk."""
+    repo = os.environ.get("REPO", "")
+    if not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo) or not inputs:
+        return {}
+    wanted = []
+    for number, (pr, files) in inputs.items():
+        sha = (pr or {}).get("merge_commit_sha") or ""
+        if not re.fullmatch(r"[0-9a-f]{40}", sha) or not isinstance(files, list) or len(files) != 1:
+            continue
+        item = files[0] or {}
+        path, status = item.get("filename") or "", item.get("status") or ""
+        if status == "added" and SOURCE_PATH_RE.fullmatch(path):
+            wanted.append((number, f"{sha}:{path}"))
+    if not wanted:
+        return {}
+    owner, name = repo.split("/")
+    var_defs = "".join(f",$e{i}:String!" for i in range(len(wanted)))
+    aliases = " ".join(
+        f"s{i}:object(expression:$e{i}){{... on Blob{{oid isBinary isTruncated byteSize text}}}}"
+        for i in range(len(wanted))
+    )
+    query = (f"query($owner:String!,$name:String!{var_defs}){{ rateLimit{{remaining}} "
+             f"repository(owner:$owner,name:$name){{ nameWithOwner {aliases} }}}}")
+    variables = {"owner": owner, "name": name, **{f"e{i}": expr for i, (_, expr) in enumerate(wanted)}}
+    payload = {"query": query, "variables": variables}
+    try:
+        output = subprocess.run(["bash", "-c", "gh api graphql --input -"], input=json.dumps(payload),
+                                capture_output=True, text=True, timeout=20, check=True)
+        response = json.loads(output.stdout)
+        data = response["data"]
+        result = data["repository"]
+        if response.get("errors") or result["nameWithOwner"] != repo or data["rateLimit"]["remaining"] < 1000:
+            return {}
+        blobs = {}
+        for i, (number, _) in enumerate(wanted):
+            blob = result.get(f"s{i}")
+            if not isinstance(blob, dict):
+                continue
+            oid = blob.get("oid") or ""
+            text = blob.get("text")
+            size = blob.get("byteSize")
+            if (not re.fullmatch(r"[0-9a-f]{40}", oid) or blob.get("isBinary") is not False
+                    or blob.get("isTruncated") is not False or not isinstance(size, int)
+                    or not 0 <= size <= MAX_SOURCE_BYTES or not isinstance(text, str)):
+                continue
+            raw = text.encode("utf-8")
+            if len(raw) == size and git_blob_oid(raw) == oid:
+                blobs[number] = (oid, raw)
+        return blobs
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.SubprocessError):
+        return {}
+
+
 def credit_acknowledged(result):
     try:
         return result.returncode == 0 and json.loads(result.stdout).get("ok") is True
@@ -200,7 +283,11 @@ def outcome(result, confirmed, exact):
 def attempt(root, work, limit, exact, numbers, outcomes):
     confirmations = 0
     attempts = 0
-    env = {**os.environ, "CREDIT_RETRY_FILE": os.devnull}
+    env = {k: v for k, v in os.environ.items() if k not in ("CREDIT_SOURCE_FILE", "CREDIT_SOURCE_BLOB")}
+    env["CREDIT_RETRY_FILE"] = os.devnull
+    oidc_token = None
+    oidc_at = 0.0
+    oidc_attempted = False
     with (root / "credit_attempts.log").open("ab", buffering=0) as journal:
         for offset in range(0, len(numbers), 10):
             chunk = numbers[offset:offset + 10]
@@ -208,10 +295,17 @@ def attempt(root, work, limit, exact, numbers, outcomes):
             if offset >= 30 and (offset >= active_limit or confirmations < 24):
                 break
             inputs = batch_inputs([number for number in chunk if number not in exact]) if active_limit else {}
+            sources = batch_sources(inputs) if inputs else {}
             for number in chunk:
                 extra = attempts >= 30
                 if extra and (number not in inputs or batch_limit(root) <= attempts):
                     return attempts
+                if os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL") and (
+                        not oidc_attempted
+                        or (oidc_token is not None and time.monotonic() - oidc_at >= OIDC_REFRESH_SECONDS)):
+                    oidc_token = mint_oidc_token()
+                    oidc_at = time.monotonic()
+                    oidc_attempted = True
                 call_env = env
                 record = number
                 if number in exact:
@@ -224,6 +318,14 @@ def attempt(root, work, limit, exact, numbers, outcomes):
                     (work / "retry-files.json").write_text(json.dumps(files))
                     call_env = {**env, "MERGE_SHA": pr["merge_commit_sha"], "CREDIT_PR": str(work / "retry-pr.json"),
                                 "CREDIT_FILES": str(work / "retry-files.json")}
+                    if number in sources:
+                        blob_oid, raw_bytes = sources[number]
+                        source_path = work / "retry-source.lean"
+                        source_path.write_bytes(raw_bytes)
+                        call_env["CREDIT_SOURCE_FILE"] = str(source_path)
+                        call_env["CREDIT_SOURCE_BLOB"] = blob_oid
+                if oidc_token:
+                    call_env = {**call_env, "CREDIT_OIDC": oidc_token}
                 started = time.monotonic()
                 journal.write(b"try " + record + b"\n")
                 result = subprocess.run(["bash", root / "base/tools/credit.sh", number], cwd=work,
@@ -231,6 +333,9 @@ def attempt(root, work, limit, exact, numbers, outcomes):
                 attempts += 1
                 confirmed = credit_acknowledged(result)
                 kind = outcome(result, confirmed, number in exact)
+                if kind == "unauthorized" and oidc_token is not None:
+                    oidc_token = None
+                    oidc_attempted = False
                 outcomes[kind] = outcomes.get(kind, 0) + 1
                 if confirmed or (number not in exact and result.returncode == 0):
                     journal.write(b"done " + record + b"\n")

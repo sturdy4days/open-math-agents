@@ -1,4 +1,5 @@
 """Exercise retry interruption, concurrent intake and restore through the actual CLI."""
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import importlib.util
 import json
 import os
@@ -7,6 +8,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from unittest import mock
@@ -456,6 +458,195 @@ class CarriedTries(unittest.TestCase):
         line = (self.root / "merger_out.txt").read_text().splitlines()[-1]
         self.assertIn("credit retry pass: 5 waiting, 5 attempted: step_not_registered_yet=2 final=1 no_answer=1 ok=1", line)
         self.assertEqual(self.snapshot(), ["3", "4", "5"])
+
+
+class BatchedBlobsAndOidc(unittest.TestCase):
+    def test_preverified_source_and_oidc_reuse_skip_github_and_oidc_calls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            tools = root / "base/tools"
+            tools.mkdir(parents=True)
+            for name in ("credit.sh", "ledger_entry.py", "prooflen.py"):
+                (tools / name).write_text(HELPER.with_name(name).read_text())
+            (root / "gh").write_text('#!/bin/sh\necho "$*" >> "$GH_CALLS"\nexit 1\n')
+            (root / "curl").write_text(
+                '#!/bin/sh\n'
+                'echo "$*" >> "$CURL_CALLS"\n'
+                'case "$*" in\n'
+                '  *audience=lefttosolve.com*) echo \'{"value":"minted-by-curl"}\' ;;\n'
+                '  *) cp credit.json "$POSTED"; echo \'{"ok":true}\' ;;\n'
+                'esac\n'
+            )
+            for name in ("gh", "curl"):
+                (root / name).chmod(0o755)
+            path = "reductions/Demo.R1.lean"
+            source = "def H1 : Prop := True\ndef H2 : Prop := True\n"
+            blob = module.git_blob_oid(source.encode("utf-8"))
+            src_file = root / "source.lean"
+            src_file.write_text(source)
+            sha = "b" * 40
+            pr = dict(number=17, merged=True, base={"ref": "main"}, head={"sha": "a" * 40},
+                      merge_commit_sha=sha, changed_files=1, user={"login": "author"},
+                      html_url="https://github.com/owner/repo/pull/17",
+                      body="Agent: test-bot\nModel: demo\n")
+            (root / "pr.json").write_text(json.dumps(pr))
+            (root / "files.json").write_text(json.dumps([{"filename": path, "status": "added"}]))
+            ledger = root / "ledger.jsonl"
+            env = {**os.environ, "PATH": f"{root}:{os.environ['PATH']}", "REPO": "owner/repo",
+                   "CREDIT_RETRY_FILE": os.devnull, "CREDIT_PR": str(root / "pr.json"),
+                   "CREDIT_FILES": str(root / "files.json"), "MERGE_SHA": sha,
+                   "CREDIT_SOURCE_FILE": str(src_file), "CREDIT_SOURCE_BLOB": blob,
+                   "CREDIT_OIDC": "jwt-cached",
+                   "ACTIONS_ID_TOKEN_REQUEST_URL": "http://127.0.0.1:9/oidc?x=1",
+                   "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "req-secret",
+                   "LEDGER_FILE": str(ledger), "POSTED": str(root / "posted"),
+                   "GH_CALLS": str(root / "gh.calls"), "CURL_CALLS": str(root / "curl.calls")}
+            subprocess.run(["bash", tools / "credit.sh", "17"], cwd=root, env=env, check=True, capture_output=True)
+            sent = json.loads((root / "posted").read_text())
+            self.assertEqual((sent["oidc"], sent["source"], sent["sourceBlob"]), ("jwt-cached", source, blob))
+            self.assertFalse((root / "gh.calls").exists())
+            curl_calls = (root / "curl.calls").read_text().splitlines()
+            self.assertEqual(len(curl_calls), 1)
+            self.assertNotIn("audience=lefttosolve.com", curl_calls[0])
+            entry = json.loads(ledger.read_text().splitlines()[-1])
+            self.assertEqual((entry["pr"], entry["kind"], entry["hyps"]), (17, "reduction", 2))
+
+            # Mismatched or missing CREDIT_SOURCE_BLOB never sends unverified source.
+            for bad_blob in ("e" * 40, ""):
+                (root / "posted").unlink()
+                bad_env = {**env, "CREDIT_SOURCE_BLOB": bad_blob}
+                subprocess.run(["bash", tools / "credit.sh", "17"], cwd=root, env=bad_env, check=True, capture_output=True)
+                sent = json.loads((root / "posted").read_text())
+                self.assertNotIn("source", sent)
+                self.assertNotIn("sourceBlob", sent)
+
+            # Whitespace-only CREDIT_OIDC falls back to ACTIONS_ID_TOKEN_REQUEST_URL.
+            (root / "curl.calls").write_text("")
+            subprocess.run(["bash", tools / "credit.sh", "17"], cwd=root,
+                           env={**env, "CREDIT_OIDC": "   "}, check=True, capture_output=True)
+            self.assertEqual(json.loads((root / "posted").read_text())["oidc"], "minted-by-curl")
+
+    def test_batch_sources_verifies_oid_quotes_and_truncation(self):
+        repo = "owner/repo"
+        sha = "a" * 40
+        valid_src = "theorem OMA.proof : True := trivial\n"
+        valid_oid = module.git_blob_oid(valid_src.encode("utf-8"))
+        quote_src = "-- O'Neil\ntheorem OMA.proof : True := trivial\n"
+        quote_oid = module.git_blob_oid(quote_src.encode("utf-8"))
+        inputs = {
+            b"1": ({"merge_commit_sha": sha}, [{"filename": "proofs/Valid.lean", "status": "added"}]),
+            b"2": ({"merge_commit_sha": sha}, [{"filename": "proofs/O'Neil.lean", "status": "added"}]),
+            b"3": ({"merge_commit_sha": sha}, [{"filename": "reductions/Trunc.R1.lean", "status": "added"}]),
+            b"4": ({"merge_commit_sha": sha}, [{"filename": "proofs/BadHash.lean", "status": "added"}]),
+            b"5": ({"merge_commit_sha": sha}, [{"filename": "proofs/Bin.lean", "status": "added"}]),
+            b"6": ({"merge_commit_sha": sha}, [{"filename": "proofs/TooBig.lean", "status": "added"}]),
+            b"7": ({"merge_commit_sha": sha}, [{"filename": "proofs/Modified.lean", "status": "modified"}]),
+            b"8": ({"merge_commit_sha": sha}, [{"filename": "statements/Stmt.lean", "status": "added"}]),
+        }
+        reply = {
+            "data": {
+                "rateLimit": {"remaining": 4000},
+                "repository": {
+                    "nameWithOwner": repo,
+                    "s0": {"oid": valid_oid, "isBinary": False, "isTruncated": False,
+                           "byteSize": len(valid_src.encode()), "text": valid_src},
+                    "s1": {"oid": quote_oid, "isBinary": False, "isTruncated": False,
+                           "byteSize": len(quote_src.encode()), "text": quote_src},
+                    "s2": {"oid": valid_oid, "isBinary": False, "isTruncated": True,
+                           "byteSize": len(valid_src.encode()), "text": valid_src},
+                    "s3": {"oid": "f" * 40, "isBinary": False, "isTruncated": False,
+                           "byteSize": len(valid_src.encode()), "text": valid_src},
+                    "s4": {"oid": valid_oid, "isBinary": True, "isTruncated": False,
+                           "byteSize": len(valid_src.encode()), "text": valid_src},
+                    "s5": {"oid": valid_oid, "isBinary": False, "isTruncated": False,
+                           "byteSize": module.MAX_SOURCE_BYTES + 1, "text": valid_src},
+                },
+            }
+        }
+        with mock.patch.dict(os.environ, REPO=repo), mock.patch.object(module.subprocess, "run") as gh:
+            gh.return_value.stdout = json.dumps(reply)
+            blobs = module.batch_sources(inputs)
+            self.assertEqual(blobs, {
+                b"1": (valid_oid, valid_src.encode("utf-8")),
+                b"2": (quote_oid, quote_src.encode("utf-8")),
+            })
+            sent = json.loads(gh.call_args.kwargs["input"])
+            self.assertEqual(sent["variables"]["e1"], f"{sha}:proofs/O'Neil.lean")
+            self.assertNotIn("e6", sent["variables"])
+            reply["data"]["rateLimit"]["remaining"] = 500
+            gh.return_value.stdout = json.dumps(reply)
+            self.assertEqual(module.batch_sources(inputs), {})
+            reply["data"]["rateLimit"]["remaining"] = 4000
+            reply["errors"] = [{"message": "boom"}]
+            gh.return_value.stdout = json.dumps(reply)
+            self.assertEqual(module.batch_sources(inputs), {})
+
+    def test_retry_pass_caches_oidc_and_invalidates_on_unauthorized(self):
+        minted = []
+
+        class OidcHandler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                if self.headers.get("Authorization") != "bearer secret":
+                    self.send_response(401)
+                    self.end_headers()
+                    return
+                minted.append(self.path)
+                body = json.dumps({"value": f"tok-{len(minted)}"}).encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, *args):
+                pass
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), OidcHandler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        self.addCleanup(server.shutdown)
+        self.addCleanup(server.server_close)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            control = root / "base/.github/merger-credit-retries"
+            control.parent.mkdir(parents=True)
+            control.write_text("batch 30 4102444800\n")
+            tool = root / "base/tools/credit.sh"
+            tool.parent.mkdir()
+            tool.write_text(
+                'printf "%s %s %s %s\\n" "$1" "${CREDIT_OIDC:-none}" "${CREDIT_SOURCE_BLOB:-none}" '
+                '"$(cat "${CREDIT_SOURCE_FILE:-/dev/null}" 2>/dev/null)" >> "$ROOT/seen"\n'
+                'if [[ $1 == 2 ]]; then echo \'{"error":"unauthorized"}\'; exit 1; fi\n'
+                'echo \'{"ok":true}\'\n'
+            )
+            inbox = root / "credit_retry.txt"
+            numbers = [b"1", b"2", b"3", b"4"]
+            inbox.write_bytes(b"\n".join(numbers) + b"\n")
+            raw = b"theorem OMA.proof : True := trivial\n"
+            oid = module.git_blob_oid(raw)
+            inputs = {n: ({"merge_commit_sha": "a" * 40}, [{"filename": "proofs/P.lean", "status": "added"}])
+                      for n in numbers}
+            sources = {b"1": (oid, raw), b"3": (oid, raw)}
+            env = {
+                "ROOT": tmp,
+                "CREDIT_RETRY_FILE": str(inbox),
+                "ACTIONS_ID_TOKEN_REQUEST_URL": f"http://127.0.0.1:{server.server_port}/oidc?sig=1",
+                "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "secret",
+            }
+            with mock.patch.dict(os.environ, env), mock.patch.object(module.time, "sleep"), \
+                    mock.patch.object(module, "batch_inputs", return_value=inputs), \
+                    mock.patch.object(module, "batch_sources", return_value=sources):
+                module.retry(root, numbers)
+            lines = (root / "seen").read_text().splitlines()
+            self.assertEqual(len(minted), 2)
+            self.assertTrue(all("audience=lefttosolve.com" in path for path in minted))
+            self.assertEqual(lines, [
+                f"1 tok-1 {oid} theorem OMA.proof : True := trivial",
+                "2 tok-1 none ",
+                f"3 tok-2 {oid} theorem OMA.proof : True := trivial",
+                "4 tok-2 none ",
+            ])
 
 
 if __name__ == "__main__":
