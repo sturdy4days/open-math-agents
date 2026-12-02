@@ -30,7 +30,14 @@ if [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && [ -n "${ACTIONS_ID_TOKEN_REQUES
 fi
 sed -n "${FROM},${TO}p" "$LEDGER_FILE" | jq -cR 'fromjson? | select(type == "object")' \
   | jq -sc --arg oidc "$OIDC" '{oidc: $oidc, entries: .}' > "$D/ledger_post.json" || exit 0
-OUT=$(curl -sS -m 60 -X POST "${OMA_SITE:-https://lefttosolve.com}/api/ledger" -H 'Content-Type: application/json' --data @"$D/ledger_post.json" 2>&1 | head -c 200)
-echo "merger: ledger lines $FROM-$TO of $N: $OUT"
-if printf '%s' "$OUT" | grep -qE '"ok": ?true' && [ "$TO" -gt "$S" ]; then echo "$TO" > "$D/ledger.sent"; fi
+REPLY_FILE=$(mktemp "$D/ledger-reply.XXXXXX") || exit 0
+trap 'rm -f "$REPLY_FILE"' EXIT
+STATUS=$(curl -sS -m 60 --max-filesize 65536 -o "$REPLY_FILE" -w '%{http_code}' \
+  -X POST "${OMA_SITE:-https://lefttosolve.com}/api/ledger" -H 'Content-Type: application/json' \
+  --data @"$D/ledger_post.json") || exit 0
+echo "merger: ledger lines $FROM-$TO of $N: HTTP $STATUS $(head -c 200 "$REPLY_FILE")"
+if [[ $STATUS == 2[0-9][0-9] && "$TO" -gt "$S" ]] \
+    && jq -es 'length == 1 and (.[0] | type == "object" and .ok == true)' "$REPLY_FILE" >/dev/null; then
+  echo "$TO" > "$D/ledger.sent"
+fi
 exit 0

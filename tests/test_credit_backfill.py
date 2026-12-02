@@ -52,6 +52,15 @@ class Ledger(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
+    def do_POST(self):
+        request = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        self.server.batches.append([entry["pr"] for entry in request["entries"]])
+        status, body, missing = self.server.reply
+        self.send_response(status)
+        self.send_header("Content-Length", str(len(body) + missing))
+        self.end_headers()
+        self.wfile.write(body)
+
 
 GH_STUB = r'''#!/usr/bin/env python3
 import json, os, re, sys
@@ -380,6 +389,38 @@ class Backfill(unittest.TestCase):
             change = module.read_change(store, head, merge)
             self.assertEqual(change[:2], (path, "added"))
         self.assertEqual(module.read_change(store, later[0], first[1]), "receipt_mismatch")
+
+    def test_ledger_post_checkpoints_only_after_a_complete_acknowledgment(self):
+        ledger = self.root / "ledger.jsonl"
+        ledger.write_text("".join(json.dumps({
+            "pr": n, "path": f"proofs/P{n}.lean", "handle": "prover", "merged_at": "2026-11-30T10:00:00Z",
+        }) + "\n" for n in range(1, 1002)))
+        sent = self.root / "ledger.sent"
+        env = {**self.env, "LEDGER_FILE": str(ledger), "ACTIONS_ID_TOKEN_REQUEST_URL": ""}
+        self.server.batches = []
+        cases = [
+            ("interrupted transfer", 200, b'{"ok":true}', 1, False),
+            ("server error", 503, b'{"ok":true}', 0, False),
+            ("redirect", 302, b'{"ok":true}', 0, False),
+            ("nested field", 200, b'{"detail":{"ok":true}}', 0, False),
+            ("multiple objects", 200, b'{} {"ok":true}', 0, False),
+            ("complete success", 200, b'{\n  "ok" : true, "accepted":1000, "rejected":0\n}', 0, True),
+        ]
+        for name, status, body, missing, acknowledged in cases:
+            with self.subTest(name=name):
+                sent.unlink(missing_ok=True)
+                self.server.reply = status, body, missing
+                subprocess.run(["bash", TOOLS / "ledger_post.sh", "once"], env=env, cwd=self.root,
+                               capture_output=True, check=True, timeout=10)
+                self.assertEqual(self.server.batches[-1], list(range(1, 1001)))
+                self.assertEqual(sent.read_text().strip() if sent.exists() else None,
+                                 "1000" if acknowledged else None)
+        # After acknowledgment, the next page contains the established 200-row overlap and the outstanding row.
+        self.server.reply = 200, b'{"ok":true,"accepted":201,"rejected":0}', 0
+        subprocess.run(["bash", TOOLS / "ledger_post.sh", "once"], env=env, cwd=self.root,
+                       capture_output=True, check=True, timeout=10)
+        self.assertEqual(self.server.batches[-1], list(range(801, 1002)))
+        self.assertEqual(sent.read_text().strip(), "1001")
 
     def test_real_credit_script_sends_the_merged_source(self):
         # The real credit.sh: no GitHub call, the source read from base/ at the merge, the ledger line written.
