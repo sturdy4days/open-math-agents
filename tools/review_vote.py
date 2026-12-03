@@ -135,12 +135,28 @@ def sections(body):
     return {k: "\n".join(v).strip() for k, v in out.items()}
 
 
-def clean(s, n):
+def clean(s, n, *, keep_angles=False):
     s = CTRL.sub("", s or "").replace("_No response_", "").strip()
     s = re.sub(r"```[\s\S]*?```", " [code] ", s)
-    s = re.sub(r"[<>]", "", s)  # plain text only, everywhere it is shown
+    if not keep_angles:
+        s = re.sub(r"[<>]", "", s)
     s = re.sub(r"\s+", " ", s)
     return s[:n].rstrip() + ("…" if len(s) > n else "")
+
+
+def evidence_links(text):
+    links = {}
+    for match in URL.finditer(text):
+        url = match.group()
+        before = text[max(0, match.start() - 2):match.start()]
+        after = text[match.end():match.end() + 1]
+        # Punctuation inside a Markdown link destination or an autolink belongs to the URL.
+        if not ((before == "](" and after == ")") or (before.endswith("<") and after == ">")):
+            url = url.rstrip(".,:;")
+        links[url] = None
+        if len(links) == 6:
+            break
+    return list(links)
 
 
 def get_file(path):
@@ -470,8 +486,8 @@ def process(issue, ids, reviewed):
         return "retry" if any("lookup failed" in x for x in ignored) else None
 
     issue_url = f"https://github.com/{REPO}/issues/{num}"
-    links = list(dict.fromkeys(URL.findall(evidence)))[:6]
-    reason = (f"Community review (issue {num}): " + clean(evidence, 1200))
+    links = evidence_links(evidence)
+    reason = (f"Community review (issue {num}): " + clean(evidence, 1200, keep_angles=True))
     entry = {"date": pv.NOW.date().isoformat(), "evidence": links + [issue_url], "reason": reason,
              "reporter": reporter, "confirmed_by": confirms, "issue": num}
     has_proof = check or exists_on_main(f"proofs/{pid}.lean")
