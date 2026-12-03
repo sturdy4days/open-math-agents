@@ -102,6 +102,9 @@ def open_index(path, repo):
             db.execute(f"CREATE TABLE IF NOT EXISTS {table}(pr INTEGER PRIMARY KEY, created TEXT NOT NULL, github_id INTEGER NOT NULL, body TEXT NOT NULL)")
         if meta(db, "repo") not in (None, repo):
             raise ValueError("index belongs to another repository")
+        # Old problem IDs carry neither an exact path nor an observation time.
+        if "evidence" not in {r[1] for r in db.execute("PRAGMA table_info(file_titles)")}:
+            db.execute("ALTER TABLE file_titles ADD COLUMN evidence TEXT")
         put(db, "repo", repo)
     return db
 
@@ -217,8 +220,14 @@ def refresh_file_titles(db, api):
     with db:
         db.execute("DELETE FROM file_titles WHERE pr NOT IN (SELECT pr FROM live)")
         db.execute("DELETE FROM file_lists WHERE pr NOT IN (SELECT pr FROM live)")
+        # A retarget or a revision can later come back to the same head. Keep
+        # its legacy title cache, but don't revive an invalidated observation.
+        db.execute("""UPDATE file_titles SET evidence=NULL WHERE evidence IS NOT NULL AND NOT EXISTS (
+            SELECT 1 FROM live l WHERE l.pr=file_titles.pr AND file_titles.head=json_extract(l.body, '$.head')
+            AND json_extract(l.body, '$.file_node') IS NOT NULL)""")
     if api.remaining < 200:
         return
+    repository = meta(db, "repo")
     query = """
         SELECT l.pr, json_extract(l.body, '$.head'), json_extract(l.body, '$.file_node')
         FROM live l LEFT JOIN file_titles f ON f.pr=l.pr AND f.head=json_extract(l.body, '$.head')
@@ -243,22 +252,30 @@ def refresh_file_titles(db, api):
                         continue
                     if row["state"] != "OPEN" or row["baseRefName"] != "main" or type(row["changedFiles"]) is not int:
                         continue
-                    # The first 100 files only: tools/oma.sh sends at most 100 per batch (BATCH_SEND_LIMIT, up to 200
-                    # with prerequisites). Files beyond stay unlisted, as every file of a batch was before; more pages
-                    # would add slow file reads (GitHub computes the diff) for a few pull requests.
+                    # Use the first page for batch hints. Only a single-file observation attests to a unique path.
                     files = row["files"]["nodes"]
                     if row["changedFiles"] == 1 and len(files) != 1:
                         continue
+                    problem = None
+                    evidence = None
                     submitted = []
                     for file in files:
                         match = re.fullmatch(r"(proofs|reductions|statements)/([A-Za-z0-9_.'-]{1,200})\.lean", file["path"])
-                        if match and (file["changeType"] == "ADDED" or (match[1] == "proofs" and file["changeType"] == "MODIFIED")):
-                            submitted.append((match[2], file["path"]))
-                    problem = submitted[0][0] if row["changedFiles"] == 1 and submitted else None
-                    db.execute("INSERT OR REPLACE INTO file_titles VALUES (?,?,?)", (row["number"], row["headRefOid"], problem))
+                        if not match or file["changeType"] not in ("ADDED", "MODIFIED"):
+                            continue
+                        if row["changedFiles"] == 1:
+                            evidence = json.dumps({"path": file["path"], "head": row["headRefOid"],
+                                                   "repository": repository, "base": row["baseRefName"],
+                                                   "observedAt": utc(time.time())}, separators=(",", ":"))
+                        if file["changeType"] == "ADDED" or match[1] == "proofs":
+                            submitted.append(file["path"])
+                            if row["changedFiles"] == 1:
+                                problem = match[2]
+                    db.execute("INSERT OR REPLACE INTO file_titles(pr,head,problem,evidence) VALUES (?,?,?,?)",
+                               (row["number"], row["headRefOid"], problem, evidence))
                     if row["changedFiles"] > 1:
                         db.execute("INSERT OR REPLACE INTO file_lists VALUES (?,?,?)",
-                                   (row["number"], row["headRefOid"], json.dumps([path for _, path in submitted])))
+                                   (row["number"], row["headRefOid"], json.dumps(submitted)))
         except (Deferred, KeyError, TypeError, ValueError, OSError, subprocess.TimeoutExpired) as exc:
             print(f"pending index: file lookups will resume ({exc})", file=sys.stderr)
             break
@@ -272,27 +289,24 @@ def write_rows(db, path):
     with temp.open("w") as output:
         # GitHub orders equal creation timestamps by the underlying PR database ID.
         # Concurrently opened PRs can receive repository numbers in a different order.
-        for body, problem, files in db.execute("""
-                SELECT l.body, f.problem, m.files FROM live l
-                LEFT JOIN file_titles f
+        for body, problem, evidence, files in db.execute("""
+                SELECT l.body, f.problem, f.evidence, m.files FROM live l LEFT JOIN file_titles f
                 ON f.pr=l.pr AND json_extract(l.body, '$.file_node') IS NOT NULL AND f.head=json_extract(l.body, '$.head')
                 LEFT JOIN file_lists m
                 ON m.pr=l.pr AND json_extract(l.body, '$.file_node') IS NOT NULL AND m.head=json_extract(l.body, '$.head')
                 ORDER BY l.created DESC, l.github_id DESC"""):
             # The publisher reads this field as a problem ID. The index keeps the original title.
-            # A multi-file pull request lists its submission files instead: one published row per file.
-            files = json.loads(files) if files else None
-            row = json.loads(body) if files else None
-            # Only a batch is checked file by file (tools/batch_pr.sh reads a title starting "[batch]", in any case).
-            # The title is read here, not when the files are listed, so a rename takes effect without a new lookup.
-            if files and not BATCH_TITLE.match(row.get("title") or ""):
-                files = None
-            if problem is not None or files:
-                row = row or json.loads(body)
+            # A title change can turn a multi-file PR into a batch or back without another file lookup.
+            if problem is not None or evidence is not None or files is not None:
+                row = json.loads(body)
+                if files and BATCH_TITLE.match(row.get("title") or ""):
+                    batch_paths = json.loads(files)
+                    if batch_paths:
+                        row["files"] = batch_paths
                 if problem is not None:
                     row["title"] = problem
-                if files:
-                    row["files"] = files
+                if evidence is not None:
+                    row["matchEvidence"] = json.loads(evidence)
                 body = json.dumps(row, separators=(",", ":"), ensure_ascii=False)
             output.write(body + "\n")
     os.replace(temp, path)

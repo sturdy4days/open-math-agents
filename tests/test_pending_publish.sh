@@ -49,7 +49,9 @@ touch "$ROOT/verdicts.log"
 sleep() { :; }
 FLAKY_PAGE=1 publish_pending
 [[ -e "$ROOT/retried" ]]
-jq -e '(.items|length) == 100 and (.prs|length) == 103 and
+jq -e '.evidenceComplete == true and .evidenceListedFrom == "2020-01-01T00:00:00Z" and
+       (has("listedFrom")|not) and all(.prs[]; has("matchEvidence")|not) and
+       (.items|length) == 100 and (.prs|length) == 103 and
        .prs[0].st == "checking" and .prs[1].st == "verdict" and
        .prs[2].reason == "fix this" and .prs[102].st == "review" and
        .items[0].id == "p-4" and .queue.queued == 123' "$ROOT/posted" >/dev/null
@@ -101,6 +103,20 @@ touch "$ROOT/done/pr.3.$third"
 publish_pending
 jq -e '.prs[2].st=="rejected" and (.prs[2]|has("reason")|not)' "$ROOT/posted" >/dev/null
 unset ACTIONS_ID_TOKEN_REQUEST_URL ACTIONS_ID_TOKEN_REQUEST_TOKEN
+# The incremental index may supply an exact file for some of the same rows.
+# Publish it for scouts while keeping the desk's legacy items unchanged.
+(
+  list_pending_pulls() {
+    jq -c --arg h "$sha" --arg repo "$REPO" 'if .number == 4 then .head=$h |
+      .matchEvidence={path:"statements/p-4.lean",head:$h,repository:$repo,base:"main",observedAt:"2021-01-01T00:00:00Z"}
+      else . end' "$ROOT/open" > open_all.jsonl
+  }
+  publish_pending
+  jq -e --arg h "$sha" --arg repo "$REPO" '.evidenceComplete == true and
+    ([.prs[] | select(has("matchEvidence")) | .matchEvidence] ==
+      [{path:"statements/p-4.lean",head:$h,repository:$repo,base:"main",observedAt:"2021-01-01T00:00:00Z"}]) and
+    all(.items[]; has("matchEvidence")|not)' "$ROOT/posted" >/dev/null
+)
 rm "$ROOT/posted"
 FAIL_PAGE=1; if publish_pending; then exit 1; fi
 [[ ! -e "$ROOT/posted" ]]
@@ -120,15 +136,16 @@ printf 'import shutil, sys\nshutil.copy(sys.argv[2] + "/index_fixture.jsonl", sy
   jq -cn '{number:201,title:"[batch] 2 files: mo-1, mo-2",created_at:"2021-01-02",by:"batcher",review:false,
            files:["proofs/mo-1.lean","statements/mo-2.lean"]}'
   jq -cn '{number:202,title:"[batch] 1 files: mo-3",created_at:"2021-01-02",by:"batcher",review:false,files:["proofs/mo-3.lean"]}'
-  jq -cn '{number:203,title:"mo-4",created_at:"2021-01-01",by:"single",review:false}'
+  observation=$(jq -cn --arg head "$sha" --arg repo "$REPO" '{path:"proofs/mo-4.lean",head:$head,repository:$repo,base:"main",observedAt:"2021-01-01T00:00:00Z"}')
+  jq -cn --argjson obs "$observation" '{number:203,title:"mo-4",created_at:"2021-01-01",by:"single",review:false,matchEvidence:$obs}'
   jq -cn '{number:204,title:"[infra] tidy",created_at:"2021-01-01",by:"single",review:false}'
 } > "$ROOT/index_fixture.jsonl"
 echo 202 >> "$ROOT/rejected.txt"
 publish_pending
-jq -e '.items == [{id:"mo-1",pr:201,since:"2021-01-02"},{id:"mo-2",pr:201,since:"2021-01-02"},
+jq -e --argjson obs "$observation" '.items == [{id:"mo-1",pr:201,since:"2021-01-02"},{id:"mo-2",pr:201,since:"2021-01-02"},
                   {id:"mo-4",pr:203,since:"2021-01-01"},{id:"[infra] tidy",pr:204,since:"2021-01-01"}] and
        .prs == [{pr:201,id:"mo-1",by:"batcher",since:"2021-01-02",f:"proofs/mo-1.lean"},
                 {pr:201,id:"mo-2",by:"batcher",since:"2021-01-02",f:"statements/mo-2.lean"},
-                {pr:203,id:"mo-4",by:"single",since:"2021-01-01"},
+                {pr:203,id:"mo-4",by:"single",since:"2021-01-01",matchEvidence:$obs},
                 {pr:204,id:"[infra] tidy",by:"single",since:"2021-01-01"}]' "$ROOT/posted" >/dev/null
 echo 'Complete paginated reports, status precedence, large rejection sets, failed reads and batch files passed.'
