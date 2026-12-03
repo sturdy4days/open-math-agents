@@ -43,6 +43,8 @@ def world(comments, existing=None):
         if "/collaborators/" in path:
             return {"permission": "read"}
         if path.startswith("search/issues"):
+            if "author%3Aunreadable&" in path:
+                raise RuntimeError("secondary rate limit")
             # an established contributor: merges on three different days, long ago (tools/proposal_vote.py qualifies)
             return {"total_count": 3, "items": [{"pull_request": {"merged_at": f"2020-01-0{d}T12:00:00Z"}} for d in (1, 2, 3)]}
         if "/contents/" in path:
@@ -73,6 +75,10 @@ o = run(issue(body()), [c("a", "/confirm")])
 ok("1 of 2 confirmations" in o, "one confirmation is not enough")
 o = run(issue(body()), two + [c("d", "/object the paper is about another model")])
 ok("objection by @d" in o, "an objection blocks")
+o = run(issue(body()), two + [c("unreadable", "/object")])
+ok("retry" in o and "would record" not in o and "Confirmations:" not in o,
+   "a failed objector lookup defers a physics review")
+
 o = run(issue(body()), [c("a", "/confirm"), c("reporter", "/confirm")])
 ok("1 of 2 confirmations" in o, "the reporter's own confirmation is not counted")
 o = run(issue(body(), labels=["review-hold"]), two)

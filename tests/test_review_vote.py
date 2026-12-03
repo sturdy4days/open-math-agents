@@ -580,6 +580,34 @@ class ObjectionsKeepTheLightRule(GroupedCommits):
         self.assertIn(("alice", True), self.asked, "a confirmation is checked with the strict rule")
         self.assertTrue(any("- Objections: @objector" in b and "objection by @objector" in b for b in gh.bodies), gh.bodies)
 
+    def test_unreadable_objector_leaves_decision_until_a_complete_pass(self):
+        gh = self.Objecting(self.ready[:1], {11: ["alice", "bob", "objector"]})
+        def lookup(login, strict=True):
+            return (None, "lookup failed (rate limit)") if login == "objector" else (True, "contributor")
+        with mock.patch.object(rv, "api", gh):
+            with mock.patch.object(rv.pv, "qualifies", side_effect=lookup):
+                rv.main()
+            self.assertEqual(gh.commits, [])
+            self.assertEqual(gh.closed(), [])
+            self.assertEqual(gh.bodies, [])
+            self.assertNotIn("11", self.saved())
+            rv.main()
+        self.assertEqual(gh.commits, [])
+        self.assertTrue(any("objection by @objector" in body for body in gh.bodies))
+
+    def test_unreadable_confirmation_preserves_previous_tally_until_retry(self):
+        gh = self.Objecting(self.ready[:1], {11: ["alice", "bob"]})
+        previous = {"11": {"c": 2, "b": 0, "n": 2, "u": iso(NOW - dt.timedelta(days=1)), "t": iso(NOW)}}
+        self.put(previous)
+        with mock.patch.object(rv, "api", gh):
+            with mock.patch.object(rv.pv, "qualifies", return_value=(None, "lookup failed (rate limit)")):
+                rv.main()
+            self.assertEqual(gh.bodies, [])
+            self.assertEqual(self.saved(), previous)
+            rv.main()
+        self.assertEqual(len(gh.commits), 1)
+        self.assertEqual(len(gh.closed()), 1)
+
     def test_confirmation_from_the_same_voter_needs_the_strict_rule(self):
         gh = self.Objecting(self.ready[:1], {11: ["alice", "obj-turned-confirmer"]})
         gh.votes[11] = ["alice", "objfan"]

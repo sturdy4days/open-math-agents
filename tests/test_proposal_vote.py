@@ -203,7 +203,7 @@ class Qualifies(unittest.TestCase):
         def broken(path, *a, **k):
             raise RuntimeError("502")
         ok, why = self.check(broken)
-        self.assertFalse(ok)
+        self.assertIsNone(ok)
         self.assertIn("lookup failed", why)
 
     def test_rule_text_names_every_way_to_vote(self):

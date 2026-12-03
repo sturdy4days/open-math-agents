@@ -129,6 +129,9 @@ def process(issue, ids):
             continue
         # an /object needs only the lighter rule: a stricter rule must not let a contested report through
         good, why = pv.qualifies(login, strict=cmd == "/confirm")
+        if good is None:
+            print(f"#{num}: could not verify @{login}: {why}; retry later")
+            return
         if not good:
             ignored.append(f"@{login} ({why})")
         elif cmd == "/confirm":

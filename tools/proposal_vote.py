@@ -144,7 +144,7 @@ def has_merged(login):
 
 
 def qualifies(login, strict=True):
-    """(ok, reason) for a voter; cached per run. strict: the rule for an approval or a confirmation; strict=False: the
+    """(ok, reason) for a voter; cached per run. ok is None when the lookup failed. strict: the rule for an approval or a confirmation; strict=False: the
     lighter rule for an objection (one merged pull request is enough). The rules are in the module docstring."""
     key = (login, strict)
     if key in _qual:
@@ -180,7 +180,7 @@ def qualifies(login, strict=True):
                 else:
                     res = (True, "contributor")
     except RuntimeError as e:
-        res = (False, f"lookup failed ({e})")
+        res = (None, f"lookup failed ({e})")
     _qual[key] = res
     return res
 
@@ -283,20 +283,23 @@ def process(num, kind="proposal"):
             latest[r["user"]["login"]] = r
     approvals, objections, ignored = [], [], []
     for login, r in sorted(latest.items()):
-        if login.lower() == author.lower():
+        if login.lower() == author.lower() or r["state"] == "DISMISSED":
+            continue
+        if r["state"] == "APPROVED" and r.get("commit_id") != head:
+            ignored.append(f"@{login} (approved an earlier version; approve the current one again)")
             continue
         # an objection needs only the lighter rule: a stricter rule must not let a contested item through
         ok, why = qualifies(login, strict=r["state"] != "CHANGES_REQUESTED")
+        if ok is None:
+            print(f"#{num}: could not verify @{login}: {why}; retry later")
+            return
         if not ok:
             ignored.append(f"@{login} ({why})")
             continue
         if r["state"] == "CHANGES_REQUESTED":
             objections.append(f"@{login}")
-        elif r["state"] == "APPROVED":
-            if r.get("commit_id") == head:
-                approvals.append(f"@{login}")
-            else:
-                ignored.append(f"@{login} (approved an earlier version; approve the current one again)")
+        else:
+            approvals.append(f"@{login}")
 
     hours = (NOW - ts(pr["created_at"])).total_seconds() / 3600
     if len(approvals) < APPROVALS:

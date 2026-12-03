@@ -49,6 +49,8 @@ def world(obj, files=None, reviews=None, created="2020-01-01T00:00:00Z", labels=
         if "/collaborators/" in path:
             return {"permission": "read"}
         if path.startswith("search/issues"):
+            if "author%3Aunreadable&" in path:
+                raise RuntimeError("secondary rate limit")
             if any(f"author%3A{u}&" in path for u in newcomers):
                 # one merged pull request, today: enough to object, not to approve
                 merged = pv.NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -90,6 +92,12 @@ o = run(world(GOOD, reviews=[{"state": "APPROVED", "user": {"login": u}, "commit
               newcomers=("rev-d",)))
 ok("2 of 3 approvals" in o and "@rev-d (pull requests merged here on 1 of the" in o,
    "an approval needs merges on several days")
+approved = [{"state": "APPROVED", "user": {"login": u}, "commit_id": HEAD} for u in ("rev-a", "rev-b", "rev-c")]
+o = run(world(GOOD, reviews=approved + [{"state": "CHANGES_REQUESTED", "user": {"login": "unreadable"}}]))
+ok("retry" in o and "would merge" not in o and "Approvals:" not in o, "a failed objector lookup defers a proposal")
+for state in ("DISMISSED", "APPROVED"):
+    o = run(world(GOOD, reviews=approved + [{"state": state, "user": {"login": "unreadable"}, "commit_id": "old"}]))
+    ok("would merge" in o, f"an unreadable voter with an irrelevant {state} review on an old head cannot block")
 o = run(world(GOOD, labels=["proposal-hold"]))
 ok("on hold by a maintainer" in o, "the maintainer's hold blocks")
 o = run(world(GOOD, created="2099-01-01T00:00:00Z"))
