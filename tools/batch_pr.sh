@@ -23,6 +23,7 @@
 # job moves), BC (work dir), and for the Lean check OMA_FC ELAN_HOME (as the batch checker). Optional: LANES (checks run
 # at once, 2), BATCH_MAX (files, 200), HOLD_HOURS (48), DRY_RUN=1 (check and report only), CREDIT_ONLY=1 (send the
 # credit of a batch already on main again; the site records each file under its own link, so sending again is safe),
+# BATCH_NESTED_REDUCTIONS=1 (check and land in-batch reduction parents before their children),
 # CHECK (the checker, default this checkout's tools/batch_check.sh).
 set -uo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -214,6 +215,9 @@ SUB_RE="^(proofs|reductions|statements)/[A-Za-z0-9_.'-]+\.lean$"
 # In the loop a batch is checked and its state saved (BATCH_DEFER: exit 10), planned onto its group's chain
 # (BATCH_LAND_ONE="<main> <parent> <paths file>": prints its commit), then credited and reported (BATCH_RESUME).
 DEFER=${BATCH_DEFER:-0}; LAND_ONE=${BATCH_LAND_ONE:-}; RESUME=${BATCH_RESUME:-0}
+# Saved group members recover the same phase order used during checking. Older saved states
+# keep the original three phases.
+declare -a PHASE_ORDER=(statements reductions proofs) PHASE=()
 SAVED=0; [[ -z $LAND_ONE && $RESUME == 0 ]] || SAVED=1
 
 # --- who and what ----------------------------------------------------------------------------------------------------
@@ -346,7 +350,32 @@ if (( ! TOO_MANY && ! CREDIT_ONLY )); then
 fi
 fi   # (not SAVED)
 
-# --- checks, one phase per kind --------------------------------------------------------------------------------------
+index_of() { local q=$1 j; for (( j = 0; j < N; j++ )); do [[ ${PATHS[$j]} == "$q" ]] && { echo "$j"; return 0; }; done; return 1; }
+# By default each kind has its own phase. In a selected nested batch, split reductions into
+# levels by following exact parent paths included in this PR. Each edge shortens the reduction
+# ID. Parents outside the batch (including catalogue statements) remain the checker's decision.
+declare -a IN_BATCH_PARENT=()
+if [[ ${BATCH_NESTED_REDUCTIONS:-0} == 1 ]] && (( ! TOO_MANY && ! CREDIT_ONLY && ! SAVED )); then
+  for (( i = 0; i < N; i++ )); do
+    [[ ${KIND[$i]} == reductions || ${KIND[$i]} == proofs ]] || continue
+    pre=$(prerequisite_of "${PATHS[$i]}") && j=$(index_of "$pre") && IN_BATCH_PARENT[$i]=$j
+  done
+  reduction_phases=()
+  for (( i = 0; i < N; i++ )); do
+    [[ ${KIND[$i]} == reductions ]] || continue
+    depth=0; j=$i
+    while [[ -n ${IN_BATCH_PARENT[$j]:-} ]]; do
+      j=${IN_BATCH_PARENT[$j]}
+      [[ ${KIND[$j]} == reductions ]] || break
+      depth=$(( depth + 1 ))
+    done
+    PHASE[$i]="reductions.$depth"
+    reduction_phases[$depth]=${PHASE[$i]}
+  done
+  PHASE_ORDER=(statements "${reduction_phases[@]}" proofs)
+fi
+
+# --- checks ----------------------------------------------------------------------------------------------------------
 # A commit of $1 plus the files whose indexes follow (their blobs at the paths they have in the pull request).
 with_files() {
   local base=$1; shift
@@ -372,9 +401,18 @@ check_one() {  # $1 index, $2 phase tip; writes $BC/v.<index>.json
 }
 TIP=$START
 if (( ! TOO_MANY && ! CREDIT_ONLY && ! SAVED )); then
-  for kind in statements reductions proofs; do
+  for kind in "${PHASE_ORDER[@]}"; do
     todo=()
-    for (( i = 0; i < N; i++ )); do [[ ${KIND[$i]} == "$kind" && -z ${VERDICT[$i]} ]] && todo+=("$i"); done
+    for (( i = 0; i < N; i++ )); do
+      [[ ${PHASE[$i]:-${KIND[$i]}} == "$kind" && -z ${VERDICT[$i]} ]] || continue
+      j=${IN_BATCH_PARENT[$i]:-}
+      if [[ -n $j && ${VERDICT[$j]} != accepted ]]; then
+        VERDICT[$i]=${VERDICT[$j]}
+        REASON[$i]="its prerequisite ${PATHS[$j]} in this batch did not pass checking"
+        continue
+      fi
+      todo+=("$i")
+    done
     (( ${#todo[@]} )) || continue
     # The checker reads main from $WS (its HEAD and its tools, data, reductions, statements): main plus this batch so far.
     "${G[@]}" checkout -q -f --detach "$TIP" || die "cannot check out $TIP in $WS"
@@ -411,7 +449,6 @@ fi
 
 
 # --- land the accepted files -----------------------------------------------------------------------------------------
-index_of() { local q=$1 j; for (( j = 0; j < N; j++ )); do [[ ${PATHS[$j]} == "$q" ]] && { echo "$j"; return 0; }; done; return 1; }
 MERGED=""; PUSH_FAILED=0; HEAD_MOVED=0; NOTHING_LEFT=0; declare -a LANDED=() NEWPRE=()
 accepted_any=0; for (( i = 0; i < N; i++ )); do [[ ${VERDICT[$i]} == accepted ]] && accepted_any=1; done
 # The pull request must still be open at the head that was checked (a contributor may update it meanwhile): read once
@@ -436,9 +473,9 @@ plan_landing() {
   local live=$1 chain=${2:-/dev/null} changed kind i p pre j
   changed=$("${G[@]}" diff --name-only "$START" "$live")
   LANDED=(); NEWPRE=(); LAND=()
-  for kind in statements reductions proofs; do
+  for kind in "${PHASE_ORDER[@]}"; do
     for (( i = 0; i < N; i++ )); do
-      [[ ${KIND[$i]} == "$kind" && ${VERDICT[$i]} == accepted ]] || continue
+      [[ ${PHASE[$i]:-${KIND[$i]}} == "$kind" && ${VERDICT[$i]} == accepted ]] || continue
       p=${PATHS[$i]}
       if grep -qxF -- "$p" <<< "$changed"; then
         VERDICT[$i]=rejected; REASON[$i]="landed on main from another pull request while this batch was checked"; continue
@@ -478,7 +515,7 @@ batch_commit() {  # $1 parent: the commit of the landed files on it, the pull re
     commit-tree "$tree" -p "$1" -p "$HEAD_SHA" -m "$msg"
 }
 if (( DEFER && accepted_any && ! DRY_RUN && ! CREDIT_ONLY && ! SAVED )); then
-  declare -p PATHS STATUS KIND VERDICT REASON BLOB N TOO_MANY START HEAD_SHA AUTHOR TITLE MB > "$BC/state.sh" || die "cannot save the checks"
+  declare -p PATHS STATUS KIND PHASE_ORDER PHASE VERDICT REASON BLOB N TOO_MANY START HEAD_SHA AUTHOR TITLE MB > "$BC/state.sh" || die "cannot save the checks"
   log "#$PR checked: it lands with the loop's next group"
   exit 10
 fi

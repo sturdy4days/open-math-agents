@@ -21,6 +21,7 @@ on:
     inputs:
       pr: { description: "Pull request number of a [batch] pull request (empty: every open batch, then held credit)", required: false }
       dry_run: { description: "Check and report in the job log only (no merge, credit or comment)", type: boolean, default: false }
+      nested_reductions: { description: "Check nested reductions in dependency order for the selected PR", type: boolean, default: false }
       credit_only: { description: "Send the credit of a batch already merged again (e.g. once the site lists statements it added); without a pull request, the held credit that became due", type: boolean, default: false }
       site_release: { description: "Receipt number of a site submission quarantined for lapsed claims: release it to the queue (docs/site-submissions.md); nothing else runs", required: false }
 permissions:
@@ -105,6 +106,7 @@ jobs:
           REPO: ${{ github.repository }}
           PR: ${{ inputs.pr || '' }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          BATCH_NESTED_REDUCTIONS: ${{ inputs.pr && inputs.nested_reductions && '1' || '0' }}
           CREDIT_ONLY: ${{ inputs.credit_only && '1' || '0' }}
           SITE_RELEASE: ${{ inputs.site_release || '' }}
         run: |

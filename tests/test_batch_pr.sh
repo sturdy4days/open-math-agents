@@ -81,6 +81,11 @@ EOF
   if [[ -n ${FRESH:-} ]]; then echo "proof of fresh" > "$fx/seed/proofs/fresh.lean"; fi
   if [[ -n ${WITH_ODD:-} ]]; then echo "odd" > "$fx/seed/notes@x|y.md"; fi
   if [[ -n ${WITH_REDUCTION:-} ]]; then echo "r" > "$fx/seed/reductions/s2.R1.lean"; echo "step" > "$fx/seed/proofs/s2.R1.H1.lean"; fi
+  if [[ -n ${NESTED_CASE:-} ]]; then
+    local p
+    for p in "${nested_paths[@]}"; do echo "$p" > "$fx/seed/$p"; done
+    if [[ $NESTED_CASE == invalid ]]; then echo sorry > "$fx/seed/$parent"; fi
+  fi
   git -C "$fx/seed" add -A && git -C "$fx/seed" commit -qm batch
   git -C "$fx/seed" push -q "file://$fx/origin.git" "HEAD:refs/pull/7/head"
   head=$(git -C "$fx/seed" rev-parse HEAD)
@@ -190,6 +195,57 @@ changes=$(git --git-dir="$fx/origin.git" diff --name-only "$tip^1" "$tip" | sort
 body=$(jq -r .body "$fx/comment.json")
 grep -qF '`reductions/s2.R1.lean` | rejected | statements/s2.lean changed on main' <<< "$body" || fail "reduction reason"
 grep -qF '`proofs/s2.R1.H1.lean` | rejected | its prerequisite reductions/s2.R1.lean in this batch was not merged' <<< "$body" || fail "step proof reason"
+
+# 6b. Three levels of reductions on one branch, with an independent sibling and a proof on each branch.
+parent=reductions/s2.R1.lean; child=reductions/s2.R1.H1.R1.lean; grandchild=reductions/s2.R1.H1.R1.H1.R1.lean
+leaf=proofs/s2.R1.H1.R1.H1.R1.H1.lean; sibling=reductions/s2.R2.lean; sibling_leaf=proofs/s2.R2.H1.lean
+nested_paths=("$parent" "$child" "$grandchild" "$leaf" "$sibling" "$sibling_leaf")
+for scenario in grouped invalid superseded; do
+  WITH_FC=1 NESTED_CASE=$scenario setup
+  if [[ $scenario == grouped ]]; then
+    # Exercise the saved check results and the same landing path as the production loop.
+    rc=0
+    WS="$fx/ws" BC="$fx/bc.7" FC_IDS=Erdos1 BATCH_NESTED_REDUCTIONS=1 BATCH_DEFER=1 bash "$fx/repo/tools/batch_pr.sh" 7 > "$fx/out" 2> "$fx/err" || rc=$?
+    [[ $rc == 10 ]] || fail "nested batch was not deferred: rc $rc"
+    WS="$fx/ws" BC="$fx/bc" BATCH_NESTED_REDUCTIONS=1 bash "$fx/repo/tools/batch_pr.sh" --land-group 7 > "$fx/out" 2> "$fx/err" ||
+      fail "nested group: $(tail -5 "$fx/err")"
+  elif [[ $scenario == superseded ]]; then
+    git -C "$fx/seed" checkout -q main
+    cat > "$fx/compete.sh" <<EOF
+set -eu
+mkdir -p "$fx/seed/reductions"
+echo competitor > "$fx/seed/$parent"
+git -C "$fx/seed" add "$parent"
+git -C "$fx/seed" commit -qm 'parent from another PR'
+git -C "$fx/seed" push -q "file://$fx/origin.git" main
+EOF
+    BATCH_NESTED_REDUCTIONS=1 MOVE_MAIN_ON="$sibling_leaf" MOVE_MAIN_SCRIPT="$fx/compete.sh" run || fail "superseded parent"
+  else
+    BATCH_NESTED_REDUCTIONS=1 run || fail "invalid parent"
+  fi
+  tip=$(git --git-dir="$fx/origin.git" rev-parse main)
+  landed=$(git --git-dir="$fx/origin.git" diff --name-only "$tip^1" "$tip" -- 'reductions/s2.R*' 'proofs/s2.R*' | LC_ALL=C sort)
+  body=$(jq -r .body "$fx/comment.json")
+  if [[ $scenario == grouped ]]; then
+    want=$(printf '%s\n' "${nested_paths[@]}" | LC_ALL=C sort)
+    git --git-dir="$fx/origin.git" cat-file -e "$tip:proofs/Erdos1.lean" || fail "nested scheduling blocked an imported statement"
+    for p in "${nested_paths[@]}"; do
+      [[ $(git --git-dir="$fx/origin.git" rev-parse "$tip:$p") == "$(git --git-dir="$fx/origin.git" rev-parse "$head:$p")" ]] ||
+        fail "grouped nested batch did not land the checked blob for $p"
+    done
+    for p in "$child" "$grandchild" "$leaf" "$sibling_leaf"; do
+      grep -qF "\`$p\` | merged, credit held until" <<< "$body" || fail "missing credit hold for $p"
+    done
+  else
+    want=$(printf '%s\n' "$sibling" "$sibling_leaf" | LC_ALL=C sort)
+    [[ $scenario != superseded || $(git --git-dir="$fx/origin.git" show "$tip:$parent") == competitor ]] || fail "competing parent was overwritten"
+    for edge in "$child $parent" "$grandchild $child" "$leaf $grandchild"; do
+      read -r p pre <<< "$edge"
+      grep -F "\`$p\` | rejected" <<< "$body" | grep -qF "$pre" || fail "$scenario: no reason naming $pre for $p"
+    done
+  fi
+  [[ $landed == "$want" ]] || fail "$scenario: landed $landed, expected $want"
+done
 
 # 7. Held credit: the sweep sends it once due (and comments nothing), unless the statement is flagged by then.
 setup; run || fail "held: $(tail -5 "$fx/err")"
