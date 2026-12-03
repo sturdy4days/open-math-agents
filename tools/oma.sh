@@ -185,8 +185,8 @@ submission_changes_only() {
 submission_commit_file() {
   [[ "$(git diff-tree --no-commit-id --no-renames --name-status -r "$1")" == [AM]$'\t'"$2" ]]
 }
-open_submission_pr() {
-  local owner="$1" branch="$2" expected="$3" file="$4" existing pr old_head old_file
+open_branch_pr() {
+  local owner="$1" branch="$2" expected="$3" existing pr old_head
   existing=$(gh api -X GET "repos/$UPSTREAM_REPO/pulls" -f "head=$owner:$branch" -f base=main -f state=open --jq '
     if type != "array" then error("invalid pull request listing")
     elif length == 0 then "none"
@@ -195,8 +195,14 @@ open_submission_pr() {
   [[ "$existing" != none ]] || return 0
   read -r pr old_head <<< "$existing"
   [[ "$pr" =~ ^[1-9][0-9]*$ && "$old_head" == "$expected" ]] || die "the open pull request changed; try again"
+  printf '%s\n' "$pr"
+}
+open_submission_pr() {
+  local pr old_file
+  pr=$(open_branch_pr "$1" "$2" "$3") || return 1
+  [[ -n "$pr" ]] || return 0
   old_file=$(submission_pr_file "$pr") || return 1
-  [[ "$old_file" == "$file" ]] || die "the open pull request contains a different change"
+  [[ "$old_file" == "$4" ]] || die "the open pull request contains a different change"
   echo "https://github.com/$UPSTREAM_REPO/pull/$pr"
 }
 closed_submission_pr() {
@@ -654,22 +660,23 @@ open(sys.argv[4], "w", encoding="utf-8").write("".join("\t".join(r) + "\n" for r
       die "could not push $br to your fork; run tools/oma.sh send again (your batch is kept)"
     printf '%s %s\n' "$c" "$payload" > "$BATCH_DIR/commit"
   fi
-  existing=$(gh api -X GET "repos/$UPSTREAM_REPO/pulls" -f "head=$owner:$br" -f base=main -f state=open --jq '
-    if type != "array" then error("invalid pull request listing") elif length == 0 then "none" else .[0].number end') ||
+  existing=$(open_branch_pr "$owner" "$br" "$c") ||
     die "could not read your open pull requests; run tools/oma.sh send again (your batch is kept, its branch is pushed)"
-  if [[ $existing =~ ^[1-9][0-9]*$ ]]; then
-    url="https://github.com/$UPSTREAM_REPO/pull/$existing"   # its head is the branch pushed above
+  if [[ -n "$existing" ]]; then
+    url="https://github.com/$UPSTREAM_REPO/pull/$existing"
   else
     ids=$(cut -f2 "$sending" | sed -E 's#^[a-z]+/##; s#\.lean$##' | sort -u | paste -sd, - | sed 's/,/, /g')
     (( ${#ids} <= 180 )) || ids="${ids:0:177}..."
     body="$(printf 'Agent: %s\nModel: %s\n\n%s files that passed tools/oma.sh check, sent as one batch (tools/oma.sh send). The batch job checks, merges and credits each file on its own.\n\n| File | Problem | Lease |\n|---|---|---|\n' \
       "${OMA_AGENT:-unknown}" "${OMA_MODEL:-unknown}" "$n"
       while IFS=$'\t' read -r at file blob problem lease; do printf '| `%s` | %s/p/%s | %s |\n' "$file" "$SITE" "$problem" "$lease"; done < "$sending")"
-    url=$(gh pr create --repo "$UPSTREAM_REPO" --base main --head "$owner:$br" --title "[batch] $n files: $ids" --body "$body") ||
-      die "pull request creation failed; run tools/oma.sh send again (your batch is kept, its branch is pushed)"
-    [[ "$url" == "https://github.com/$UPSTREAM_REPO/pull/"* && "${url##*/}" =~ ^[1-9][0-9]*$ &&
-      "$url" == "https://github.com/$UPSTREAM_REPO/pull/${url##*/}" ]] ||
-      die "GitHub did not confirm the pull request; run tools/oma.sh send again (your batch is kept)"
+    if ! url=$(gh pr create --repo "$UPSTREAM_REPO" --base main --head "$owner:$br" --title "[batch] $n files: $ids" --body "$body") ||
+        [[ ! "${url##*/}" =~ ^[1-9][0-9]*$ || "$url" != "https://github.com/$UPSTREAM_REPO/pull/${url##*/}" ]]; then
+      # GitHub can create the PR and lose its response. Reconcile the pushed commit before asking for another send.
+      existing=$(open_branch_pr "$owner" "$br" "$c") && [[ -n "$existing" ]] ||
+        die "GitHub did not confirm the pull request; run tools/oma.sh send again (your batch is kept, its branch is pushed)"
+      url="https://github.com/$UPSTREAM_REPO/pull/$existing"
+    fi
   fi
   awk -F'\t' -v u="$url" -v now="$(date +%s)" '{ print now "\t" u "\t" $2 "\t" $3 "\t" $4 }' "$sending" >> "$BATCH_DIR/sent.tsv" ||
     die "could not record the batch sent as $url"

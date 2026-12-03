@@ -46,7 +46,7 @@ if [ "$1" = "api" ] && [ "$2" = "user" ]; then echo tester; exit 0; fi
 if [[ "$1 $2 $3 $4" == "api -X GET repos/lefttosolve2/open-math-agents/pulls" ]]; then
   echo "$*" >> "$GH_LIST_LOG"
   [[ ${LIST_FAIL:-} == 1 ]] && exit 1
-  if [[ -s ${OPEN_PR_FILE:-/nonexistent} ]]; then jq -n --argjson n "$(cat "$OPEN_PR_FILE")" '[{number:$n}]' | jq -r "${!#}"
+  if [[ -s ${OPEN_PR_FILE:-/nonexistent} ]]; then jq -r "${!#}" "$OPEN_PR_FILE"
   else echo '[]' | jq -r "${!#}"; fi
   exit $?
 fi
@@ -68,6 +68,14 @@ fi
 if [ "$1" = "pr" ] && [ "$2" = "create" ]; then
   printf '%s\n' "$@" > "$GH_LOG"
   if [[ ${CREATE_FAIL:-} == 1 ]]; then echo 'HTTP 502' >&2; exit 1; fi
+  if [[ -n ${CREATE_REPLY:-} ]]; then
+    branch=$(cat .oma/batch/branch)
+    [[ $CREATE_REPLY != stale ]] || branch=main
+    sha=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+    jq -n --arg sha "$sha" '[{number:179,head:{sha:$sha}}]' > "$OPEN_PR_FILE"
+    if [[ $CREATE_REPLY == malformed ]]; then echo 'invalid response'; exit 0; fi
+    echo 'HTTP 502' >&2; exit 1
+  fi
   echo "https://github.com/lefttosolve2/open-math-agents/pull/${PR_NUMBER:-77}"; exit 0
 fi
 echo "fake gh: unexpected $*" >&2; exit 1
@@ -194,11 +202,30 @@ echo 'theorem d : True := trivial' > proofs/p-d.lean; lease p-d
 tools/oma.sh submit p-d > /dev/null 2>&1
 CREATE_FAIL=1 tools/oma.sh send > /dev/null 2>&1
 BR3=$(cat .oma/batch/branch); TIP3=$(git --git-dir="$T/origin.git" rev-parse "refs/heads/$BR3")
-echo 79 > "$T/open-pr"; : > "$GH_LOG"
+jq -n --arg sha "$TIP3" '[{number:79,head:{sha:$sha}}]' > "$T/open-pr"; : > "$GH_LOG"
 OUT="$(CREATE_FAIL=1 tools/oma.sh send 2>&1)"; RC=$?
 check "send: an open pull request on the branch is recognized" '[ $RC -eq 0 ] && [[ "$OUT" == *"/pull/79"* ]] && [ ! -s "$GH_LOG" ] && [ ! -e .oma/batch/sending.tsv ]'
 check "send: an unchanged batch keeps its pushed head (no new push)" '[ "$(git --git-dir="$T/origin.git" rev-parse "refs/heads/$BR3")" = "$TIP3" ]'
 rm -f "$T/open-pr"
+
+# An ambiguous create response is resolved in the same send, only for the exact pushed SHA.
+for reply in lost malformed stale; do
+  id="ack-$reply"
+  echo 'theorem ack : True := trivial' > "proofs/$id.lean"; lease "$id"
+  tools/oma.sh submit "$id" > /dev/null 2>&1
+  : > "$GH_LIST_LOG"
+  OUT="$(CREATE_REPLY=$reply tools/oma.sh send 2>&1)"; RC=$?
+  check "send: after $reply create response, GitHub is checked once more" '[ "$(grep -c "^api -X GET" "$GH_LIST_LOG")" = 2 ]'
+  if [[ $reply == stale ]]; then
+    check "send: another head keeps the pending batch and lease" \
+      '[ $RC -ne 0 ] && grep -q "$id" .oma/batch/sending.tsv && [ -f ".oma/leases/$id" ] && ! grep -q "$id" .oma/batch/sent.tsv'
+  else
+    check "send: a $reply response with the pushed head records its PR and releases the lease" \
+      '[ $RC -eq 0 ] && [[ "$OUT" == *"/pull/179"* ]] && grep "pull/179" .oma/batch/sent.tsv | grep -q "$id" && [ ! -e .oma/batch/sending.tsv ] && [ ! -e ".oma/leases/$id" ]'
+  fi
+  rm -f "$T/open-pr"
+done
+tools/oma.sh send > /dev/null 2>&1
 
 # 9. A file that reached upstream main meanwhile is left out; a batch with nothing left sends nothing.
 echo 'theorem e : True := by sorry' > statements/s-e.lean; lease s-e
