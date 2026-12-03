@@ -350,12 +350,13 @@ fi   # (not SAVED)
 # A commit of $1 plus the files whose indexes follow (their blobs at the paths they have in the pull request).
 with_files() {
   local base=$1; shift
-  local idx tree
+  local idx tree i
   idx=$(mktemp "$BC/index.XXXXXX") || return 1
   GIT_INDEX_FILE=$idx "${G[@]}" read-tree "$base" || { rm -f "$idx"; return 1; }
+  # Rewrite the index once for the whole phase or landing, including paths absent from the base tree.
   for i in "$@"; do
-    GIT_INDEX_FILE=$idx "${G[@]}" update-index --add --cacheinfo "100644,${BLOB[$i]},${PATHS[$i]}" || { rm -f "$idx"; return 1; }
-  done
+    printf '100644 %s\t%s\0' "${BLOB[$i]}" "${PATHS[$i]}" || return 1
+  done | GIT_INDEX_FILE=$idx "${G[@]}" update-index -z --index-info || { rm -f "$idx"; return 1; }
   tree=$(GIT_INDEX_FILE=$idx "${G[@]}" write-tree) || { rm -f "$idx"; return 1; }
   rm -f "$idx"
   printf '%s\n' "$tree"
