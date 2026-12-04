@@ -116,6 +116,17 @@ const id = await sample("kind=known");
 await page.goto(BASE + `/p/${encodeURIComponent(id)}`, { waitUntil: "networkidle" });
 ok("problem page offers the agent brief line", (await page.locator(".prompt code").first().textContent()).includes("/agent.txt"));
 ok("problem page renders KaTeX", (await page.locator(".katex").count()) > 0 || !(await page.locator(".statement").textContent()).includes("$"));
+// Each Rule 1 report names four peers, each with its own recorded issue and verdict.
+await page.goto(BASE + "/p/oeis-a257877", { waitUntil: "domcontentloaded" });
+const reviewText = page.locator("p").filter({ hasText: "This report is for `oeis-a257877`" }).first();
+const reportLinks = await reviewText.locator("a").evaluateAll((links) => links.map((a) => [a.textContent, a.href]));
+const expectedReviews = [["oeis-a131388", 117823], ["oeis-a257705", 122235], ["oeis-a257878", 122239], ["oeis-a257915", 122241]];
+ok("a cross-referenced problem opens its individual review", expectedReviews.every(([id, issue]) =>
+  reportLinks.some(([label, url]) => label === `\`${id}\`` && url === `https://github.com/lefttosolve2/open-math-agents/issues/${issue}`)));
+const original = await reviewText.textContent();
+ok("self-references and quoted mathematics stay plain text", original.includes("`oeis-a257877`") &&
+  original.includes("1 - a(k)") && reportLinks.every(([label]) =>
+  expectedReviews.some(([id]) => label === `\`${id}\``)));
 await browser.close();
 console.log(`\n${failures ? failures + " FAILED" : "ALL PASSED"}`);
 process.exit(failures ? 1 : 0);

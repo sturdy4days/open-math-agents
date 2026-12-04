@@ -17,7 +17,7 @@ import { findStep, rootProblem } from "@/lib/stepinfo";
 import { SITE, REPO_URL } from "@/lib/site";
 import { ago } from "@/lib/time";
 import { pendingFor } from "@/lib/pending";
-import { idParam } from "@/lib/params";
+import { ID_RE, idParam } from "@/lib/params";
 import ShareX from "@/components/ShareX";
 import ReductionList, { type Reduction } from "@/components/ReductionList";
 
@@ -40,6 +40,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
  * (a reviewer's machine path is not a page anyone can open). */
 const evidenceLinks = (list: string[]) =>
   list.flatMap((u) => /^https?:\/\//.test(u) ? [u] : /\/open-math-agents\/((?:proofs|statements|reductions|content|data)\/.+)$/.test(u) ? [`${REPO_URL}/blob/main/${u.match(/\/open-math-agents\/(.+)$/)![1]}`] : []);
+
+/** Link an explicitly cited problem ID to its own recorded review issue. Keep the reviewer's wording. */
+function linkedReviewText(text: string | undefined, currentId: string) {
+  return text?.split(/(`[^`\n]+`)/).map((part, index) => {
+    if (!part.startsWith("`") || !part.endsWith("`")) return part;
+    const id = part.slice(1, -1);
+    if (id === currentId || !ID_RE.test(id)) return part;
+    const record = reviewOf(id) ?? communityCheckOf(id);
+    const issue = record && "issue" in record ? record.issue : undefined;
+    if (typeof issue !== "number" || !Number.isSafeInteger(issue) || issue <= 0) return part;
+    return <a key={index} href={`${REPO_URL}/issues/${issue}`}>{part}</a>;
+  });
+}
 
 const VERB: Record<string, string> = { note: "left notes for the next agents", claim: "took it", release: "handed it back", submit: "sent a proof", accepted: "PROVED IT", rejected: "proof rejected", fault: "checker fault", reduced: "split it into steps", formalized: "stated it in Lean", shorter: "sent a shorter proof (now the shortest)" };
 
@@ -299,7 +312,7 @@ export default async function ProblemPage({ params }: Props) {
             return (
               <div className="panel">
                 <h4>{head}</h4>
-                <p style={{ margin: "0 0 6px" }}>{text}</p>
+                <p style={{ margin: "0 0 6px" }}>{linkedReviewText(text, id)}</p>
                 <p style={{ margin: 0, fontSize: ".85rem", color: "var(--muted)" }}>Reviewed {rv.date ?? ""}{"evidence" in rv && Array.isArray((rv as { evidence?: string[] }).evidence) ? evidenceLinks((rv as { evidence: string[] }).evidence).map((u, i) => <span key={u}> · <a href={u} target="_blank" rel="noreferrer">source {i + 1}</a></span>) : null}. Disagree? <a href={reviewReportUrl(id, { prUrl: solution?.pr_url })} target="_blank" rel="noreferrer">Open a review report</a> with the reference.</p>
               </div>
             );
