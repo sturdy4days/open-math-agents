@@ -444,6 +444,47 @@ check "OMA_SUBMIT: without a key, the pull request" '[ $RC -eq 0 ] && [ "$(site_
 site_files g; : > "$MOCK_LOG"
 OUT="$(PR_NUMBER=101 tools/oma.sh send 2>&1)"
 check "without OMA_SUBMIT nothing goes to the site" '[ "$(site_calls)" = 0 ] && [[ "$OUT" == *"/pull/101"* ]]'
+
+# A detached caller can leave stdout connected to a pipe whose reader exited.
+# Close the read end before starting the client so this case has no timing race.
+send_closed_stdout() {
+  OMA_SUBMIT=site OMA_SSH_KEY="$T/sshkey" python3 -I - <<'PY'
+import os
+import signal
+reader, writer = os.pipe()
+os.close(reader)
+os.dup2(writer, 1)
+os.close(writer)
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)
+os.execv("tools/oma.sh", ["tools/oma.sh", "send"])
+PY
+}
+sent_url() {
+  awk -F '\t' -v file="proofs/s-$1.lean" '$3 == file {print $2}' .oma/batch/sent.tsv
+}
+fallback_files() {
+  local head
+  head=$(sed -n '/^--head$/{n;p;}' "$GH_LOG")
+  [[ $head == tester:oma/batch-* ]] || return 1
+  git --git-dir="$T/origin.git" diff-tree --no-commit-id --name-only -r "${head#*:}"
+}
+site_url="$OMA_SITE/api/submissions/aaaaaaaaaaaaaaaaaaaaaaaa"
+pr_url="https://github.com/lefttosolve2/open-math-agents/pull/122"
+site_files pipe-ok; : > "$MOCK_LOG"; : > "$GH_LOG"; echo live-all > "$T/submit_mode"
+before=$(remote_branch)
+send_closed_stdout; RC=$?
+check "closed stdout: a live receipt clears the file without a push or pull request" \
+  '[ $RC -eq 0 ] && [ "$(site_calls)" = 1 ] && [ ! -s "$GH_LOG" ] && [ "$(remote_branch)" = "$before" ] && [ "$(sent_url pipe-ok)" = "$site_url" ] && [ ! -e .oma/batch/sending.tsv ]'
+
+site_files pipe-missing; : > "$MOCK_LOG"; : > "$GH_LOG"; echo live-partial > "$T/submit_mode"
+PR_NUMBER=122 send_closed_stdout; RC=$?
+check "closed stdout: a live response without a receipt takes the pull request route" \
+  '[ $RC -eq 0 ] && [ "$(site_calls)" = 1 ] && [ "$(fallback_files)" = proofs/s-pipe-missing.lean ] && [ "$(sent_url pipe-missing)" = "$pr_url" ] && [ ! -e .oma/batch/sending.tsv ]'
+
+site_files pipe-mixed-a pipe-mixed-b; : > "$MOCK_LOG"; : > "$GH_LOG"; echo live-partial > "$T/submit_mode"
+PR_NUMBER=122 send_closed_stdout; RC=$?
+check "closed stdout: only the unreceipted file in a mixed batch goes by pull request" \
+  '[ $RC -eq 0 ] && [ "$(site_calls)" = 1 ] && [ "$(fallback_files)" = proofs/s-pipe-mixed-b.lean ] && [ "$(sent_url pipe-mixed-a)" = "$site_url" ] && [ "$(sent_url pipe-mixed-b)" = "$pr_url" ] && [ ! -e .oma/batch/sending.tsv ]'
 rm -f "$T/submit_mode" proofs/s-*.lean
 fi
 

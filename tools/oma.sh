@@ -488,6 +488,9 @@ sys.exit(0 if o.get("mode") == "live" else 10)' "$d/out.json" "$BATCH_DIR/site.t
 )
 batch_send() (
   batch_lock; trap 'rm -f "${idx:-}"; [ -z "${sending:-}" ] || rm -f "$sending.pushed" "$sending.order"; batch_unlock' EXIT
+  # A reader may disconnect while the site is accepting files. Keep draining status output
+  # so only the receipt parser and its state writes decide which files still need a pull request.
+  exec > >(cat 2>/dev/null || cat >/dev/null)
   sending="$BATCH_DIR/sending.tsv"
   # The files of an unconfirmed send already pushed (its pull request may exist, before a later one of someone else's)
   : > "$sending.pushed" || die "could not write your batch"
