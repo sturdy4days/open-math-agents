@@ -114,6 +114,12 @@ class H(BaseHTTPRequestHandler):
         if u.path.startswith("/api/problems/"):
             n = q.get("reduction", "1")
             return self.send(200, {"reductionSkeleton": f"import X\nnamespace OMA.R_{n}\ndef H1 : Prop := sorry\nend OMA.R_{n}\n"})
+        if u.path.startswith("/api/submissions/") and self.command == "GET":
+            report = os.path.join(os.path.dirname(LOG), "receipt_report.json")
+            if os.path.exists(report):
+                with open(report, encoding="utf-8") as source:
+                    return self.send(200, source.read())
+            return self.send(404, {"error": "not_found"})
         if u.path == "/api/submit" and self.command == "POST":
             # the site's intake: checks the signature with ssh-keygen (format and key, not GitHub), answers in the mode the
             # test asked for (a file "submit_mode" next to the log: shadow, live or an HTTP status)

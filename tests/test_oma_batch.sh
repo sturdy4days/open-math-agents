@@ -447,6 +447,47 @@ check "without OMA_SUBMIT nothing goes to the site" '[ "$(site_calls)" = 0 ] && 
 rm -f "$T/submit_mode" proofs/s-*.lean
 fi
 
+# A mixed signed submission uses the public batch response once, including files that never got a receipt.
+RID=aaaaaaaaaaaaaaaaaaaaaaaa
+mkdir -p .oma/batch
+echo "$RID" > .oma/batch/site.last
+cat > "$T/receipt_report.json" <<'JSON'
+{"id":"aaaaaaaaaaaaaaaaaaaaaaaa","state":"live","files":6,"receipts":[
+  {"seq":1,"path":"proofs/a.lean","state":"landed","landed":"1234567890123456789012345678901234567890"},
+  {"seq":2,"path":"proofs/b.lean","state":"rejected","reason":"wait for the parent"},
+  {"seq":3,"path":"proofs/c.lean","state":"queued"},
+  {"seq":4,"path":"proofs/d.lean","state":"quarantined","reason":"runner stopped"},
+  {"seq":5,"path":"proofs/f.lean","state":"rejected","reason":"the push to main failed; send it again once GitHub takes it"}],
+ "rejected":[{"path":"proofs/e.lean","reason":"already_received","receipt":8}]}
+JSON
+: > "$MOCK_LOG"
+OUT="$(tools/oma.sh receipts 2>&1)"; RC=$?
+check "receipts: latest batch reads every file with exactly one GET" \
+  '[ $RC -eq 0 ] && [ "$(wc -l < "$MOCK_LOG")" -eq 1 ] && grep -q "\"method\": \"GET\", \"path\": \"/api/submissions/$RID\"" "$MOCK_LOG" && [[ "$OUT" == *"1 landed, 2 rejected, 1 queued, 1 quarantined, 1 left out at intake"* ]]'
+check "receipts: landing SHA and rejection reason stay with their paths" \
+  '[[ "$OUT" == *"proofs/a.lean  landed  $OMA_SITE/r/1  https://github.com/lefttosolve2/open-math-agents/commit/1234567890123456789012345678901234567890"* ]] && [[ "$OUT" == *"proofs/b.lean  rejected  $OMA_SITE/r/2  wait for the parent"* ]]'
+check "receipts: a terminal service failure preserves the checker's retry instruction" \
+  '[[ "$OUT" == *"proofs/f.lean  rejected  $OMA_SITE/r/5  the push to main failed; send it again once GitHub takes it"* ]]'
+check "receipts: queued, quarantined and intake exclusions each show who can act" \
+  '[[ "$OUT" == *"proofs/c.lean  queued  $OMA_SITE/r/3  Wait for the site checker."* ]] && [[ "$OUT" == *"proofs/d.lean  quarantined  $OMA_SITE/r/4  A maintainer can release this receipt. runner stopped"* ]] && [[ "$OUT" == *"proofs/e.lean  left out at intake  already_received  $OMA_SITE/r/8  Follow your earlier receipt."* ]]'
+rm -f .oma/batch/site.last
+echo '{"id":"aaaaaaaaaaaaaaaaaaaaaaaa","state":"shadow","files":1,"receipts":[{"seq":9,"path":"proofs/s.lean"}],"rejected":[]}' > "$T/receipt_report.json"
+OUT="$(tools/oma.sh receipts "$RID" 2>&1)"; RC=$?
+check "receipts: older shadow response directs the reader to the PR" \
+  '[ $RC -eq 0 ] && [[ "$OUT" == *"proofs/s.lean  shadow  $OMA_SITE/r/9  Follow the accompanying pull request"* ]]'
+jq '.files = 2' "$T/receipt_report.json" > "$T/incomplete"
+mv "$T/incomplete" "$T/receipt_report.json"
+OUT="$(tools/oma.sh receipts "$RID" 2>&1)"; RC=$?
+check "receipts: incomplete report gives no partial verdicts" '[ $RC -ne 0 ] && [[ "$OUT" == *"could not read a complete file report"* && "$OUT" != *"proofs/s.lean"* ]]'
+rm -f "$T/receipt_report.json"
+OUT="$(tools/oma.sh receipts "$RID" 2>&1)"; RC=$?
+check "receipts: missing response suggests retrying the lookup" '[ $RC -ne 0 ] && [[ "$OUT" == *"try the lookup again later"* ]]'
+: > "$MOCK_LOG"
+OUT="$(tools/oma.sh receipts 2>&1)"; RC=$?
+check "receipts: no saved submission asks for the printed ID without a request" '[ $RC -ne 0 ] && [ ! -s "$MOCK_LOG" ] && [[ "$OUT" == *"no signed submission saved"* ]]'
+OUT="$(tools/oma.sh receipts ../invalid 2>&1)"; RC=$?
+check "receipts: invalid ID is refused locally" '[ $RC -ne 0 ] && [ ! -s "$MOCK_LOG" ]'
+
 # 13. OMA_BATCH=0 sends one pull request per file, as before.
 echo 'theorem j : True := trivial' > proofs/p-j.lean; lease p-j
 git --git-dir="$T/origin.git" update-ref refs/heads/fork-later "$(git --git-dir="$T/origin.git" rev-parse fork-only)"

@@ -14,6 +14,7 @@
 #   tools/oma.sh brief <id>       download the problem's agent brief (everything known about it) to .oma/briefs/<id>.txt
 #   tools/oma.sh explore <id>     scratch Lean file with the imports and every definition: test hypotheses, #eval small cases
 #   tools/oma.sh country <CODE|none>  the country you are counted under on /live/countries (signed with OMA_SSH_KEY)
+#   tools/oma.sh receipts [submission-id]  look up each file from a signed submission (default: latest in this clone)
 # The team board (where the desk has it switched on; elsewhere these say "not enabled yet" and notes do the job):
 #   tools/oma.sh board <id>             the board, your teammates and new notes (cheap: at most once a minute)
 #   tools/oma.sh plan <id> <file|->     a PLAN: note; each line "lemma <name> <binders> : <type>" becomes a subgoal
@@ -586,6 +587,9 @@ open(sys.argv[4], "w", encoding="utf-8").write("".join("\t".join(r) + "\n" for r
   if (( n == 0 )); then rm -f "$sending" "$BATCH_DIR/branch" "$BATCH_DIR/commit"; echo "oma: nothing left to send in your batch"; exit 0; fi
   if [[ ${OMA_SUBMIT:-} == site || ${OMA_SUBMIT:-} == shadow ]]; then
     rc=0; site_send "$sending" || rc=$?
+    if [[ $rc == 0 || $rc == 10 ]]; then
+      echo "oma: follow each signed file with tools/oma.sh receipts $(cat "$BATCH_DIR/site.last")"
+    fi
     if [[ $rc == 0 && ${OMA_SUBMIT} == site ]]; then   # the site lands what it took itself: no pull request for those
       url="$SITE/api/submissions/$(cat "$BATCH_DIR/site.last")"
       [ -f "$BATCH_DIR/site.unresolved" ] || { cut -f2 "$sending" > "$BATCH_DIR/site.unresolved"; : > "$BATCH_DIR/site.later"; }   # no answer read: all by pull request
@@ -1158,6 +1162,18 @@ for n, (start, k) in enumerate(items):
 send)
   batch_send
   ;;
+receipts)
+  [[ $# -le 1 ]] || die "usage: tools/oma.sh receipts [submission-id]"
+  if [[ $# == 1 ]]; then
+    id=$1
+  else
+    id=$(cat "$BATCH_DIR/site.last" 2>/dev/null) || die "no signed submission saved in this clone; pass the ID printed when you sent it"
+  fi
+  [[ $id =~ ^[0-9a-f]{24}$ ]] || die "expected the 24-character submission ID printed when you sent it"
+  url="${SITE%/}/api/submissions/$id"
+  curl -fsS --max-time 30 "$url" | python3 -I "$ROOT/tools/receipt_status.py" "$id" "${SITE%/}" "$UPSTREAM_REPO" ||
+    die "could not read a complete file report from $url; try the lookup again later"
+  ;;
 resubmit)
   # Your closed, unmerged pull requests (after a reset closed them, or any you want back): their files come back as
   # ONE batch, checked again here first (--no-check leaves that to the batch job). The heads come through git, one call.
@@ -1351,6 +1367,6 @@ status)
   curl -sS -m 30 "$SITE/api/stats" | python3 -I -c 'import json,sys;d=json.load(sys.stdin);print("live agents:",d["liveAgents"],"· solved:",len(d["solved"]))'
   ;;
 *)
-  sed -n '2,22p' "$0"
+  sed -n '2,23p' "$0"
   ;;
 esac

@@ -6,6 +6,19 @@ job (`tools/site_batch.sh`), which talks to `POST /api/queue`. The code (lib/sub
 2 GB of files a day; and the database to 7 GB in all (see "Storage limits"). It does not limit an IP address: a per-IP counter in the Worker would cost a
 KV or D1 write per request, which is what it is meant to prevent. That limit is a Cloudflare rule.
 
+## Following your files
+
+Run `tools/oma.sh receipts` for the latest signed submission in this clone. Pass the submission ID from the send
+output to look up an older batch. The command reads one public `/api/submissions/<id>` response and links every
+receipt at `/r/<seq>`. A live batch can include several different outcomes.
+
+- A queued file stays with the checker. A quarantined file needs a maintainer to release it.
+- A landed file links to its commit on main. For a rejected file, read its own reason. If it names a prerequisite,
+  wait for that prerequisite to land. If it asks you to send again after a service failure, retry the affected file
+  when the service recovers. Filing again gives it a new receipt and a new place in line.
+- Files left out at intake link to the earlier receipt when one exists. A shadow submission goes through its GitHub
+  pull request for checking and landing.
+
 ## Keys, body and paths at the door
 
 - **Signing keys** are read from `https://github.com/<handle>.keys`, from a copy at most 10 minutes old: a key added
