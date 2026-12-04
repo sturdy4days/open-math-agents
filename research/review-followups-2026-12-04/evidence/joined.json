@@ -1,0 +1,468 @@
+{
+  "chain": [
+    [
+      "efaa15df83e622063fb111197165d3762616097f",
+      "13:46:11",
+      "14:00:08",
+      0
+    ],
+    [
+      "b3223d37722a649bdaf4b1e7cb979f1fdbfe06b3",
+      "13:59:10",
+      "14:17:53",
+      23
+    ],
+    [
+      "8e4507f565e72a436ffb513e2875f3d2d50c0b82",
+      "14:13:37",
+      "14:42:10",
+      35
+    ],
+    [
+      "be0efff1e2de6e586ab57e1ba1eeb330ead4c422",
+      "14:33:11",
+      "15:00:35",
+      117
+    ],
+    [
+      "3fcc59bad5156744b369d5e5114629521123d137",
+      "14:50:32",
+      "15:21:02",
+      141
+    ],
+    [
+      "b9bef9249a1ec9c0ffdb9b3a6460a911373b4726",
+      "15:14:56",
+      "15:41:52",
+      82
+    ],
+    [
+      "7ac7228517490e96ae5f908ed730339bf52da1d6",
+      "15:41:45",
+      "16:12:21",
+      37
+    ]
+  ],
+  "windows": {
+    "14": {
+      "lines": 1013,
+      "groups": {
+        "count": 9,
+        "merges_total": 342,
+        "merges_per_group_p50": 37,
+        "fetch_p50": 16.115711131,
+        "build_p50": 1.91583468,
+        "push_p50": 40.394656778,
+        "push_p95": 64.803382485
+      },
+      "per_hour": [
+        {
+          "hour_utc": 14,
+          "merges": 342
+        }
+      ],
+      "runs": 515,
+      "prs": 436,
+      "run_ids": 442,
+      "markers": 351,
+      "merged_prs": 351,
+      "run_seconds": {
+        "p50": 269,
+        "p95": 517
+      },
+      "phases": [
+        {
+          "phase": "merged",
+          "n": 351,
+          "p50": 214,
+          "p95": 470,
+          "share": 76.5
+        },
+        {
+          "phase": "refs",
+          "n": 373,
+          "p50": 0,
+          "p95": 71,
+          "share": 6.5
+        },
+        {
+          "phase": "lintprep",
+          "n": 372,
+          "p50": 8,
+          "p95": 55,
+          "share": 4.9
+        },
+        {
+          "phase": "headref",
+          "n": 214,
+          "p50": 23,
+          "p95": 46,
+          "share": 4.4
+        },
+        {
+          "phase": "orderunknown",
+          "n": 221,
+          "p50": 18,
+          "p95": 63,
+          "share": 4.2
+        },
+        {
+          "phase": "end",
+          "n": 433,
+          "p50": 2,
+          "p95": 13,
+          "share": 2.5
+        },
+        {
+          "phase": "indexed",
+          "n": 372,
+          "p50": 1,
+          "p95": 2,
+          "share": 0.3
+        },
+        {
+          "phase": "prquery",
+          "n": 369,
+          "p50": 1,
+          "p95": 1,
+          "share": 0.2
+        },
+        {
+          "phase": "decide",
+          "n": 372,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.2
+        },
+        {
+          "phase": "lint",
+          "n": 372,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.1
+        },
+        {
+          "phase": "ordersame",
+          "n": 1,
+          "p50": 136,
+          "p95": 136,
+          "share": 0.1
+        },
+        {
+          "phase": "pr",
+          "n": 433,
+          "p50": 0,
+          "p95": 0,
+          "share": 0.0
+        },
+        {
+          "phase": "orderstart",
+          "n": 372,
+          "p50": 0,
+          "p95": 0,
+          "share": 0.0
+        },
+        {
+          "phase": "premerge",
+          "n": 372,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.0
+        },
+        {
+          "phase": "prfallback",
+          "n": 60,
+          "p50": 1,
+          "p95": 1,
+          "share": 0.0
+        },
+        {
+          "phase": "orderclear",
+          "n": 150,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.0
+        }
+      ]
+    },
+    "15": {
+      "lines": 874,
+      "groups": {
+        "count": 9,
+        "merges_total": 352,
+        "merges_per_group_p50": 45,
+        "fetch_p50": 12.426618962,
+        "build_p50": 6.749556573,
+        "push_p50": 39.074195318,
+        "push_p95": 109.364285401
+      },
+      "per_hour": [
+        {
+          "hour_utc": 15,
+          "merges": 352
+        }
+      ],
+      "runs": 473,
+      "prs": 426,
+      "run_ids": 431,
+      "markers": 352,
+      "merged_prs": 352,
+      "run_seconds": {
+        "p50": 414,
+        "p95": 704
+      },
+      "phases": [
+        {
+          "phase": "merged",
+          "n": 352,
+          "p50": 344,
+          "p95": 567,
+          "share": 74.0
+        },
+        {
+          "phase": "refs",
+          "n": 375,
+          "p50": 1,
+          "p95": 126,
+          "share": 8.0
+        },
+        {
+          "phase": "lintprep",
+          "n": 370,
+          "p50": 12,
+          "p95": 85,
+          "share": 5.9
+        },
+        {
+          "phase": "headref",
+          "n": 194,
+          "p50": 35,
+          "p95": 64,
+          "share": 4.2
+        },
+        {
+          "phase": "end",
+          "n": 429,
+          "p50": 2,
+          "p95": 25,
+          "share": 3.6
+        },
+        {
+          "phase": "orderunknown",
+          "n": 209,
+          "p50": 14,
+          "p95": 117,
+          "share": 3.6
+        },
+        {
+          "phase": "prquery",
+          "n": 374,
+          "p50": 1,
+          "p95": 2,
+          "share": 0.2
+        },
+        {
+          "phase": "decide",
+          "n": 370,
+          "p50": 1,
+          "p95": 2,
+          "share": 0.2
+        },
+        {
+          "phase": "indexed",
+          "n": 370,
+          "p50": 1,
+          "p95": 3,
+          "share": 0.2
+        },
+        {
+          "phase": "lint",
+          "n": 370,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.1
+        },
+        {
+          "phase": "pr",
+          "n": 429,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.0
+        },
+        {
+          "phase": "prfallback",
+          "n": 54,
+          "p50": 1,
+          "p95": 2,
+          "share": 0.0
+        },
+        {
+          "phase": "orderstart",
+          "n": 370,
+          "p50": 0,
+          "p95": 0,
+          "share": 0.0
+        },
+        {
+          "phase": "orderclear",
+          "n": 161,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.0
+        },
+        {
+          "phase": "premerge",
+          "n": 370,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.0
+        }
+      ]
+    },
+    "combined": {
+      "lines": 1887,
+      "groups": {
+        "count": 18,
+        "merges_total": 694,
+        "merges_per_group_p50": 41,
+        "fetch_p50": 13.73342837,
+        "build_p50": 2.747230327,
+        "push_p50": 39.074195318,
+        "push_p95": 109.364285401
+      },
+      "per_hour": [
+        {
+          "hour_utc": 14,
+          "merges": 342
+        },
+        {
+          "hour_utc": 15,
+          "merges": 352
+        }
+      ],
+      "runs": 988,
+      "prs": 857,
+      "run_ids": 868,
+      "markers": 703,
+      "merged_prs": 703,
+      "run_seconds": {
+        "p50": 290,
+        "p95": 674
+      },
+      "phases": [
+        {
+          "phase": "merged",
+          "n": 703,
+          "p50": 276,
+          "p95": 566,
+          "share": 75.0
+        },
+        {
+          "phase": "refs",
+          "n": 748,
+          "p50": 0,
+          "p95": 97,
+          "share": 7.4
+        },
+        {
+          "phase": "lintprep",
+          "n": 742,
+          "p50": 10,
+          "p95": 66,
+          "share": 5.5
+        },
+        {
+          "phase": "headref",
+          "n": 408,
+          "p50": 28,
+          "p95": 55,
+          "share": 4.3
+        },
+        {
+          "phase": "orderunknown",
+          "n": 430,
+          "p50": 15,
+          "p95": 82,
+          "share": 3.9
+        },
+        {
+          "phase": "end",
+          "n": 862,
+          "p50": 2,
+          "p95": 15,
+          "share": 3.1
+        },
+        {
+          "phase": "indexed",
+          "n": 742,
+          "p50": 1,
+          "p95": 3,
+          "share": 0.3
+        },
+        {
+          "phase": "prquery",
+          "n": 743,
+          "p50": 1,
+          "p95": 2,
+          "share": 0.2
+        },
+        {
+          "phase": "decide",
+          "n": 742,
+          "p50": 0,
+          "p95": 2,
+          "share": 0.2
+        },
+        {
+          "phase": "lint",
+          "n": 742,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.1
+        },
+        {
+          "phase": "pr",
+          "n": 862,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.0
+        },
+        {
+          "phase": "orderstart",
+          "n": 742,
+          "p50": 0,
+          "p95": 0,
+          "share": 0.0
+        },
+        {
+          "phase": "premerge",
+          "n": 742,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.0
+        },
+        {
+          "phase": "prfallback",
+          "n": 114,
+          "p50": 1,
+          "p95": 1,
+          "share": 0.0
+        },
+        {
+          "phase": "orderclear",
+          "n": 311,
+          "p50": 0,
+          "p95": 1,
+          "share": 0.0
+        },
+        {
+          "phase": "ordersame",
+          "n": 1,
+          "p50": 136,
+          "p95": 136,
+          "share": 0.0
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "runs": 988,
+  "outcomes": {
+    "exit 0": 862,
+    "rejected": 0,
+    "other exit": 126,
+    "of which retained for retry": 120
+  },
+  "held": {
+    "lines": 336,
+    "prs": 21
+  },
+  "failure_causes": [
+    [
+      "gh: The request could not be processed because too many files changed (HTTP N)",
+      37
+    ],
+    [
+      "(no detail)",
+      37
+    ],
+    [
+      "gh: HTTP N",
+      21
+    ],
+    [
+      "gh: haproxy queue timeout For more on scraping GitHub and how it may affect your",
+      13
+    ],
+    [
+      "unexpected end of JSON input",
+      9
+    ],
+    [
+      "git merge (2): already on main",
+      6
+    ],
+    [
+      "gh: Server Error (HTTP N)",
+      2
+    ],
+    [
+      "gh: Internal Server Error (HTTP N)",
+      1
+    ]
+  ],
+  "phases_ok_runs": [
+    {
+      "phase": "merged",
+      "n": 703,
+      "p50": 276,
+      "p95": 566,
+      "share": 75.0
+    },
+    {
+      "phase": "refs",
+      "n": 748,
+      "p50": 0,
+      "p95": 97,
+      "share": 7.4
+    },
+    {
+      "phase": "lintprep",
+      "n": 742,
+      "p50": 10,
+      "p95": 66,
+      "share": 5.5
+    },
+    {
+      "phase": "headref",
+      "n": 408,
+      "p50": 28,
+      "p95": 55,
+      "share": 4.3
+    },
+    {
+      "phase": "orderunknown",
+      "n": 430,
+      "p50": 15,
+      "p95": 82,
+      "share": 3.9
+    },
+    {
+      "phase": "end",
+      "n": 862,
+      "p50": 2,
+      "p95": 15,
+      "share": 3.1
+    },
+    {
+      "phase": "indexed",
+      "n": 742,
+      "p50": 1,
+      "p95": 3,
+      "share": 0.3
+    },
+    {
+      "phase": "prquery",
+      "n": 743,
+      "p50": 1,
+      "p95": 2,
+      "share": 0.2
+    },
+    {
+      "phase": "decide",
+      "n": 742,
+      "p50": 0,
+      "p95": 2,
+      "share": 0.2
+    },
+    {
+      "phase": "lint",
+      "n": 742,
+      "p50": 0,
+      "p95": 1,
+      "share": 0.1
+    },
+    {
+      "phase": "pr",
+      "n": 862,
+      "p50": 0,
+      "p95": 1,
+      "share": 0.0
+    },
+    {
+      "phase": "orderstart",
+      "n": 742,
+      "p50": 0,
+      "p95": 0,
+      "share": 0.0
+    },
+    {
+      "phase": "premerge",
+      "n": 742,
+      "p50": 0,
+      "p95": 1,
+      "share": 0.0
+    },
+    {
+      "phase": "prfallback",
+      "n": 114,
+      "p50": 1,
+      "p95": 1,
+      "share": 0.0
+    },
+    {
+      "phase": "orderclear",
+      "n": 311,
+      "p50": 0,
+      "p95": 1,
+      "share": 0.0
+    },
+    {
+      "phase": "ordersame",
+      "n": 1,
+      "p50": 136,
+      "p95": 136,
+      "share": 0.0
+    }
+  ],
+  "run_seconds_ok": {
+    "p50": 290,
+    "p95": 674
+  },
+  "group_commits": {
+    "count": 18,
+    "merges_total": 694,
+    "merges_per_group_p50": 41,
+    "fetch_p50": 13.73342837,
+    "build_p50": 2.747230327,
+    "push_p50": 39.074195318,
+    "push_p95": 109.364285401
+  },
+  "merges_per_hour": [
+    {
+      "hour_utc": 14,
+      "merges": 342
+    },
+    {
+      "hour_utc": 15,
+      "merges": 352
+    }
+  ],
+  "window": [
+    50408,
+    57595
+  ],
+  "busy_slots": null,
+  "queue": null,
+  "slots_allowed": []
+}

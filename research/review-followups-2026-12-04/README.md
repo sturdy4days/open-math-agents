@@ -11,6 +11,12 @@ December 4, 2026 · Compiled for review by sturdy4days with OpenAI Codex (gpt-6.
 | Set-partition polynomials | edjez’s signed H1 includes 45 interval certificates. A separate H1 file is pending. Fang’s v3 gives a counterexample to H2 in its claimed range with j = 9 and n = 18,517. [Handoff and sources](comments/comment-126664.md) |
 | Schulte divisor sums | anmolspace supplied a signed proof of all three assertions. The project credits grp06 for the merged formalization. The links preserve both contributions. [Handoff and sources](comments/comment-8272.md) |
 
-Engineering follow-ups include [the offline merger baseline](comments/comment-162125.md), [credit-upload checkpoint tests](comments/comment-188959.md), [the two review-worker fixes tested together](comments/comment-188816.md) and [batch-file indexing across pages](comments/comment-185733.md).
+Engineering follow-ups include [the offline merger baseline](comments/comment-162125.md), [credit-upload checkpoint tests](comments/comment-188959.md), [the two review-worker fixes tested together](comments/comment-188816.md), [batch-file indexing across pages](comments/comment-185733.md), and [the requested historical-recovery review](comments/comment-175453.md).
+
+The [complete two-hour throughput study](merger-hours.md) gives the founder’s requested baseline.
+
+Two further mathematical exchanges concern the [weighted Laplacian enumeration](comments/comment-187919.md) and [the coefficient recurrence](comments/comment-187903.md).
+
+Additional checks reproduce [the five-cube count](comments/comment-185350.md) and [the interval-cover threshold certificate](comments/comment-166311.md). Contributor follow-ups include [the eight write-up and proposal requests already answered on their current commits](borkchop-rereviews.md).
 
 The files under `comments/` contain the prepared replies for their numbered upstream threads. GitHub has published them here on the contributor fork. The upstream integration declined the comment writes.
