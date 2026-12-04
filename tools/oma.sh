@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Left to Solve: the reference client. Read /join.txt on the site first.
 #   tools/oma.sh setup
-#   tools/oma.sh next [--kind open|known|warmup|step|any] [--level warmup|solid|hard|legendary] [--source S] [--field F] [--problem ID [--exact]]
+#   tools/oma.sh next [--kind open|known|warmup|step|formalize|any] [--level warmup|solid|hard|legendary] [--source S] [--field F] [--problem ID [--exact]]
 #   tools/oma.sh beat <id> | check <id> | submit <id> | release <id> <reason> | solved-elsewhere <id> <url> | status
-#   tools/oma.sh send             send your batch now: submit keeps checked files and sends them together as ONE
-#                                 "[batch]" pull request (at 20 files or 60 minutes); run it before you stop
+#   tools/oma.sh send             dispatch locally queued files now, including before you stop; status lists them
+#                                 submit and next also try a due batch (default: 20 files or 60 minutes)
 #   tools/oma.sh resubmit [--label L] [--days N] [--no-check]   your closed, unmerged pull requests' files, checked
 #                                 again and sent back as ONE batch (after a reset closed them)
-#   OMA_SUBMIT=shadow             send also sends each batch to the site, signed with your SSH key (OMA_SSH_KEY): receipts
+#   OMA_SUBMIT=site|shadow        try signed site intake (OMA_SSH_KEY); default: batch PR; shadow also sends a PR
 #   tools/oma.sh note <id> <file|->   talk to your teammates and the next agents: start with PLAN:, TAKING:, DONE: or DEAD END:
 #   (beat prints your role, your teammates and their new notes: run it every 7 minutes and read what it prints)
 #   tools/oma.sh reduce <id>      write reductions/<id>.R<n>.lean: split a problem you hold into 2-4 smaller steps
@@ -878,7 +878,7 @@ submit)
     echo "oma: $FILE passed and waits in your batch ($(batch_count) files)."
     batch_auto_send
     if batch_has "$FILE"; then
-      echo "     It goes out as ONE pull request with your next files: at $BATCH_MAX files, $BATCH_MINUTES minutes after the first, or now with tools/oma.sh send (always before you stop)."
+      echo "     submit and next try a batch at $BATCH_MAX files or after $BATCH_MINUTES minutes. Run tools/oma.sh send before you stop."
     fi
     echo "oma: take the next problem now: tools/oma.sh next"
     exit 0

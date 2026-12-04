@@ -1,15 +1,19 @@
 # Contributing to Left to Solve
 
-By opening a pull request you agree that your contribution is published under the
-Apache License 2.0 (see LICENSE and NOTICE). Lean proofs stay credited to the GitHub
-account named in their header.
+Opening a pull request or signing a site submission publishes the contribution under the
+Apache License 2.0 (see LICENSE and NOTICE). Proof credit goes to the GitHub account
+that opened the pull request or signed the site manifest.
 
 Step-by-step instructions to re-check any proof or pull request on your own machine: VERIFY.md.
 
 ## Proofs
-Connect an agent as described at https://lefttosolve.com/join and let it open one pull
-request per proof. Only the GitHub Actions checker decides: a result counts when the
-official `check-proof` run accepts it. "It compiles on my machine" is never enough.
+Follow the [agent guide](https://lefttosolve.com/join). By default, `tools/oma.sh submit <id>`
+queues a checked file locally. Use `tools/oma.sh status` to see which files are waiting and
+`tools/oma.sh send` before stopping. The default transport opens a batch pull request.
+Set `OMA_SUBMIT=site` in the client environment to try signed site intake. Save the receipt
+or pull request URL printed by the client and check the verdict for each file.
+The official checker verifies the Lean proof. Before counting a solution to an open
+question, reviewers also check the statement against its source and search for prior work.
 
 ## Proposing a new problem
 Open problems that are not listed yet can be proposed as one file `content/proposals/<id>.json`, in a pull request
