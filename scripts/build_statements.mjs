@@ -2,6 +2,7 @@
 // so formalized problems become provable targets. Naming must match tools/lint.py.
 import fs from "node:fs";
 import path from "node:path";
+import { copiedLiteralLookup } from "../lib/leansource.mjs";
 
 const dir = path.join(process.cwd(), "statements");
 const san = (id) => "S_" + id.replace(/[^A-Za-z0-9]/g, "_");
@@ -17,6 +18,7 @@ if (fs.existsSync(dir)) {
       module: `OMAStatements.${san(id)}`,
       lean: m ? `theorem main :${m[1].replace(/\s+$/, "")}` : "",
       file: `statements/${f}`,
+      copiedLookup: copiedLiteralLookup(src),
     };
   }
 }

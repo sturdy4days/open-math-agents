@@ -211,6 +211,7 @@ const rows = all.map((p) => [
 ]);
 fs.mkdirSync(path.join(ROOT, "data", "gen"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "data", "gen", "cards.json"), JSON.stringify({
+  copiedLookups: Object.fromEntries(Object.entries(statements).filter(([, s]) => s.copiedLookup).map(([id, s]) => [id, s.copiedLookup])),
   meta: { ...catalog.meta, extra: extra.meta, extra2: e2.meta, extra3: e3.meta, moBuckets: MO_BUCKETS }, sources, kinds: KINDS, rows,
 }));
 

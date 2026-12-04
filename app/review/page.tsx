@@ -1,7 +1,7 @@
 import Link from "@/components/Link";
 import MathTitle from "@/components/MathTitle";
 import { getSolved, getSteps } from "@/lib/db";
-import { getProblem, getFullMany } from "@/lib/catalog";
+import { getProblem, getFullMany, copiedLookupOf } from "@/lib/catalog";
 import { parseStep } from "@/lib/steps";
 import { outcomeOf, communityCheckOf, communityChecked } from "@/lib/outcome";
 import { reviewReportUrl, reviewIssuesUrl } from "@/lib/reviewlinks";
@@ -23,7 +23,7 @@ const AI_SHOWN = 150;
 async function checksOf(ids: string[]): Promise<Map<string, StaticCheck[]>> {
   const timeout = new Promise<[]>((r) => setTimeout(() => r([]), 1500));
   const full = await Promise.race([getFullMany(ids).catch(() => []), timeout]);
-  return new Map(full.filter((f) => f.lean).map((f) => [f.id, staticChecks(f.lean)]));
+  return new Map(full.filter((f) => f.lean).map((f) => [f.id, staticChecks(f.lean, copiedLookupOf(f.id))]));
 }
 
 /**

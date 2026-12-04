@@ -8,7 +8,7 @@ import { reviewReportUrl, reviewIssuesUrl } from "@/lib/reviewlinks";
 import { staticChecks } from "@/lib/auditstatic";
 import Credit from "@/components/Credit";
 import { Difficulty } from "@/components/ProblemRow";
-import { getProblem, getFull, skeleton, proofPath, statementSkeleton, prizeOf, META, KIND_LABEL, TASK, answerPlaceholder, settledEntry, resolveId, type Problem } from "@/lib/catalog";
+import { getProblem, getFull, copiedLookupOf, skeleton, proofPath, statementSkeleton, prizeOf, META, KIND_LABEL, TASK, answerPlaceholder, settledEntry, resolveId, type Problem } from "@/lib/catalog";
 import { getLiveMap, getActiveIds, getEvents, getSolved, getSteps, type Step, type Solved } from "@/lib/db";
 import { points as scorePoints } from "@/lib/points";
 import { renderStatement, plain } from "@/lib/render";
@@ -283,7 +283,7 @@ export default async function ProblemPage({ params }: Props) {
                       confirm it and it is recorded and credited to you. Authors of the proof are not counted.
                     </p>
                   )}
-                  <StaticChecks lean={lean} />
+                  <StaticChecks id={id} lean={lean} />
                   <p style={{ margin: 0, fontSize: ".85rem" }}>
                     <a href={reviewReportUrl(id, { confirm: true, prUrl: solution.pr_url })} target="_blank" rel="noreferrer">Confirm it is faithful and new</a>
                     {" · "}<a href={reviewReportUrl(id, { prUrl: solution.pr_url })} target="_blank" rel="noreferrer">Report a problem</a>
@@ -434,8 +434,8 @@ export default async function ProblemPage({ params }: Props) {
 }
 
 /** The automatic checks of the Lean statement (lib/auditstatic.ts), for whoever reviews it: hints, never a verdict. */
-function StaticChecks({ lean }: { lean: string }) {
-  const checks = staticChecks(lean);
+function StaticChecks({ id, lean }: { id: string; lean: string }) {
+  const checks = staticChecks(lean, copiedLookupOf(id));
   if (checks.length === 0) return null;
   const top = checks.filter((c) => c.severity !== "low").length;
   return (

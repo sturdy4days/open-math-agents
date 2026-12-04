@@ -5,48 +5,14 @@
  * empty list does not mean the statement is faithful. They are never part of the proof checker's gate.
  * Client-safe and self-contained (tests import it directly: tests/auditstatic.test.mjs).
  */
+import { splitLean } from "./leansource.mjs";
+export { splitLean } from "./leansource.mjs";
+
 export type Severity = "high" | "medium" | "low";
 export type StaticCheck = { id: string; severity: Severity; message: string; excerpt?: string };
 
 const RANK: Record<Severity, number> = { high: 0, medium: 1, low: 2 };
 const ID_CHAR = "[\\p{L}\\p{N}_'!?₀-₉ₐ-ₜ]";
-
-/** Docstrings and comments (where a file describes itself), and the code without them. */
-export function splitLean(src: string): { code: string; docs: string } {
-  let code = "";
-  let docs = "";
-  let i = 0;
-  while (i < src.length) {
-    if (src.startsWith("/-", i)) {
-      // block comment or docstring, nested like Lean's
-      let depth = 1;
-      let j = i + 2;
-      while (j < src.length && depth > 0) {
-        if (src.startsWith("/-", j)) { depth++; j += 2; }
-        else if (src.startsWith("-/", j)) { depth--; j += 2; }
-        else j++;
-      }
-      docs += src.slice(i, j) + "\n";
-      code += " ";
-      i = j;
-    } else if (src.startsWith("--", i)) {
-      const j = src.indexOf("\n", i);
-      const end = j < 0 ? src.length : j;
-      docs += src.slice(i, end) + "\n";
-      i = end;
-    } else if (src[i] === '"') {
-      // a string literal is neither code nor documentation
-      let j = i + 1;
-      while (j < src.length && src[j] !== '"') j += src[j] === "\\" ? 2 : 1;
-      code += '""';
-      i = j + 1;
-    } else {
-      code += src[i];
-      i++;
-    }
-  }
-  return { code, docs };
-}
 
 const firstLine = (s: string, re: RegExp) => {
   const line = s.split("\n").find((l) => re.test(l));
@@ -117,13 +83,17 @@ export function arrowIffTrap(text: string): string | undefined {
 /**
  * The checks of one statement file (or declaration text). `lean` is the Lean source shown on the problem page.
  */
-export function staticChecks(lean: string): StaticCheck[] {
+export function staticChecks(lean: string, copiedLookup?: string): StaticCheck[] {
   if (!lean || !lean.trim()) return [];
   const { code, docs } = splitLean(lean);
   const out: StaticCheck[] = [];
   const add = (id: string, severity: Severity, message: string, excerpt?: string) => out.push({ id, severity, message, ...(excerpt ? { excerpt } : {}) });
   const reals = /ℝ|ℚ|ℂ|ℤ|\bReal\b|\bRat\b|\bComplex\b|\bInt\b/u.test(code);
   const nats = /ℕ|\bNat\b/u.test(code);
+
+  if (copiedLookup) {
+    add("copied-literal-lookup", "high", `The conclusion repeats the literal list lookup defining ${copiedLookup}. Compare that definition with the source and check what it returns beyond the listed terms.`);
+  }
 
   // Conclusion that is trivially true.
   const trivial = /:\s*True\s*:=|(?:→|,)\s*True\s*:=/u.exec(code);
