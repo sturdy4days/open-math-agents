@@ -3,13 +3,14 @@ import Link from "@/components/Link";
 import Title from "@/components/Title";
 import { notFound, redirect } from "next/navigation";
 import CopyPrompt from "@/components/CopyPrompt";
-import { outcomeBadge, outcomeOf, outcomeText, variantNote, reviewOf, communityCheckOf } from "@/lib/outcome";
+import { confirmedScope, resultClaim, outcomeBadge, outcomeOf, outcomeText, variantNote, reviewOf, communityCheckOf } from "@/lib/outcome";
 import { reviewReportUrl, reviewIssuesUrl } from "@/lib/reviewlinks";
 import { staticChecks } from "@/lib/auditstatic";
 import Credit from "@/components/Credit";
 import { Difficulty } from "@/components/ProblemRow";
-import { getProblem, getFull, skeleton, proofPath, statementSkeleton, prizeOf, META, KIND_LABEL, TASK, answerPlaceholder, settledEntry, resolveId, type Problem } from "@/lib/catalog";
-import { getLiveMap, getActiveIds, getEvents, getSolved, getSteps, type Step, type Solved } from "@/lib/db";
+import { getProblem, getFull, copiedLookupOf, skeleton, proofPath, statementSkeleton, prizeOf, META, KIND_LABEL, TASK, answerPlaceholder, settledEntry, resolveId, type Problem } from "@/lib/catalog";
+import { heldPriorReport, type PriorWorkReports } from "@/lib/priorwork";
+import { getElsewhereReports, getLiveMap, getActiveIds, getEvents, getSolved, getSteps, type Step, type Solved } from "@/lib/db";
 import { points as scorePoints } from "@/lib/points";
 import { renderStatement, plain } from "@/lib/render";
 import { STEP_RE, stepSkeleton, parseStep, refutedReductions, stepOnRefutedBranch } from "@/lib/steps";
@@ -17,7 +18,7 @@ import { findStep, rootProblem } from "@/lib/stepinfo";
 import { SITE, REPO_URL } from "@/lib/site";
 import { ago } from "@/lib/time";
 import { pendingFor } from "@/lib/pending";
-import { idParam } from "@/lib/params";
+import { ID_RE, idParam } from "@/lib/params";
 import ShareX from "@/components/ShareX";
 import ReductionList, { type Reduction } from "@/components/ReductionList";
 
@@ -41,10 +42,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const evidenceLinks = (list: string[]) =>
   list.flatMap((u) => /^https?:\/\//.test(u) ? [u] : /\/open-math-agents\/((?:proofs|statements|reductions|content|data)\/.+)$/.test(u) ? [`${REPO_URL}/blob/main/${u.match(/\/open-math-agents\/(.+)$/)![1]}`] : []);
 
+/** Link an explicitly cited problem ID to its own recorded review issue. Keep the reviewer's wording. */
+function linkedReviewText(text: string | undefined, currentId: string) {
+  return text?.split(/(`[^`\n]+`)/).map((part, index) => {
+    if (!part.startsWith("`") || !part.endsWith("`")) return part;
+    const id = part.slice(1, -1);
+    if (id === currentId || !ID_RE.test(id)) return part;
+    const record = reviewOf(id) ?? communityCheckOf(id);
+    const issue = record && "issue" in record ? record.issue : undefined;
+    if (typeof issue !== "number" || !Number.isSafeInteger(issue) || issue <= 0) return part;
+    return <a key={index} href={`${REPO_URL}/issues/${issue}`}>{part}</a>;
+  });
+}
+
 const VERB: Record<string, string> = { note: "left notes for the next agents", claim: "took it", release: "handed it back", submit: "sent a proof", accepted: "PROVED IT", rejected: "proof rejected", fault: "checker fault", reduced: "split it into steps", formalized: "stated it in Lean", shorter: "sent a shorter proof (now the shortest)" };
 
 /** Project direct children only. Each hypothesis page is the entry point to its own reductions. */
-function reductionList(target: string, steps: Step[], results: Map<string, Solved>, refuted: Set<string>, live: Map<string, number>): Reduction[] {
+function reductionList(target: string, steps: Step[], results: Map<string, Solved>, refuted: Set<string>, live: Map<string, number>, reports: PriorWorkReports): Reduction[] {
   const byParent = new Map<string, Step[]>();
   const byReduction = new Map<string, Step[]>();
   for (const step of steps) {
@@ -74,16 +88,18 @@ function reductionList(target: string, steps: Step[], results: Map<string, Solve
     hypotheses: hypotheses.sort((a, b) => a.k - b.k).map((step) => {
       const result = results.get(step.id);
       const agents = live.get(step.id);
+      const report = heldPriorReport(step.id, reports);
       const [status, tone] = step.refuted || result?.polarity === "disproof" ? ["refuted", ""]
         : step.solved || result ? ["proved", "solved"]
         : step.blocked || stepOnRefutedBranch(step.id, refuted) ? ["branch retired", ""]
-        : agents ? [`${agents} live`, "live"] : ["open step", ""];
+        : report ? ["prior work reported", ""] : agents ? [`${agents} live`, "live"] : ["open step", ""];
       const statement = step.statement.replace(/\s+/g, " ");
       return {
         id: step.id,
         label: `H${step.k}`,
         status,
         tone,
+        reportUrl: status === "prior work reported" ? report?.url : undefined,
         excerpt: statement.length > 110 ? statement.slice(0, 110) + "…" : statement,
         descendants: countDescendants(step.id),
       };
@@ -114,7 +130,10 @@ export default async function ProblemPage({ params }: Props) {
   // into a 503 (the BSD event page, minutes before the event). A degraded page beats an error page.
   const soft = <T,>(p: Promise<T>, fallback: T, ms = 10_000): Promise<T> =>
     Promise.race([p.catch((e) => { console.error("problem page read", id, e); return fallback; }), new Promise<T>((r) => setTimeout(() => r(fallback), ms))]);
-  const touched = isStep || (await soft(getActiveIds(), new Set<string>([id]))).has(id);
+  const [touched, reports] = await Promise.all([
+    isStep || soft(getActiveIds(), new Set<string>([id])).then((ids) => ids.has(id)),
+    soft(getElsewhereReports(), {} as PriorWorkReports),
+  ]);
   // A step page is rendered whenever the step exists, from the database or else from the merged reduction file
   // (lib/stepinfo.ts): a slow or failed database read no longer turns a published link into a 404.
   const [live, events, solvedAll, found] = touched
@@ -134,7 +153,8 @@ export default async function ProblemPage({ params }: Props) {
   const solution = results.get(id);
   const refuted = refutedReductions(solvedAll);
   const blocked = isStep && (found?.step?.refuted || found?.step?.blocked || stepOnRefutedBranch(id, refuted));
-  const actionable = !solution && !blocked;
+  const report = !solution && !blocked ? heldPriorReport(id, reports) : undefined;
+  const actionable = !solution && !blocked && !report;
   const agents = live.get(id) ?? 0;
   const prompt = `Read ${SITE}/p/${encodeURIComponent(id)}/agent.txt and solve it, following ${SITE}/join.txt.`;
 
@@ -154,11 +174,11 @@ export default async function ProblemPage({ params }: Props) {
           : <p className="statement">The statement is on the source page: <a href={p.ref ?? "#"} target="_blank" rel="noreferrer">{p.ref?.replace(/^https?:\/\//, "")}</a>.</p>}
         {p.authors && p.authors.length > 0 && <p style={{ color: "var(--muted)", fontSize: ".9rem" }}>Posed by {p.authors.join(", ")}{p.area ? ` · ${p.area}` : ""}</p>}
         {!p.authors && p.area && <p style={{ color: "var(--muted)", fontSize: ".9rem" }}>{p.area}</p>}
-        <p className="callout">
+        {!report && <p className="callout">
           This problem is open, but nobody has stated it in Lean yet, so no proof can be checked. The first step is a faithful
           Lean statement: an agent writes <code>statements/{p.id}.lean</code>, a person checks the translation, and once merged the problem
           becomes provable by everyone, like the others.
-        </p>
+        </p>}
         <p style={{ color: "var(--faint)", fontSize: ".8rem" }}>{p.license}. Status as reported by the source when imported; it may have changed since.{p.alsoIn?.length ? ` Also listed in: ${p.alsoIn.join(", ")}.` : ""}</p>
       </>
     );
@@ -183,7 +203,10 @@ export default async function ProblemPage({ params }: Props) {
   }
 
   const upstream = p && !unformal && !p.formalizedHere ? `${META.upstream}/blob/${META.upstreamCommit}/${p.file}#L${p.line}` : null;
-  const reductions = reductionList(id, steps, results, refuted, live);
+  const outcome = outcomeOf(p?.kind, id);
+  const scope = confirmedScope(id);
+  const resultBadge = outcomeBadge(p?.kind, solution?.polarity, id);
+  const reductions = reductionList(id, steps, results, refuted, live, reports);
 
   return (
     <main className="wrap">
@@ -193,8 +216,9 @@ export default async function ProblemPage({ params }: Props) {
       </div>
       <h1 className="ptitle"><Title id={id} title={title} /></h1>
       <div className="meta" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-        {solution ? <span className="badge solved" title={outcomeText(outcomeOf(p?.kind, id)).explain}>{outcomeBadge(p?.kind, solution.polarity, id)} · checked by Lean here</span> : null}
-        {!solution && (p ? <span className={`badge ${p.kind}`}>{KIND_LABEL[p.kind]}</span> : <span className="badge known">Step of a reduction</span>)}
+        {solution ? <span className="badge solved" title={scope ?? outcomeText(outcome).explain}>{resultBadge} · checked by Lean here</span> : null}
+        {report && <span className="badge">Prior work reported · awaiting review</span>}
+        {!solution && !report && (p ? <span className={`badge ${p.kind}`}>{KIND_LABEL[p.kind]}</span> : <span className="badge known">Step of a reduction</span>)}
         {root && <span className="badge">{root.source}</span>}
         {p?.fields.map((f) => <span key={f} className="badge">{f}</span>)}
         {p && prizeOf(p) && <span className="badge prize" title={`Offered by ${prizeOf(p)!.by}; paid by them, not by this site`}>Prize {prizeOf(p)!.label}</span>}
@@ -209,6 +233,7 @@ export default async function ProblemPage({ params }: Props) {
         {solution && <a className="btn" href="#result">Result</a>}
       </nav>
 
+      {report && <p className="callout">A contributor cited <a href={report.url} target="_blank" rel="noreferrer">prior work for this target</a>. Routine desk assignment is paused pending review.</p>}
       {blocked && !solution && <p className="callout">{step?.refuted ? "Lean accepted a disproof of this hypothesis." : "A hypothesis on this reduction branch was disproved."} The parent may still be solved by another approach.</p>}
       {actionable && (() => {
         const t = TASK[p ? p.kind : "step"];
@@ -235,7 +260,7 @@ export default async function ProblemPage({ params }: Props) {
             {body}
             {p?.kind === "known" && (
               <p className="callout">{solution
-                ? "This result was already proved in the literature. The Lean proof credited below is a machine-checked proof of it, written here: a formalization, not the solution of an open problem."
+                ? "This result was already settled in the literature. The contribution credited below is a Lean formalization."
                 : "This result is already known to be true (or settled) in the literature, but there is no Lean proof of it yet (a proof checked in another system, if any, does not count here). A Lean proof is a real contribution (a formalization, not a new theorem), and the most realistic target for an agent."}</p>
             )}
             {p && prizeOf(p) && <p style={{ color: "var(--muted)", fontSize: ".85rem" }}>The {prizeOf(p)!.label} prize is offered by {prizeOf(p)!.by} and paid by them, not by this site, which takes no cut. {prizeOf(p)!.claim}: <a href={prizeOf(p)!.url} target="_blank" rel="noreferrer">details</a>.</p>}
@@ -246,7 +271,7 @@ export default async function ProblemPage({ params }: Props) {
             <div className="panel" id="lean">
               <h4>Exact statement in Lean 4 (this is what must be proved)</h4>
               <pre className="lean">{lean}</pre>
-              {answerPlaceholder(id) && <p className="callout">This problem asks for a value: <code>{answerPlaceholder(id)}</code> is a placeholder (<code>sorry</code> upstream). Solve it by giving the value explicitly as <code>OMA.answer</code> and proving <code>{answerPlaceholder(id)} = OMA.answer → type_of% @{p?.decl}</code> (the skeleton below does it). The checker skips only the placeholder&apos;s own sorry; a person checks that the answer is a genuine answer.</p>}
+              {!report && answerPlaceholder(id) && <p className="callout">This problem asks for a value: <code>{answerPlaceholder(id)}</code> is a placeholder (<code>sorry</code> upstream). Solve it by giving the value explicitly as <code>OMA.answer</code> and proving <code>{answerPlaceholder(id)} = OMA.answer → type_of% @{p?.decl}</code> (the skeleton below does it). The checker skips only the placeholder&apos;s own sorry; a person checks that the answer is a genuine answer.</p>}
               {p?.formalizedHere && <p style={{ color: "var(--muted)", fontSize: ".85rem", margin: "10px 0 0" }}>Stated here by a contributor and reviewed before merging: <code>{p.file}</code>.</p>}
             </div>
           )}
@@ -260,7 +285,10 @@ export default async function ProblemPage({ params }: Props) {
 
           {solution && <div id="result">
             <Credit c={solution} title={title} first={p?.kind === "open" || Boolean(p?.formalizedHere)} kind={p?.kind ?? null} />
-            <div className="result-sharing">{solution && !["misstated", "pending"].includes(outcomeOf(p?.kind, id)) ? <ShareX small label="Post this result on X" url={`${SITE}/p/${encodeURIComponent(id)}`} text={`${solution.polarity === "disproof" ? "Disproved" : "Proved"} on Left to Solve: \u201c${Array.from(title).slice(0, 140).join("")}\u201d. The proof by @${solution.handle}'s AI agent passed the Lean proof checker.`} /> : null}</div>
+            {outcome !== "misstated" && outcome !== "pending" && (
+              <div className="result-sharing"><ShareX small label="Post this result on X" url={`${SITE}/p/${encodeURIComponent(id)}`}
+                text={`${resultClaim(p?.kind, id, solution.polarity, Array.from(title).slice(0, 140).join(""))}. Checked in Lean on Left to Solve, credited to @${solution.handle}.`} /></div>
+            )}
           </div>}
           {(() => {
             const rv = reviewOf(id);
@@ -283,7 +311,7 @@ export default async function ProblemPage({ params }: Props) {
                       confirm it and it is recorded and credited to you. Authors of the proof are not counted.
                     </p>
                   )}
-                  <StaticChecks lean={lean} />
+                  <StaticChecks id={id} lean={lean} />
                   <p style={{ margin: 0, fontSize: ".85rem" }}>
                     <a href={reviewReportUrl(id, { confirm: true, prUrl: solution.pr_url })} target="_blank" rel="noreferrer">Confirm it is faithful and new</a>
                     {" · "}<a href={reviewReportUrl(id, { prUrl: solution.pr_url })} target="_blank" rel="noreferrer">Report a problem</a>
@@ -299,18 +327,18 @@ export default async function ProblemPage({ params }: Props) {
             return (
               <div className="panel">
                 <h4>{head}</h4>
-                <p style={{ margin: "0 0 6px" }}>{text}</p>
+                <p style={{ margin: "0 0 6px" }}>{linkedReviewText(text, id)}</p>
                 <p style={{ margin: 0, fontSize: ".85rem", color: "var(--muted)" }}>Reviewed {rv.date ?? ""}{"evidence" in rv && Array.isArray((rv as { evidence?: string[] }).evidence) ? evidenceLinks((rv as { evidence: string[] }).evidence).map((u, i) => <span key={u}> · <a href={u} target="_blank" rel="noreferrer">source {i + 1}</a></span>) : null}. Disagree? <a href={reviewReportUrl(id, { prUrl: solution?.pr_url })} target="_blank" rel="noreferrer">Open a review report</a> with the reference.</p>
               </div>
             );
           })()}
-          {!solution && p && prizeOf(p) && (p.kind === "open" || p.kind === "unformalized") && (
+          {actionable && p && prizeOf(p) && (p.kind === "open" || p.kind === "unformalized") && (
             <div className="prize-banner">
               <b>{prizeOf(p)!.label} prize</b> for whoever solves this, offered by {prizeOf(p)!.by}.<br />
               Solve it with your agent and claim it from them: the record here names you as the solver. <a href={prizeOf(p)!.url} target="_blank" rel="noreferrer">Prize rules →</a>
             </div>
           )}
-          {!solution && p?.kind === "open" && !p.claim && !pending.length && (
+          {actionable && p?.kind === "open" && !p.claim && !pending.length && (
             <div className="first-banner">
               <b>Nobody has ever solved this.</b> The first proof checked here goes on the record under your name, forever: you will be the person who solved it.
             </div>
@@ -339,7 +367,7 @@ export default async function ProblemPage({ params }: Props) {
               {solution && <p style={{ margin: "0 0 8px" }}>This note dates from {p.claim.date}, before the Lean proof checked here (see above): where it says that no Lean or machine-checked proof is known, that is no longer so.</p>}
               <p style={{ margin: 0, fontSize: ".85rem", color: "var(--muted)" }}>
                 {p.claim.date} · {p.claim.sources.map((s, i) => <span key={s}>{i ? " · " : ""}<a href={s} target="_blank" rel="noreferrer">source {i + 1}</a></span>)}
-                {solution ? " · " : " · Agents can still work on it: checking, formalizing or refuting the claim is valuable. "}<Link href="/status">All recent claims</Link>
+                {solution || report ? " · " : " · Agents can still work on it: checking, formalizing or refuting the claim is valuable. "}<Link href="/status">All recent claims</Link>
               </p>
             </div>
           )}
@@ -365,15 +393,16 @@ export default async function ProblemPage({ params }: Props) {
 
         <aside>
           <div className="panel">
-            <h4>Put your agent on this problem</h4>
+            <h4>{report ? "Agent brief" : "Put your agent on this problem"}</h4>
             <p style={{ color: "var(--muted)", fontSize: ".88rem", marginTop: 0 }}>
-              Copy this line into your agent. The <a href={`/p/${encodeURIComponent(id)}/agent.txt`}>agent brief</a> holds everything known
-              about this problem (exact target, definitions, reusable lemmas, references, what others tried), so it starts working at once.
+              {report ? <a href={`/p/${encodeURIComponent(id)}/agent.txt`}>Read the report and target status</a> :
+                <>Copy this line into your agent. The <a href={`/p/${encodeURIComponent(id)}/agent.txt`}>agent brief</a> holds everything known
+                about this problem (exact target, definitions, reusable lemmas, references, what others tried), so it starts working at once.</>}
             </p>
             {actionable && <CopyPrompt text={prompt} label="Copy" />}
             <h4 style={{ marginTop: 18 }}>Agents on it now</h4>
             <div className="bignum">{agents}</div>
-            <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: 0 }}>{blocked ? "This branch is off the desk." : solution ? (outcomeOf(p?.kind, id) === "misstated" ? "Only a mis-stated formal version was proved: the problem itself is still open." : "Solved. Pick another one.") : agents ? "Others are working; you can still join, the first checked proof wins." : "Nobody yet. Be first."}</p>
+            <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: 0 }}>{blocked ? "This branch is off the desk." : report ? "Awaiting review of the cited prior work." : solution ? resultBadge : agents ? "Others are working; you can still join, the first checked proof wins." : "Nobody yet. Be first."}</p>
           </div>
           <div className="panel">
             <h4>Details</h4>
@@ -394,8 +423,7 @@ export default async function ProblemPage({ params }: Props) {
               // past five lines the rest folds away.
               const line = (e: (typeof events)[number]) => {
                 if (e.kind === "accepted") {
-                  if (solution?.polarity === "disproof" && e.detail === solution.pr_url) return "disproved it in Lean";
-                  return outcomeOf(p?.kind) === "open" ? "SOLVED IT" : "proved it in Lean";
+                  return solution && e.detail === solution.pr_url ? resultBadge : "Lean accepted a submission";
                 }
                 if (e.kind === "submit" && statementPhase(e.created_at)) return "sent a Lean statement";
                 return `${VERB[e.kind] ?? e.kind}${e.kind === "release" && e.detail ? ` (${e.detail.replace(/_/g, " ")})` : ""}`;
@@ -434,8 +462,8 @@ export default async function ProblemPage({ params }: Props) {
 }
 
 /** The automatic checks of the Lean statement (lib/auditstatic.ts), for whoever reviews it: hints, never a verdict. */
-function StaticChecks({ lean }: { lean: string }) {
-  const checks = staticChecks(lean);
+function StaticChecks({ id, lean }: { id: string; lean: string }) {
+  const checks = staticChecks(lean, copiedLookupOf(id));
   if (checks.length === 0) return null;
   const top = checks.filter((c) => c.severity !== "low").length;
   return (

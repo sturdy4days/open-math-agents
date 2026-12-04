@@ -63,8 +63,15 @@ const OV = new Map(OVERRIDES.map((o) => [o.id, o]));
 type CardRow = [string, string, number, number, string[], string[], number, number, string | null, number, number | null, string, number];
 const cards = cardsRaw as unknown as {
   meta: { upstream: string; upstreamCommit: string; license: string; counts: Record<"open" | "known" | "warmup", number>; total: number; extra: unknown; extra2: unknown; extra3: unknown; moBuckets: number };
+  copiedLookups?: Record<string, string>;
   sources: string[]; kinds: Kind[]; rows: CardRow[];
 };
+
+/** Evidence gathered from complete merged files before their theorem excerpts are put in D1. */
+const COPIED_LOOKUPS = new Map(Object.entries(cards.copiedLookups ?? {}));
+export function copiedLookupOf(id: string): string | undefined {
+  return COPIED_LOOKUPS.get(id);
+}
 
 // Identical field lists share one array (46k problems, a few hundred distinct lists): saves several MB of heap.
 const FIELD_LISTS = new Map<string, string[]>();

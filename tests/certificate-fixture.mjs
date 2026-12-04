@@ -9,6 +9,7 @@ export const coauthor = "fixture-reducer";
 export const ids = {
   pending: "cert-fixture-pending",
   proof: "cert-fixture-proof",
+  scoped: "cert-fixture-scoped",
   pendingKnown: "cert-fixture-pending-known",
   known: "cert-fixture-known",
   flagged: "cert-fixture-flagged",
@@ -106,7 +107,8 @@ function prepare(phase) {
   const confirmed = [ids.proof, ids.refutation, ids.reduction, ids.settled,
     phase === "initial" ? ids.transition : ids.pending];
   put("content/open_review.json", {
-    confirmed: Object.fromEntries(confirmed.map(id => [id, { date: now }])),
+    confirmed: { ...Object.fromEntries(confirmed.map(id => [id, { date: now }])),
+      [ids.scoped]: { date: now, scope: "the second part of the fixture question" } },
     flagged: Object.fromEntries([ids.flagged, ids.outage].map(id => [id, { reason: "Faithful statement, but a loophole." }])),
     known: Object.fromEntries([ids.known, ...(phase === "transition" ? [ids.pendingKnown] : [])]
       .map(id => [id, { reason: "Fixture prior work." }])),

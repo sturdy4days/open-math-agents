@@ -14,6 +14,7 @@ export type Reduction = {
     label: string;
     status: string;
     tone: string;
+    reportUrl?: string;
     excerpt: string;
     descendants: number;
   }[];
@@ -44,7 +45,7 @@ function ReductionBranch({ branch }: { branch: Reduction }) {
             <li key={step.id}>
               <div className="reduction-step-heading">
                 <Link href={href}>{step.label}</Link>
-                <span className={`badge ${step.tone}`}>{step.status}</span>
+                {step.reportUrl ? <a className="badge" href={step.reportUrl} target="_blank" rel="noreferrer">{step.status}</a> : <span className={`badge ${step.tone}`}>{step.status}</span>}
               </div>
               {step.excerpt && <code>{step.excerpt}</code>}
               {step.descendants > 0 && (

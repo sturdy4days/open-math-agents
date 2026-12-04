@@ -3228,9 +3228,11 @@
    "evidence": [
     "https://oeis.org/A001764",
     "https://arxiv.org/abs/math/0211213",
-    "https://permpal.com/perms/basis/2431_45231/"
+    "https://permpal.com/perms/basis/2431_45231/",
+    "https://github.com/lefttosolve2/open-math-agents/pull/18871"
    ],
-   "note": "The statement is the conjunction of Callan's conjecture (permutations of [n+1] avoiding 4231 and 42513 that end with an ascent are counted by C(3n,n)/(2n+1)) and Burstein's conjecture (sum-indecomposable (2431,45231)-avoiders of size n+1). Callan's final-ascent refinement is not in Albert et al. (2003), who count only all and sum-indecomposable avoiders. The proof's 'strict jump queue' refinement is new work. Caveat: Burstein's part follows from PermPAL's verified 2022 specification for the symmetric class Av(1342,13254). I checked that 1 - 1/F reproduces the ternary numbers. So that half was implicitly settled, but nobody had stated it."
+   "note": "The checked proof covers two identities. Callan's refinement counts the permutations of size n+1 avoiding 4231 and 42513 that end with an ascent, for n ≥ 1. Their count is binomial(3n,n)/(2n+1). The refinement uses a strict jump queue and goes beyond the enumeration of the avoidance class by Albert et al. Burstein's identity counts the sum-indecomposable (2431,45231)-avoiders of size n+1 for n ≥ 0. The review traced this count to PermPAL's 2022 specification for the symmetry-equivalent class Av(1342,13254). For this sum-closed class, put xT = 1 − 1/F, where F is the generating function for all avoiders. PermPAL’s equation then gives T = 1 + xT³, the ternary-tree generating function with the required shift.",
+   "scope": "Callan’s final-ascent enumeration for permutations avoiding 4231 and 42513"
   },
   "oeis-a384539": {
    "date": "2026-11-28",
@@ -18877,10 +18879,13 @@
    "evidence": [
     "https://arxiv.org/abs/1701.08900",
     "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Arxiv/1701.08900/SecondMoment.lean",
-    "https://arxiv.org/abs/1701.08900",
-    "https://github.com/google-deepmind/formal-conjectures/issues/7844"
+    "https://github.com/google-deepmind/formal-conjectures/issues/7844",
+    "https://github.com/lefttosolve2/open-math-agents/pull/14797",
+    "https://doi.org/10.5281/zenodo.24671947",
+    "https://github.com/tatashbar/stable-matching-second-moment#status-of-each-claim"
    ],
-   "note": "A disproof of Pittel's conjecture (stated in arXiv:1701.08900 / MOR 2019 after Theorem 1.3: E[S^2] = O(E[S]^2) when n2/n1 -> 1) for d=1. The FC model (n firms, n+1 workers, complete uniform strict rankings, Gusfield-Irving stability, all firms matched) matches Pittel's. The proof shows E[S] <= 10n/log n and E[S^2] >= e^-75 n^2/(115200 log n) at n = 16P^4, so the ratio grows like log n. Web search found no earlier refutation. Substantive research-level result. Second review: Substantive new disproof: the second moment exceeds the squared mean by a factor of about log n. No prior settlement found."
+   "note": "For n firms and n+1 workers with independent uniform strict rankings, let S count stable matchings. Along n = 16P⁴ for integers P ≥ 200, the checked proof gives E[S] ≤ 10n/log n and E[S²] ≥ exp(−75)n²/(115200 log n). Hence E[S²]/E[S]² ≥ exp(−75) log n / 11520000 on that subsequence. This proves unboundedness and refutes Pittel's conjecture. A separate paper proof gives order (log n)² for the ratio with one extra worker. The author's claim-by-claim verification record identifies the subsequence disproof as the Lean result.",
+   "scope": "Pittel’s bounded second-moment ratio with one extra worker"
   },
   "tarski-finite-basis-semigroups": {
    "date": "2026-11-28",
@@ -28270,9 +28275,10 @@
    "routine": false,
    "evidence": [
     "https://mathoverflow.net/questions/428070",
-    "https://mathoverflow.net/questions/428070"
+    "https://github.com/lefttosolve2/open-math-agents/pull/38668"
    ],
-   "note": "Both questions are formalized faithfully: no x in Q[G] has x^2 = 2e, and a root of 2u in the augmentation ideal exists iff G is trivial (zero algebra). The first part was already settled in the comments (trivial-representation component / augmentation). The second part, the asker's real question, has no answer on MO. The proof is a short trace argument: right translation by g != e is Q(sqrt2)-linear on the ideal with Q-trace -1, but such a trace must be even. Routine but new. Second review: Part (1) was already settled by a comment on the question (credited); part (2), that 2u has a square root in the augmentation ideal only for the trivial group, is new and proved by a neat trace-parity argument. Counted as confirmed for part (2)."
+   "note": "Both parts are proved in Lean. For the group algebra itself, JP McCarthy observed on August 7, 2022 that the trivial representation would send a solution of x² = 2e to a rational square root of 2. The new part concerns the augmentation ideal with unit u: a solution of x² = 2u exists there exactly when the group is trivial. For a nonidentity group element the proof uses the trace of right translation on the ideal.",
+   "scope": "square roots of twice the unit in the augmentation ideal of a finite rational group algebra"
   },
   "mo-507196": {
    "date": "2026-11-28",
@@ -29764,9 +29770,13 @@
    "evidence": [
     "https://mathoverflow.net/questions/13933",
     "https://arxiv.org/abs/1109.1089",
-    "https://arxiv.org/abs/2603.18434"
+    "https://arxiv.org/abs/2603.18434",
+    "https://arxiv.org/abs/2611.41774",
+    "https://github.com/LorenzoOsburg/dropping-3-bodies-6fd385/blob/47f8757ddbc1b68f07889201e25881414a08382c/STATEMENTS.md",
+    "https://github.com/lefttosolve2/open-math-agents/issues/155924"
    ],
-   "note": "Both of Montgomery's questions (bodies released from rest: the weighted moment of inertia decreases until the first syzygy; for equal masses a scalene triangle stays scalene) are stated faithfully, with Newton's equations, rest start and collinearity at t_c. Moeckel-Montgomery-Venturelli (arXiv:1109.1089) list both as conjectures and Montgomery's 2026 preprint (arXiv:2603.18434) does not settle them; the only MO answer is not an answer."
+   "note": "For three bodies released from rest, the checked theorem gives a nonincreasing moment of inertia before the first collinearity. With equal masses it also preserves the strict ordering of the initial side lengths throughout that interval. Link, Osburg, Scholz and Quaschner give independent proofs in more general force models. Their Principia repository records both results in a November 27 commit. Their November 30 preprint describes the independence in its notes in proof. The Left to Solve formalization is due to julianibarz (PR #68214).",
+   "scope": "Montgomery’s two Newtonian three-body questions"
   },
   "mo-478499": {
    "date": "2026-12-02",
@@ -29937,9 +29947,12 @@
    "pr": 128600,
    "routine": false,
    "evidence": [
-    "https://arxiv.org/abs/2007.02301"
+    "https://arxiv.org/abs/2007.02301",
+    "https://github.com/lefttosolve2/open-math-agents/pull/128600",
+    "https://github.com/lefttosolve2/open-math-agents/issues/124078"
    ],
-   "note": "Conjecture 6.2 of the source (the Banks-Martin chain F(P_1) > F(P_2) > ... over F_q[x] for q >= 5, with weight 1/(deg f q^deg f) on monic f with k irreducible factors counted with multiplicity) is stated faithfully. The source shows it fails for q = 2,3,4 and leaves q >= 5 open; no later proof was found."
+   "note": "The merged theorem proves Conjecture 6.2 of Gómez-Colunga, Kavaler, McNew and Zhu. For a finite field of order q ≥ 5, it establishes summability and strict decrease of the weighted sums over successive layers of monic polynomials with k irreducible factors counted with multiplicity, k ≥ 1. The paper's separate primitive-set conjecture asks whether the monic irreducibles maximize the sum over every primitive set. That maximization has a different domain from the layer comparisons proved here.",
+   "scope": "the Banks–Martin inequalities over finite fields of order at least five (Conjecture 6.2)"
   },
   "arxiv-2212.03100": {
    "date": "2026-12-02",
@@ -30192,9 +30205,12 @@
    "pr": 134059,
    "routine": false,
    "evidence": [
-    "https://mathoverflow.net/questions/265468"
+    "https://mathoverflow.net/questions/265468",
+    "https://github.com/lefttosolve2/open-math-agents/pull/134059",
+    "https://gist.github.com/masmt555/a96c1c2e604a82cd255b5752b0abcc71/315813abae45351656e5221e8cc28038214ddc68"
    ],
-   "note": "Asked in 2017: if A has unit diagonal and A_ij != 0 (i != j) forces A_ji = 0 and (A^2)_ji = 0, must rk(A) >= n^{2/3}? Known bounds were sqrt(n) from below and n^{log_3 2} from above (comments). The disproof constructs admissible matrices, with entries in {0,+-1}, whose rank is below n^{2/3}: a tensor/weave construction over constant-sum words from a 24-class signed seed, certified at k=10, p=2862. This refutes the conjectured bound, contrary to the asker's guess."
+   "note": "The question asks whether an n-by-n real matrix with unit diagonal has rank at least n^(2/3) when each nonzero off-diagonal A_ij forces both A_ji and (A²)_ji to vanish. The square-root lower bound follows from the rank inequality for the Hadamard product. For the degree-three condition, the questioner's 4-by-4 tensor construction gives exponent log₄ 3 (about 0.792). The comment giving exponent log₃ 2 (about 0.631) concerns the weaker degree-two condition. PR #134059 refutes the proposed degree-three lower bound even with entries in {0, 1, −1}. The submitter credits dtcrb for the balanced-word tensor method and an earlier fractional construction. In a separate proof and verification log, masmt555 gives the optimal asymptotic exponent 1/2 for both real and signed matrices. The exact minimum rank at each fixed order is a further question.",
+   "scope": "the degree-three Hadamard rank bound"
   },
   "mo-288872": {
    "date": "2026-12-03",

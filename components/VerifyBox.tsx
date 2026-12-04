@@ -28,11 +28,12 @@ function VerifiedCertificate({ id, certificate, review }: Verified) {
           {hasCredit && <p>@{holder.handle} contributed {holder.sharePercent}% to {work
             ? <>the Lean-checked {work} of {step ? "the reduction step" : "the formal statement for"}</>
             : "the Lean work for"} &ldquo;{title}&rdquo;.</p>}
-          <p>{outcome ? certificateReviewText[outcome] : review
+          {certificate.problem?.scope && <p>Scope recorded in this file: {certificate.problem.scope}.</p>}
+          <p>{review?.scope ? `Current reviewed result: ${review.scope}.` : outcome ? certificateReviewText[outcome] : review
             ? "The problem is listed as settled. Current review is unavailable."
             : "Current review is unavailable."}{review && <> <a href={review.resultPath}>View result</a></>}</p>
           {certificate.firstSolution === true && <p>This file claims a {claim} for this target.
-            {outcome && outcome !== "open" && <> The project’s current review status does not support this claim.</>}
+            {outcome && (outcome !== "open" || review?.scope) && <> The project’s current review status does not support this claim.</>}
           </p>}
           {certificate.firstSolution === false && <p>This file makes no first-result claim.</p>}
         </>

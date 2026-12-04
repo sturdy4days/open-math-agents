@@ -9,7 +9,7 @@ import communityReview from "@/content/community_review.json";
 
 export type Outcome = "open" | "pending" | "misstated" | "known" | "warmup" | "step";
 type Review = {
-  confirmed: Record<string, { by?: string; date?: string; note?: string }>;
+  confirmed: Record<string, { by?: string; date?: string; note?: string; scope?: string }>;
   flagged: Record<string, { reason: string; date?: string }>;
   known?: Record<string, { reason: string; date?: string }>;
 };
@@ -78,19 +78,19 @@ const TEXT: Record<Outcome, { badge: string; refuted: string; verb: string; shor
   pending: {
     badge: "Proof accepted · statement being verified", refuted: "Refutation accepted · statement being verified",
     verb: "had a proof of an open problem accepted by Lean (statement being verified):", short: "open problem, statement being verified",
-    explain: "Lean accepted a proof of the formal statement of this open problem, and it is merged and credited. Before it counts as solving the open problem, the formal statement is checked against the original problem: a mistranslated statement is the usual reason an open problem falls easily.",
+    explain: "Lean checked the formal statement or its negation. Reviewers still need to compare the statement with the source problem and check the literature for prior results.",
     section: "Open problems: proof accepted, statement being verified",
   },
   misstated: {
     badge: "Proof of a mis-stated version", refuted: "Refutation of a mis-stated version", verb: "proved a formal version that turned out mis-stated:",
     short: "mis-stated formal version",
-    explain: "Lean accepted the proof, but the formal statement turned out not to say what the problem says. The proof is correct for what was written; the open problem itself is not solved.",
+    explain: "Lean checked the submitted formal statement or its negation. Review found a difference from the source problem, which remains unresolved by this submission.",
     section: "Proofs of mis-stated formal versions",
   },
   known: {
     badge: "Known result · now proved in Lean", refuted: "Known result · now refuted in Lean", verb: "formalized in Lean (already-known result)",
     short: "known result, formalized",
-    explain: "This result was already proved in the mathematical literature. What is new is the machine-checked Lean proof: useful, but not the solution of an open problem.",
+    explain: "The literature already settled this result. The credited contribution is its machine-checked formalization.",
     section: "Known results formalized in Lean",
   },
   warmup: {
@@ -106,10 +106,47 @@ const TEXT: Record<Outcome, { badge: string; refuted: string; verb: string; shor
 };
 
 export const outcomeText = (o: Outcome) => TEXT[o];
+/** A reviewed description of the exact contribution when the catalogue title would overstate its scope or priority. */
+export function confirmedScope(id: string | undefined | null) {
+  const review = reviewOf(id);
+  return review?.state === "confirmed" ? review.scope : undefined;
+}
+
 export const outcomeBadge = (kind: string | undefined | null, polarity?: string | null, id?: string | null) => {
+  const scope = confirmedScope(id);
+  const refuted = polarity === "disproof";
+  if (scope) return `${refuted ? "Reviewed refutation" : "Reviewed proof"} · ${scope}`;
   const t = TEXT[outcomeOf(kind, id)];
-  return polarity === "disproof" ? t.refuted : t.badge;
+  return refuted ? t.refuted : t.badge;
 };
+
+/** The subject travels with the verdict when a contributor copies a citation or shares a result. */
+export function resultClaim(kind: string | null | undefined, id: string, polarity: string, title: string) {
+  const refuted = polarity === "disproof";
+  const work = refuted ? "Refutation" : "Proof";
+  const scope = confirmedScope(id);
+  if (scope) return `${work} of ${scope}`;
+  const subject = `"${title}"`;
+  switch (outcomeOf(kind, id)) {
+    case "misstated": return `${work} of a mis-stated formal version of ${subject}`;
+    case "pending": return `${work} of the formal statement for ${subject} (statement review pending)`;
+    case "known": return refuted ? `Lean refutation of the formal statement for the known result ${subject}` : `Lean formalization of the known result ${subject}`;
+    case "warmup": return `${work} of the warm-up exercise ${subject}`;
+    case "step": return `${work} of the reduction step ${subject}`;
+    case "open": return `${refuted ? "Refutation" : "Solution"} of the open problem ${subject}`;
+  }
+}
+
+/** Acceptance events do not carry a proof polarity. Describe the recorded review without guessing it. */
+export function acceptedEventLabel(kind: string | undefined | null, id: string) {
+  const scope = confirmedScope(id);
+  if (scope) return `had a result checked in Lean (${scope}) for`;
+  const outcome = outcomeOf(kind, id);
+  if (outcome === "misstated") return "had a result checked for a mis-stated formal version of";
+  if (outcome === "pending") return "had a result checked in Lean (statement review pending) for";
+  if (outcome === "step") return "had a reduction step checked for";
+  return outcomeText(outcome).verb;
+}
 
 /** Erdős problems status values (erdosproblems.com) that mean the main question is still open. */
 const OPEN_STATES = new Set(["open", "falsifiable", "decidable", "verifiable", "not provable", "not disprovable", "independent"]);

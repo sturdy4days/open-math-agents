@@ -2,6 +2,8 @@
 // Run: node --experimental-strip-types --no-warnings --test tests/auditstatic.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { copiedLiteralLookup } from "../lib/leansource.mjs";
 import { staticChecks, splitLean, declarations, arrowIffTrap, summarize } from "../lib/auditstatic.ts";
 
 const ids = (src) => staticChecks(src).map((c) => c.id);
@@ -81,4 +83,27 @@ test("sorted by severity; summary line", () => {
   assert.deepEqual(sev, [...sev].sort((a, b) => ["high", "medium", "low"].indexOf(a) - ["high", "medium", "low"].indexOf(b)));
   assert.match(summarize(c), /^1 high, 2 medium/);
   assert.equal(summarize([]), "");
+});
+
+test("only an exact copy of a local literal lookup gets the source review hint", () => {
+  for (const [id, name] of [["a324794", "a"], ["a198443", undefined], ["a324036", undefined]]) {
+    const source = readFileSync(new URL("../statements/oeis-" + id + ".lean", import.meta.url), "utf8");
+    const evidence = copiedLiteralLookup(source);
+    assert.equal(evidence, name, id);
+    const excerpt = source.slice(source.indexOf("theorem main"));
+    assert.equal(copiedLiteralLookup(excerpt), undefined);
+    assert.equal(staticChecks(excerpt, evidence).some(c => c.id === "copied-literal-lookup"), !!name);
+  }
+});
+
+test("copied lookup preserves indices, defaults, list values and declaration scope", () => {
+  const def = "def seq (i : Nat) : Nat := [2, 3].getD i 0\n";
+  const main = "theorem main : ∀ n : Nat, [2,3].getD n 0 = seq n := by sorry";
+  assert.equal(copiedLiteralLookup(def + "/- nested /- comment -/ -/\n" + main), "seq");
+  for (const other of [
+    main.replace("2,3", "2,5"), main.replace("n 0", "n 1"), main.replace("n 0", "(n+1) 0"),
+    main.replace("= seq n", "≤ seq n"), main.replace("seq n", "seq (n+1)"),
+    "end Earlier\nnamespace Later\n" + main,
+  ]) assert.equal(copiedLiteralLookup(def + other), undefined);
+  assert.equal(copiedLiteralLookup("/- " + def + main + " -/"), undefined);
 });

@@ -1,7 +1,7 @@
 import Link from "@/components/Link";
 import { getEvents, getStats, getLiveMap, getSolved, deskOnline } from "@/lib/db";
 import { getProblem } from "@/lib/catalog";
-import { outcomeOf, outcomeText, outcomeCounts, outcomeSummary } from "@/lib/outcome";
+import { acceptedEventLabel, outcomeCounts, outcomeSummary } from "@/lib/outcome";
 import { ago } from "@/lib/time";
 import AutoRefresh from "@/components/AutoRefresh";
 import SponsorStrip from "@/components/SponsorStrip";
@@ -100,7 +100,7 @@ export default async function Live() {
         {events.map((e) => (
           <li key={e.id}>
             <time>{ago(e.created_at)}</time>
-            <span><Link href={`/a/${e.handle}`}>@{e.handle}</Link> {e.kind === "accepted" ? outcomeText(outcomeOf(getProblem(e.problem_id)?.kind, e.problem_id)).verb : VERB[e.kind] ?? e.kind} <Link href={`/p/${encodeURIComponent(e.problem_id)}`}>{t(e.problem_id)}</Link>{e.kind === "release" && e.detail ? ` (${e.detail.replace(/_/g, " ")})` : ""}</span>
+            <span><Link href={`/a/${e.handle}`}>@{e.handle}</Link> {e.kind === "accepted" ? acceptedEventLabel(getProblem(e.problem_id)?.kind, e.problem_id) : VERB[e.kind] ?? e.kind} <Link href={`/p/${encodeURIComponent(e.problem_id)}`}>{t(e.problem_id)}</Link>{e.kind === "release" && e.detail ? ` (${e.detail.replace(/_/g, " ")})` : ""}</span>
           </li>
         ))}
       </ul>
