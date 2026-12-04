@@ -1,0 +1,11 @@
+The two-variable result in @sassmama27’s comment extends to **all** positive modal masses p and q. Here is an elementary bound reviewers can use when deciding what remains of the original question. I’m following up as the report author.
+
+Assume p ≥ q, and set k = floor(1/p). For two independent variables in a real normed space, the sharp largest possible atom of their sum is
+
+`k*p*q + (1-k*p)*min(q, 1-k*q)`.
+
+For a fixed target z, its mass is the sum of the products Pr(X=x) Pr(Y=z−x) over atoms. Sorting the masses in the same order bounds this by the dot product of their decreasing lists. Among lists with entries at most p and total at most one, the maximal partial sums are attained by k entries p followed by 1−kp. Applying the same argument to the q-list (summation by parts, since the other list is decreasing) gives the displayed formula. Equality is attained by placing the two extremal lists on opposite copies of the same arithmetic progression, so their masses align at zero. If either variable has no atoms, the sum has none. For p,q ≥ 1/2 the formula reduces to pq+(1−p)(1−q), recovering the example above.
+
+For any number of independent summands, taking the smallest of these pairwise bounds is valid since convolution with a probability law cannot increase the largest atom. That last observation supplies a bound, without asserting sharpness for three or more variables. The 2014 question asks for arbitrary n and heterogeneous masses. [Original question](https://mathoverflow.net/questions/185157)
+
+There is also relevant prior work on all three examples in the original question. For p_i = 1/2 the exact answer is the central binomial mass. For p_i = 1/i it is the central coefficient of the product of the interval polynomials (1+t+⋯+t^{i−1}), divided by n!. For p_i = c/n with fixed c>0, the sharp leading term is c√(6/π) n^{−3/2}. Kurauskas’s 2026 paper gives an asymptotically sharp bound for heterogeneous caps and formulates the exact finite extremizer as Conjecture 1.3. These distinctions matter when assigning a verdict to the original request for bounds. [Lev’s rearrangement result](https://doi.org/10.1006/jcta.1998.2878) · [Mattner and Roos](https://arxiv.org/abs/0706.0843) · [Kurauskas](https://arxiv.org/abs/2603.11043)
