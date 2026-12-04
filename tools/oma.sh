@@ -505,7 +505,14 @@ batch_send() (
     echo "$br" > "$BATCH_DIR/branch" || die "could not write your batch"
   fi
   # On upstream main as it is now: the pull request then changes exactly these files.
-  git fetch -q --no-tags "https://github.com/$UPSTREAM_REPO.git" refs/heads/main ||
+  fetch_from="https://github.com/$UPSTREAM_REPO.git"
+  if [[ ${OMA_SUBMIT:-} == site ]] && [[ $(git config --bool --get remote.upstream.promisor) == true ]] &&
+      [[ $(git remote get-url upstream 2>/dev/null) == "$(git ls-remote --get-url "$fetch_from")" ]]; then
+    # The literal URL doesn't inherit the named remote's partial-clone filter.
+    # Keep the official URL and fetch only main, without changing tracking refs.
+    fetch_from=upstream
+  fi
+  git fetch -q --no-tags --refmap= "$fetch_from" refs/heads/main ||
     die "could not fetch upstream main; run tools/oma.sh send again (your batch is kept)"
   base=$(git rev-parse --verify 'FETCH_HEAD^{commit}') || die "could not read upstream main; run tools/oma.sh send again"
   pattern="^(proofs|reductions|statements)/[A-Za-z0-9_.'-]+\\.lean\$"
@@ -522,7 +529,10 @@ batch_send() (
       git hash-object -w --path="$file" -- "$BATCH_DIR/files/$blob" > /dev/null 2>&1 || true
     fi
     if ! git cat-file -e "$blob" 2>/dev/null; then echo "oma: left out $file: its checked version is gone (check and submit it again)"; continue; fi
-    if on_main=$(git rev-parse -q --verify "$base:$file" 2>/dev/null); then
+    # A missing path has no entry. An unreadable promised tree must keep the batch for retry.
+    on_main=$(git ls-tree "$base" -- "$file" | awk '{print $3}') ||
+      die "could not check $file on upstream main; run tools/oma.sh send again (your batch is kept)"
+    if [[ -n $on_main ]]; then
       if [[ $on_main == "$blob" ]]; then echo "oma: left out $file: already on upstream main"; continue; fi
       if [[ $file != proofs/* ]]; then echo "oma: left out $file: upstream main already has a different $file"; continue; fi
     fi   # a different proof on main: sent as a shorter replacement (the batch job applies the shortest-proof rule)
@@ -533,15 +543,19 @@ batch_send() (
     fi
     # Its statement or reduction went out in an earlier batch and is not on main yet: it waits for it (a proof sent
     # before its statement is merged is rejected), at most a day.
-    if pre=$(prereq_of "$file") && ! git cat-file -e "$base:$pre" 2>/dev/null && ! cut -f2 "$sending" | grep -qxF -- "$pre" &&
+    if pre=$(prereq_of "$file") && ! cut -f2 "$sending" | grep -qxF -- "$pre" &&
         pre_at=$(batch_sent_at "$pre"); then
-      if (( $(date +%s) - pre_at < 86400 )); then
-        echo "oma: $file waits until $pre (sent $(( ($(date +%s) - pre_at) / 60 )) minutes ago) is on upstream main"
-        printf '%s\t%s\t%s\t%s\t%s\n' "$(date +%s)" "$file" "$blob" "$problem" "$lease" >> "$sending.held" || die "could not write your batch"
-      else
-        echo "oma: left out $file: $pre, sent a day ago, is still not on upstream main (see its batch's verdict)"
+      pre_entry=$(git ls-tree "$base" -- "$pre") ||
+        die "could not check $pre on upstream main; run tools/oma.sh send again (your batch is kept)"
+      if [[ -z $pre_entry ]]; then
+        if (( $(date +%s) - pre_at < 86400 )); then
+          echo "oma: $file waits until $pre (sent $(( ($(date +%s) - pre_at) / 60 )) minutes ago) is on upstream main"
+          printf '%s\t%s\t%s\t%s\t%s\n' "$(date +%s)" "$file" "$blob" "$problem" "$lease" >> "$sending.held" || die "could not write your batch"
+        else
+          echo "oma: left out $file: $pre, sent a day ago, is still not on upstream main (see its batch's verdict)"
+        fi
+        continue
       fi
-      continue
     fi
     printf '%s\t%s\t%s\t%s\t%s\n' "$at" "$file" "$blob" "$problem" "$lease" >> "$sending.kept" || die "could not write your batch"
   done < "$sending"

@@ -388,9 +388,33 @@ console.log(m.handle, m.files.length, core.sameBytes(key, sig.publicKey), await 
 ' "$ROOT/lib/submitcore.ts" "$T/sent-body.json" "$T/sshkey.pub" 2>&1)"
   check "OMA_SUBMIT: the site's own checks accept the client's manifest, signature and files" '[ "$OUT" = "tester 2 true true true" ]'
 fi
+# A treeless upstream is ahead of the fork. The site only needs its current paths.
+git -C "$T/upstream.git" config uploadpack.allowFilter true
+git remote add upstream https://github.com/lefttosolve2/open-math-agents.git
+git config remote.upstream.promisor true; git config remote.upstream.partialclonefilter tree:0
+echo "new unrelated object" > "$T/seed/unrelated"
+git -C "$T/seed" add unrelated && git -C "$T/seed" commit -qm unrelated && git -C "$T/seed" push -q origin HEAD:main
+unrelated=$(git -C "$T/seed" rev-parse HEAD:unrelated)
 site_files c; : > "$MOCK_LOG"; : > "$GH_LOG"; echo live > "$T/submit_mode"
+if git --no-lazy-fetch --version >/dev/null 2>&1; then
+  # The new commit is fetched, but the treeless client cannot read its tree until connectivity returns.
+  OUT="$(GIT_NO_LAZY_FETCH=1 OMA_SUBMIT=site OMA_SSH_KEY="$T/sshkey" tools/oma.sh send 2>&1)"; RC=$?
+  check "site send: unreadable upstream tree keeps the checked file for retry" \
+    '[ $RC -ne 0 ] && [[ "$OUT" == *"could not check proofs/s-c.lean on upstream main"* ]] && grep -q s-c .oma/batch/sending.tsv && [ "$(site_calls)" = 0 ]'
+fi
 OUT="$(OMA_SUBMIT=site OMA_SSH_KEY="$T/sshkey" tools/oma.sh send 2>&1)"; RC=$?
 check "OMA_SUBMIT=site with a live site: no pull request" '[ $RC -eq 0 ] && [ ! -s "$GH_LOG" ] && [[ "$OUT" == *"files sent to the site: http://127.0.0.1:$PORT/api/submissions/aaaaaaaaaaaaaaaaaaaaaaaa"* ]] && [ ! -e .oma/batch/sending.tsv ]'
+check "site send: exact upstream main, no tracking update or unrelated blob" \
+  '[ "$(git rev-parse FETCH_HEAD)" = "$(git -C "$T/seed" rev-parse HEAD)" ] && ! git show-ref --verify --quiet refs/remotes/upstream/main && ! git cat-file --batch-all-objects --batch-check="%(objectname)" 2>/dev/null | grep -Fx "$unrelated" >/dev/null'
+# Even a promisor called upstream can point to the fork. A file just landed on the real main must be left out.
+git remote set-url upstream "$T/origin.git"
+site_files forkguard; cp proofs/s-forkguard.lean "$T/seed/proofs/"
+git -C "$T/seed" add proofs/s-forkguard.lean && git -C "$T/seed" commit -qm forkguard && git -C "$T/seed" push -q origin HEAD:main
+: > "$MOCK_LOG"
+OUT="$(OMA_SUBMIT=site OMA_SSH_KEY="$T/sshkey" tools/oma.sh send 2>&1)"; RC=$?
+check "site send: ignores a named remote pointing at the fork" \
+  '[ $RC -eq 0 ] && [[ "$OUT" == *"left out proofs/s-forkguard.lean: already on upstream main"* ]] && [ "$(site_calls)" = 0 ]'
+git remote set-url upstream https://github.com/lefttosolve2/open-math-agents.git
 site_files h i; : > "$GH_LOG"; echo live-partial > "$T/submit_mode"
 OUT="$(OMA_SUBMIT=site OMA_SSH_KEY="$T/sshkey" PR_NUMBER=102 tools/oma.sh send 2>&1)"; RC=$?
 check "OMA_SUBMIT=site: a file the live site did not account for goes by pull request, alone" \
