@@ -72,6 +72,32 @@ test("initial: pending HTML credits the formal statement without a novelty claim
   });
 });
 
+test("initial: the result page and certificate carry the review's scope and withhold whole-question priority", async () => {
+  const scope = "the second part of the fixture question";
+  const signed = await certificate(ids.scoped);
+  assert.equal(signed.certificate.problem.scope, scope);
+  assert.equal(signed.certificate.firstSolution, false);
+  assert.deepEqual((await (await post(signed)).json()).currentReview,
+    { outcome: "open", scope, resultPath: resultPath(ids.scoped) });
+  const { scope: archivedScope, ...originalProblem } = signed.certificate.problem;
+  assert.equal(archivedScope, scope);
+  const archived = withClaim(signed, { firstSolution: true, problem: originalProblem });
+  const verification = await (await post(archived)).json();
+  assert.equal(verification.valid, true);
+  assert.equal(verification.currentReview.scope, scope);
+  await withPage(async page => {
+    await page.goto(base + resultPath(ids.scoped));
+    const result = page.locator("#result");
+    assert.match(await result.locator(".cite").innerText(), /Proof of the second part of the fixture question/);
+    assert.doesNotMatch(await result.innerText(), /for the first time|nobody had solved/i);
+    const share = new URL(await result.getByRole("link", { name: /Post this result/ }).getAttribute("href"));
+    assert.ok(share.searchParams.get("text").includes(scope));
+    await page.goto(base + resultPath(ids.flagged));
+    assert.match(await result.locator(".cite").innerText(), /Refutation of a mis-stated formal version of/);
+    assert.equal(await result.getByRole("link", { name: /Post this result/ }).count(), 0);
+  });
+});
+
 function withClaim(signed, changes) {
   const fixtureKey = readFileSync(".dev.vars", "utf8").match(/^CERT_SIGNING_KEY=(.+)$/m)?.[1];
   assert.ok(fixtureKey, "prepare the disposable signed fixture first");

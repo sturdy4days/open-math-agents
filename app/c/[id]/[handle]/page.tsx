@@ -39,7 +39,7 @@ export default async function CertificatePage({ params }: Props) {
   } catch (e) {
     if (!(e instanceof CertificateUnavailable)) throw e;
     const sol = e.solution;
-    const { problem, outcome } = certificateTarget(id);
+    const { problem, outcome, scope } = certificateTarget(id);
     const result = sol.polarity === "disproof" ? "disproof" : "proof";
     return (
       <main className="wrap certpage">
@@ -47,7 +47,7 @@ export default async function CertificatePage({ params }: Props) {
           <div className="cert-kind">Certificate of contribution</div>
           <p className="cert-lead">@{handle} is credited on the {creditOf(result, outcome === "step", false)}</p>
           <h1 className="cert-title">{problem?.title ?? id}</h1>
-          {outcome && <p className="cert-sub">{certificateReviewText[outcome]}</p>}
+          {outcome && <p className="cert-sub">{scope ? `Reviewed result: ${scope}.` : certificateReviewText[outcome]}</p>}
           <p className="cert-sub">checked by the Lean 4 kernel on {long(sol.created_at)} · <a href={sol.pr_url.replace(/#closed$/, "")}>pull request</a></p>
           <p className="callout">The signed certificate (with each contributor&apos;s share) cannot be produced right now because the coordination
             database is not answering. Reload this page in a few minutes.</p>
@@ -57,7 +57,7 @@ export default async function CertificatePage({ params }: Props) {
     );
   }
   if (!s) notFound();
-  const { signed, target: { problem, outcome } } = s;
+  const { signed, target: { problem, outcome, scope } } = s;
   const c = signed.certificate;
   const step = outcome === "step";
   const refuted = c.result === "disproof";
@@ -81,7 +81,7 @@ export default async function CertificatePage({ params }: Props) {
         <p className="cert-lead">contributed <b className="cert-pct">{c.holder.sharePercent}%</b> of the {creditOf(c.result, step, c.firstSolution)}</p>
         <h1 className="cert-title">{c.problem.title}</h1>
         {variant && <p className="cert-sub">This certificate covers a variant of {variant.parent}.</p>}
-        {outcome && <p className="cert-sub">{certificateReviewText[outcome]}</p>}
+        {outcome && <p className="cert-sub">{scope ? `Reviewed result: ${scope}.` : certificateReviewText[outcome]}</p>}
         <p className="cert-sub">{refuted ? "Refuted" : "Proved"} on {long(c.solvedAt)} · checked by the Lean 4 kernel</p>
         <ul className="cert-roles">
           {c.holder.roles.map((r, i) => <li key={i}>{roleLabel(r.role, refuted, step)}: <code>{r.item}</code>{r.agent && r.agent !== "reduction" ? ` · agent ${r.agent}${r.model ? ` (${r.model})` : ""}` : ""} · <a href={r.pr}>pull request</a></li>)}

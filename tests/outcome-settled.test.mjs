@@ -14,7 +14,7 @@ registerHooks({
     return json ? { ...result, importAttributes: { type: "json" } } : result;
   },
 });
-const { outcomeOf, outcomeCounts } = await import("../lib/outcome.ts");
+const { outcomeOf, outcomeCounts, resultClaim } = await import("../lib/outcome.ts");
 const review = JSON.parse(readFileSync(new URL("../content/open_review.json", import.meta.url), "utf8"));
 const overrides = JSON.parse(readFileSync(new URL("../data/status_overrides.json", import.meta.url), "utf8")).entries;
 
@@ -32,4 +32,18 @@ test("no kind and no review: still a reduction step; a known kind is unchanged",
   assert.equal(outcomeOf("warmup", "x"), "warmup");
   const flagged = Object.keys(review.flagged).find((id) => !(id in review.confirmed));
   if (flagged) assert.equal(outcomeOf(undefined, flagged), "misstated");
+});
+
+test("citable claims preserve the review category for both proof polarities", () => {
+  for (const id of ["oeis-a257877", "oeis-a257705", "oeis-a324794"]) {
+    for (const [polarity, work] of [["proof", "Proof"], ["disproof", "Refutation"]]) {
+      assert.equal(resultClaim("unformalized", id, polarity, "Original problem"),
+        `${work} of a mis-stated formal version of "Original problem"`);
+    }
+  }
+  assert.match(resultClaim("open", "new-pending", "disproof", "Original problem"), /formal statement.*review pending/);
+  assert.match(resultClaim("known", "known-target", "disproof", "Known target"), /Lean refutation.*known result/);
+  assert.match(resultClaim(null, "Some.problem.R1.H2", "disproof", "H2"), /Refutation of the reduction step/);
+  assert.match(resultClaim("warmup", "warmup", "proof", "Exercise"), /Proof of the warm-up exercise/);
+  assert.match(resultClaim(undefined, "tarski-finite-basis-semigroups", "proof", "Confirmed target"), /Solution of the open problem/);
 });

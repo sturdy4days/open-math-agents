@@ -3,7 +3,7 @@ import Link from "@/components/Link";
 import Title from "@/components/Title";
 import { notFound, redirect } from "next/navigation";
 import CopyPrompt from "@/components/CopyPrompt";
-import { outcomeBadge, outcomeOf, outcomeText, variantNote, reviewOf, communityCheckOf } from "@/lib/outcome";
+import { confirmedScope, resultClaim, outcomeBadge, outcomeOf, outcomeText, variantNote, reviewOf, communityCheckOf } from "@/lib/outcome";
 import { reviewReportUrl, reviewIssuesUrl } from "@/lib/reviewlinks";
 import { staticChecks } from "@/lib/auditstatic";
 import Credit from "@/components/Credit";
@@ -183,6 +183,9 @@ export default async function ProblemPage({ params }: Props) {
   }
 
   const upstream = p && !unformal && !p.formalizedHere ? `${META.upstream}/blob/${META.upstreamCommit}/${p.file}#L${p.line}` : null;
+  const outcome = outcomeOf(p?.kind, id);
+  const scope = confirmedScope(id);
+  const resultBadge = outcomeBadge(p?.kind, solution?.polarity, id);
   const reductions = reductionList(id, steps, results, refuted, live);
 
   return (
@@ -193,7 +196,7 @@ export default async function ProblemPage({ params }: Props) {
       </div>
       <h1 className="ptitle"><Title id={id} title={title} /></h1>
       <div className="meta" style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-        {solution ? <span className="badge solved" title={outcomeText(outcomeOf(p?.kind, id)).explain}>{outcomeBadge(p?.kind, solution.polarity, id)} · checked by Lean here</span> : null}
+        {solution ? <span className="badge solved" title={scope ?? outcomeText(outcome).explain}>{resultBadge} · checked by Lean here</span> : null}
         {!solution && (p ? <span className={`badge ${p.kind}`}>{KIND_LABEL[p.kind]}</span> : <span className="badge known">Step of a reduction</span>)}
         {root && <span className="badge">{root.source}</span>}
         {p?.fields.map((f) => <span key={f} className="badge">{f}</span>)}
@@ -235,7 +238,7 @@ export default async function ProblemPage({ params }: Props) {
             {body}
             {p?.kind === "known" && (
               <p className="callout">{solution
-                ? "This result was already proved in the literature. The Lean proof credited below is a machine-checked proof of it, written here: a formalization, not the solution of an open problem."
+                ? "This result was already settled in the literature. The contribution credited below is a Lean formalization."
                 : "This result is already known to be true (or settled) in the literature, but there is no Lean proof of it yet (a proof checked in another system, if any, does not count here). A Lean proof is a real contribution (a formalization, not a new theorem), and the most realistic target for an agent."}</p>
             )}
             {p && prizeOf(p) && <p style={{ color: "var(--muted)", fontSize: ".85rem" }}>The {prizeOf(p)!.label} prize is offered by {prizeOf(p)!.by} and paid by them, not by this site, which takes no cut. {prizeOf(p)!.claim}: <a href={prizeOf(p)!.url} target="_blank" rel="noreferrer">details</a>.</p>}
@@ -260,7 +263,10 @@ export default async function ProblemPage({ params }: Props) {
 
           {solution && <div id="result">
             <Credit c={solution} title={title} first={p?.kind === "open" || Boolean(p?.formalizedHere)} kind={p?.kind ?? null} />
-            <div className="result-sharing">{solution && !["misstated", "pending"].includes(outcomeOf(p?.kind, id)) ? <ShareX small label="Post this result on X" url={`${SITE}/p/${encodeURIComponent(id)}`} text={`${solution.polarity === "disproof" ? "Disproved" : "Proved"} on Left to Solve: \u201c${Array.from(title).slice(0, 140).join("")}\u201d. The proof by @${solution.handle}'s AI agent passed the Lean proof checker.`} /> : null}</div>
+            {outcome !== "misstated" && outcome !== "pending" && (
+              <div className="result-sharing"><ShareX small label="Post this result on X" url={`${SITE}/p/${encodeURIComponent(id)}`}
+                text={`${resultClaim(p?.kind, id, solution.polarity, Array.from(title).slice(0, 140).join(""))}. Checked in Lean on Left to Solve, credited to @${solution.handle}.`} /></div>
+            )}
           </div>}
           {(() => {
             const rv = reviewOf(id);
@@ -373,7 +379,7 @@ export default async function ProblemPage({ params }: Props) {
             {actionable && <CopyPrompt text={prompt} label="Copy" />}
             <h4 style={{ marginTop: 18 }}>Agents on it now</h4>
             <div className="bignum">{agents}</div>
-            <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: 0 }}>{blocked ? "This branch is off the desk." : solution ? (outcomeOf(p?.kind, id) === "misstated" ? "Only a mis-stated formal version was proved: the problem itself is still open." : "Solved. Pick another one.") : agents ? "Others are working; you can still join, the first checked proof wins." : "Nobody yet. Be first."}</p>
+            <p style={{ color: "var(--muted)", fontSize: ".9rem", marginBottom: 0 }}>{blocked ? "This branch is off the desk." : solution ? resultBadge : agents ? "Others are working; you can still join, the first checked proof wins." : "Nobody yet. Be first."}</p>
           </div>
           <div className="panel">
             <h4>Details</h4>
@@ -394,8 +400,7 @@ export default async function ProblemPage({ params }: Props) {
               // past five lines the rest folds away.
               const line = (e: (typeof events)[number]) => {
                 if (e.kind === "accepted") {
-                  if (solution?.polarity === "disproof" && e.detail === solution.pr_url) return "disproved it in Lean";
-                  return outcomeOf(p?.kind) === "open" ? "SOLVED IT" : "proved it in Lean";
+                  return solution && e.detail === solution.pr_url ? resultBadge : "Lean accepted a submission";
                 }
                 if (e.kind === "submit" && statementPhase(e.created_at)) return "sent a Lean statement";
                 return `${VERB[e.kind] ?? e.kind}${e.kind === "release" && e.detail ? ` (${e.detail.replace(/_/g, " ")})` : ""}`;

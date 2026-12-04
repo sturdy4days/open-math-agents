@@ -3,7 +3,7 @@ import keyInfo from "@/public/certificate-key.json";
 import { getProblem, KIND_LABEL, settledEntry } from "@/lib/catalog";
 import { CERTIFICATE_TYPE, isCertificateV1, type CertificateReview } from "@/lib/certificate-format";
 import { getContributions, getContributionsOrNull, getSolved, type Contribution, type Solved } from "@/lib/db";
-import { outcomeOf, reviewOf, type Outcome } from "@/lib/outcome";
+import { confirmedScope, outcomeOf, reviewOf, type Outcome } from "@/lib/outcome";
 import { ID_RE } from "@/lib/params";
 import { SITE } from "@/lib/site";
 import { rootProblem } from "@/lib/stepinfo";
@@ -19,7 +19,7 @@ export type Certificate = {
   version: 1;
   issuer: string;
   keyId: string;
-  problem: { id: string; title: string; kind: string; url: string };
+  problem: { id: string; title: string; kind: string; url: string; scope?: string };
   result: "proof" | "disproof";
   firstSolution: boolean;
   solvedAt: string;
@@ -62,7 +62,7 @@ export async function certificateId(cert: unknown) {
 export function certificateTarget(id: string) {
   const problem = getProblem(id);
   const outcome: Outcome | null = problem ? outcomeOf(problem.kind, id) : parseStep(id) ? "step" : null;
-  return { problem, outcome };
+  return { problem, outcome, scope: confirmedScope(id) };
 }
 
 /** The review currently recorded for the exact target in a verified file. This does not identify the reviewed proof. */
@@ -70,11 +70,12 @@ export function currentCertificateReview(certificate: Partial<Certificate>): Cer
   if (!isCertificateV1(certificate)) return null;
   const id = certificate.problem?.id;
   if (typeof id !== "string" || !ID_RE.test(id)) return null;
-  const { problem, outcome } = certificateTarget(id);
+  const { problem, outcome, scope } = certificateTarget(id);
+  const scopeField = scope ? { scope } : {};
   const encodedId = encodeURIComponent(id);
-  if (problem) return { outcome, resultPath: `/p/${encodedId}` };
+  if (problem) return { outcome, ...scopeField, resultPath: `/p/${encodedId}` };
   if (settledEntry(id)) {
-    return { outcome: reviewOf(id) ? outcomeOf("open", id) : null, resultPath: `/status#${encodedId}` };
+    return { outcome: reviewOf(id) ? outcomeOf("open", id) : null, ...scopeField, resultPath: `/status#${encodedId}` };
   }
   return outcome === "step" && rootProblem(id) ? { outcome, resultPath: `/p/${encodedId}` } : null;
 }
@@ -103,15 +104,15 @@ export async function certificateFor(problemId: string, handle: string) {
   const me = contrib?.find((c) => c.handle.toLowerCase() === handle.toLowerCase());
   if (!contrib || !me || !sol) return null;
   const target = certificateTarget(problemId);
-  const { problem: p, outcome } = target;
+  const { problem: p, outcome, scope } = target;
   const certificate: Certificate = {
     type: CERTIFICATE_TYPE,
     version: 1,
     issuer: SITE.replace(/^https?:\/\//, ""),
     keyId: keyInfo.keyId,
-    problem: { id: problemId, title: p?.title ?? problemId, kind: p ? KIND_LABEL[p.kind] : outcome === "step" ? "step of a reduction" : "formal result", url: `${SITE}/p/${encodeURIComponent(problemId)}` },
+    problem: { id: problemId, ...(scope ? { scope } : {}), title: p?.title ?? problemId, kind: p ? KIND_LABEL[p.kind] : outcome === "step" ? "step of a reduction" : "formal result", url: `${SITE}/p/${encodeURIComponent(problemId)}` },
     result: sol.polarity === "disproof" ? "disproof" : "proof",
-    firstSolution: outcome === "open",
+    firstSolution: outcome === "open" && !scope,
     solvedAt: sol.created_at,
     holder: {
       handle: me.handle, github: `https://github.com/${me.handle}`, sharePercent: pct(me.share),
