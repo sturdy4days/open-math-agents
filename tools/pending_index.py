@@ -57,10 +57,11 @@ class GitHub:
         self.remaining = result["data"]["rateLimit"]["remaining"]
         return result["data"]["repository"]["pullRequests"]
 
-    def files(self, node_ids):
+    def files(self, node_ids, *, tail=False):
+        window = "last:100" if tail else "first:100"
         query = """query($ids:[ID!]!){nodes(ids:$ids){... on PullRequest{
-          id number state baseRefName headRefOid changedFiles files(first:100){nodes{path changeType}}
-        }} rateLimit{remaining}}"""
+          id number state baseRefName baseRefOid headRefOid changedFiles files(WINDOW){nodes{path changeType}}
+        }} rateLimit{remaining}}""".replace("WINDOW", window)
         result = self.request("graphql", "--input", "-", timeout=8, attempts=1, body=json.dumps(
             {"query": query, "variables": {"ids": node_ids}}))
         if result.get("errors"):
@@ -98,6 +99,11 @@ def open_index(path, repo):
         if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='file_lists'").fetchone():
             db.execute("DELETE FROM file_titles WHERE problem IS NULL")
         db.execute("CREATE TABLE IF NOT EXISTS file_lists(pr INTEGER PRIMARY KEY, head TEXT NOT NULL, files TEXT NOT NULL)")
+        if meta(db, "file_window") is None:
+            # The old cache did not store the total changedFiles, so even a short list of
+            # matching Lean files can be missing matches from page two. Refresh it once.
+            db.execute("DELETE FROM file_titles WHERE pr IN (SELECT pr FROM file_lists)")
+            put(db, "file_window", 200)
         for table in ("live", "census"):
             db.execute(f"CREATE TABLE IF NOT EXISTS {table}(pr INTEGER PRIMARY KEY, created TEXT NOT NULL, github_id INTEGER NOT NULL, body TEXT NOT NULL)")
         if meta(db, "repo") not in (None, repo):
@@ -211,6 +217,44 @@ def refresh(db, api, now, full_seconds=420, delta_seconds=420):
         print(f"pending index: full reconciliation will resume ({exc})", file=sys.stderr)
 
 
+def observed_file_lists(api, expected, deadline):
+    def current(row):
+        return (row and expected.get(row["id"]) == (row["number"], row["headRefOid"])
+                and row["state"] == "OPEN" and row["baseRefName"] == "main")
+
+    large = {}
+    for row in api.files(list(expected)):
+        if not current(row):
+            continue
+        count = row["changedFiles"]
+        files = row["files"]["nodes"]
+        if type(count) is not int or len(files) != min(100, count):
+            continue
+        if 100 < count <= 200:
+            large[row["id"]] = row
+        else:
+            # Out-of-contract pull requests above 200 keep their original first-page coverage.
+            yield row, files
+
+    if not large or api.remaining < 200 or time.monotonic() + 8 > deadline:
+        return
+    # GitHub limits each connection to 100. The last 100 cover the rest of every
+    # supported batch; one grouped request suffices even when their cursors differ.
+    for row in api.files(list(large), tail=True):
+        if not current(row) or row["id"] not in large:
+            continue
+        first = large[row["id"]]
+        last_files = row["files"]["nodes"]
+        if (row["changedFiles"] != first["changedFiles"] or row["baseRefOid"] != first["baseRefOid"]
+                or len(last_files) != 100):
+            continue
+        first_files = first["files"]["nodes"]
+        overlap = 200 - row["changedFiles"]
+        files = first_files + last_files[overlap:]
+        if first_files[100 - overlap:] == last_files[:overlap] and len({f["path"] for f in files}) == len(files):
+            yield row, files
+
+
 def refresh_file_titles(db, api):
     # Preserve the complete feed when optional reads are slow or rate-limited.
     deadline = time.monotonic() + 25
@@ -236,19 +280,9 @@ def refresh_file_titles(db, api):
             break
         group = pending[start:start+35]
         expected = {node: (n, head) for n, head, node in group}
-        try:
-            with db:
-                for row in api.files(list(expected)):
-                    if not row or expected.get(row["id"]) != (row["number"], row["headRefOid"]):
-                        continue
-                    if row["state"] != "OPEN" or row["baseRefName"] != "main" or type(row["changedFiles"]) is not int:
-                        continue
-                    # The first 100 files only: tools/oma.sh sends at most 100 per batch (BATCH_SEND_LIMIT, up to 200
-                    # with prerequisites). Files beyond stay unlisted, as every file of a batch was before; more pages
-                    # would add slow file reads (GitHub computes the diff) for a few pull requests.
-                    files = row["files"]["nodes"]
-                    if row["changedFiles"] == 1 and len(files) != 1:
-                        continue
+        with db:
+            try:
+                for row, files in observed_file_lists(api, expected, deadline):
                     submitted = []
                     for file in files:
                         match = re.fullmatch(r"(proofs|reductions|statements)/([A-Za-z0-9_.'-]{1,200})\.lean", file["path"])
@@ -259,9 +293,10 @@ def refresh_file_titles(db, api):
                     if row["changedFiles"] > 1:
                         db.execute("INSERT OR REPLACE INTO file_lists VALUES (?,?,?)",
                                    (row["number"], row["headRefOid"], json.dumps([path for _, path in submitted])))
-        except (Deferred, KeyError, TypeError, ValueError, OSError, subprocess.TimeoutExpired) as exc:
-            print(f"pending index: file lookups will resume ({exc})", file=sys.stderr)
-            break
+            except (Deferred, KeyError, TypeError, ValueError, OSError, subprocess.TimeoutExpired) as exc:
+                # Keep completely observed rows even if the follow-up read failed.
+                print(f"pending index: file lookups will resume ({exc})", file=sys.stderr)
+                break
 
 
 BATCH_TITLE = re.compile(r"\s*\[batch\]", re.IGNORECASE)

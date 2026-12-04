@@ -147,9 +147,11 @@ class PendingIndexTest(unittest.TestCase):
                 path = "statements/id.lean" if node == "4" else "proofs/id.lean"
                 if node == "6":
                     path = "notes/id.lean"
+                nodes = [{"path":path, "changeType":"MODIFIED" if node in ("3","4") else "ADDED"}]
+                if node == "5":
+                    nodes.append({"path":"README.md", "changeType":"MODIFIED"})
                 reply.append(dict(row, headRefOid="0"*40 if node == "8" else row["headRefOid"],
-                                  changedFiles=2 if node == "5" else 1,
-                                  files={"nodes": [{"path":path, "changeType":"MODIFIED" if node in ("3","4") else "ADDED"}]}))
+                                  changedFiles=len(nodes), files={"nodes": nodes}))
             return reply
         api.files.side_effect = files
         index.refresh_file_titles(self.db, api)
@@ -185,14 +187,14 @@ class PendingIndexTest(unittest.TestCase):
                   ("proofs/c.lean", "MODIFIED"), ("statements/d.lean", "MODIFIED"), ("tools/oma.sh", "MODIFIED")],
             "2": [("proofs/single.lean", "ADDED")],
             "3": [("README.md", "MODIFIED"), ("proofs/gone.lean", "REMOVED")],
-            # More than 100 changed files: the first 100 are listed.
-            "4": [(f"proofs/many-{i}.lean", "ADDED") for i in range(100)],
+            "4": [(f"proofs/many-{i}.lean", "ADDED") for i in range(150)],
         }
         changed = {"1": 6, "2": 1, "3": 2, "4": 150}
 
-        def files(node_ids):
-            return [dict(rows[int(node)-1], changedFiles=changed[node],
-                         files={"nodes": [{"path": path, "changeType": kind} for path, kind in listing[node]]})
+        def files(node_ids, *, tail=False):
+            window = slice(-100, None) if tail else slice(100)
+            return [dict(rows[int(node)-1], baseRefOid="b"*40, changedFiles=changed[node],
+                         files={"nodes": [{"path": path, "changeType": kind} for path, kind in listing[node][window]]})
                     for node in node_ids]
         api = Mock(remaining=1000)
         api.files.side_effect = files
@@ -205,7 +207,8 @@ class PendingIndexTest(unittest.TestCase):
         self.assertNotIn("files", published[2])
         self.assertNotIn("files", published[3])
         self.assertEqual(published[3]["title"], titles[3])
-        self.assertEqual(len(published[4]["files"]), 100)
+        self.assertEqual(published[4]["files"], [path for path, _ in listing["4"]])
+        self.assertEqual(api.files.call_args_list[-1], unittest.mock.call(["4"], tail=True))
         api.files.reset_mock()
         index.refresh_file_titles(self.db, api)
         api.files.assert_not_called()
@@ -251,6 +254,86 @@ class PendingIndexTest(unittest.TestCase):
         self.db.close()
         self.db = index.open_index(self.db_path, "example/test")
         self.assertEqual(self.db.execute("SELECT pr FROM file_titles ORDER BY pr").fetchall(), [(2,), (3,)])
+
+    def test_old_batch_results_are_refreshed_once(self):
+        self.db.execute("DELETE FROM meta WHERE name='file_window'")
+        self.db.executemany("INSERT INTO file_titles VALUES (?,?,?)", [(1, "abc", None), (2, "def", "single")])
+        self.db.execute("INSERT INTO file_lists VALUES (1, 'abc', '[]')")
+        self.db.commit()
+        self.db.close()
+        self.db = index.open_index(self.db_path, "example/test")
+        self.assertEqual(self.db.execute("SELECT pr FROM file_titles").fetchall(), [(2,)])
+        self.db.execute("INSERT INTO file_titles VALUES (1,'abc',NULL)")
+        self.db.commit()
+        self.db.close()
+        self.db = index.open_index(self.db_path, "example/test")
+        self.assertEqual(self.db.execute("SELECT pr FROM file_titles ORDER BY pr").fetchall(), [(1,), (2,)])
+
+    def test_tail_failure_retries_only_unfinished_heads(self):
+        rows = [dict(pr(n), id=str(n), baseRefName="main", baseRefOid="b"*40, title="[batch] files")
+                for n in range(1, 5)]
+        index.refresh(self.db, Pages((True, None, page(rows)), (False, None, page([]))), NOW)
+        counts = {"1": 1, "2": 101, "3": 200, "4": 201}
+        api = Mock(remaining=1000)
+        def files(ids, *, tail=False):
+            result = []
+            for node in ids:
+                count = counts[node]
+                window = range(count-100, count) if tail else range(min(count, 100))
+                nodes = [{"path":f"proofs/{i}.lean", "changeType":"ADDED"} for i in window]
+                result.append(dict(rows[int(node)-1], changedFiles=count, files={"nodes":nodes}))
+            return result
+
+        def interrupted(ids, *, tail=False):
+            if tail:
+                raise index.Deferred("service unavailable")
+            return files(ids)
+        api.files.side_effect = interrupted
+        with contextlib.redirect_stderr(io.StringIO()):
+            index.refresh_file_titles(self.db, api)
+        by_pr = {r["number"]: r for r in self.rows()}
+        self.assertEqual(by_pr[1]["title"], "0")
+        self.assertEqual(len(by_pr[4]["files"]), 100)
+        for node in (2, 3):
+            self.assertNotIn("files", by_pr[node])
+
+        def changed(ids, *, tail=False):
+            reply = files(ids, tail=tail)
+            if tail:
+                reply[0]["headRefOid"] = "a"*40
+                reply[1]["baseRefOid"] = "c"*40
+            return reply
+        api.files.side_effect = changed
+        index.refresh_file_titles(self.db, api)
+        self.assertFalse(any("files" in r for r in self.rows() if r["number"] in (2, 3)))
+
+        api.files.side_effect = files
+        api.files.reset_mock()
+        index.refresh_file_titles(self.db, api)
+        self.assertEqual(api.files.call_args_list, [unittest.mock.call(["2","3"]), unittest.mock.call(["2","3"], tail=True)])
+        for row in self.rows():
+            if row["number"] in (2, 3):
+                self.assertEqual(row["files"], [f"proofs/{i}.lean" for i in range(counts[str(row["number"])])])
+
+    def test_inconsistent_file_windows_and_low_budget_are_inconclusive(self):
+        api = index.GitHub("example/test", Path(self.temp.name))
+        row = dict(pr(1), id="one", baseRefName="main", baseRefOid="b"*40, changedFiles=101)
+        files = [{"path": f"proofs/p{i}.lean", "changeType": "ADDED"} for i in range(101)]
+        expected = {"one": (1, row["headRefOid"])}
+        def reply(nodes, budget=500):
+            return {"data": {"rateLimit": {"remaining": budget}, "nodes": [dict(row, files={"nodes": nodes})]}}
+        for first, last, budget, length in [(files[:100], files[1:], 500, 101), (files[:100], files[2:], 500, 0),
+                                             (files[:100], list(reversed(files[1:])), 500, 0),
+                                             (files[:99], [], 500, 0), (files[:100], [], 150, 0)]:
+            api.request = Mock(side_effect=[reply(first, budget), reply(last)])
+            observed = list(index.observed_file_lists(api, expected, index.time.monotonic() + 25))
+            self.assertEqual(len(observed[0][1]) if observed else 0, length)
+            queries = [json.loads(call.kwargs["body"])["query"] for call in api.request.call_args_list]
+            self.assertIn("files(first:100)", queries[0])
+            if len(first) == 100 and budget >= 200:
+                self.assertIn("files(last:100)", queries[1])
+            else:
+                self.assertEqual(len(queries), 1)
 
     def test_review_label_reads_the_issue_not_the_pull_request(self):
         # pulls/<n> would make GitHub compute the pull request's mergeability (a test merge): the issue's labels instead
