@@ -1,0 +1,9 @@
+'WeakETHBridge.C2c.renc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakETHBridge.C2c.polyT_reenc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakETHBridge.C2c.reencoderHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakETHBridge.C2c.siteWeakETH_implies_openAI_WeakETH_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'emptyExceedsCubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeakETHBridge.C2c.siteWeakETH_implies_openAI_WeakETH_unconditional : OMA.S_weak_exponential_time_hypothesis.SiteWeakETH →
+  OAI.Computability.MultitapeWeakETH.WeakETH

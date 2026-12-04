@@ -19,4 +19,6 @@ Two further mathematical exchanges concern the [weighted Laplacian enumeration](
 
 Additional checks reproduce [the five-cube count](comments/comment-185350.md) and [the interval-cover threshold certificate](comments/comment-166311.md). Contributor follow-ups include [the eight write-up and proposal requests already answered on their current commits](borkchop-rereviews.md).
 
+The [Weak ETH replay](comments/comment-167973.md) checks the exact bridge the contributor requested, including the empty input.
+
 The files under `comments/` contain the prepared replies for their numbered upstream threads. GitHub has published them here on the contributor fork. The upstream integration declined the comment writes.
