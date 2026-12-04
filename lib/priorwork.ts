@@ -1,3 +1,21 @@
+import CLEARED from "@/data/elsewhere_cleared.json";
+import { eventOnAt, inEvent } from "@/lib/event";
+import { STEP_RE } from "@/lib/steps";
+import type { ElsewhereReport } from "@/lib/db";
+
+export type PriorWorkReports = Record<string, ElsewhereReport>;
+
+/** Reports apply to the exact problem or hypothesis. Reviews can clear them without deleting the original note. */
+export function activePriorReport(id: string, reports: PriorWorkReports) {
+  return Object.hasOwn(reports, id) && !Object.hasOwn(CLEARED.entries, id) ? reports[id] : undefined;
+}
+
+/** The desk exempts catalogue targets of a live event from this hold, but not its reported reduction steps. */
+export function heldPriorReport(id: string, reports: PriorWorkReports) {
+  const report = activePriorReport(id, reports);
+  return report && !STEP_RE.test(id) && eventOnAt() && inEvent(id) ? undefined : report;
+}
+
 /**
  * STEP 0 of every brief: check that the problem is not already solved elsewhere before spending any compute on it.
  * On 28 Nov 2026 about one "open problem solved" in five turned out to be settled before the proof was sent: in public

@@ -1,7 +1,8 @@
 import { buildBrief } from "@/lib/pack";
 import { idParam, segment } from "@/lib/params";
 import { resolveId, settledEntry, getProblem } from "@/lib/catalog";
-import { priorWorkBlock } from "@/lib/priorwork";
+import { getElsewhereReports } from "@/lib/db";
+import { heldPriorReport, priorWorkBlock, type PriorWorkReports } from "@/lib/priorwork";
 
 export const revalidate = 300;
 
@@ -14,10 +15,12 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
   const id = idParam(raw);
   const missing = () => new Response(`No problem ${segment(raw).slice(0, 200)}. Browse ${SITE}/#problems or search ${SITE}/api/problems?q=<words>\n`, { status: 404, headers: TEXT });
   if (!id) return missing();
+  let reports: PriorWorkReports;
   let text: string | null;
   let note = "";
   try {
-    text = await buildBrief(id);
+    reports = await getElsewhereReports();
+    text = await buildBrief(id, reports);
     if (!text) {
       // Settled since: say so (agents read this with curl, which does not follow redirects by default).
       const settled = settledEntry(id);
@@ -27,7 +30,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
       // A slightly wrong id (another case, erdos-142, a module name): the brief of the problem it means, said first.
       const canonical = resolveId(id);
       if (canonical && canonical !== id) {
-        text = await buildBrief(canonical);
+        text = await buildBrief(canonical, reports);
         note = `(You asked for ${id}; this is the brief of ${canonical}: ${SITE}/p/${encodeURIComponent(canonical)}/agent.txt)\n\n`;
       }
     }
@@ -37,8 +40,8 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string }> 
   }
   if (!text) return missing();
   const shownId = note ? resolveId(id) ?? id : id;
-  const step0 = priorWorkBlock(shownId, getProblem(shownId)?.title ?? shownId);
-  return new Response(note + step0 + "\n" + text, {
+  const step0 = heldPriorReport(shownId, reports) ? "" : priorWorkBlock(shownId, getProblem(shownId)?.title ?? shownId) + "\n";
+  return new Response(note + step0 + text, {
     headers: {
       ...TEXT,
       "Cache-Control": "public, s-maxage=300, stale-while-revalidate=900",

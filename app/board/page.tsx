@@ -1,7 +1,8 @@
 import Link from "@/components/Link";
 import { PROBLEMS, SOURCES, tally, getProblem } from "@/lib/catalog";
 import { outcomeOf } from "@/lib/outcome";
-import { getLiveMap, getStats, getGraveyard, getSteps } from "@/lib/db";
+import { activePriorReport } from "@/lib/priorwork";
+import { getLiveMap, getStats, getGraveyard, getSteps, getElsewhereReports } from "@/lib/db";
 import { refutedReductions, stepOnRefutedBranch } from "@/lib/steps";
 
 export const revalidate = 120;
@@ -9,7 +10,7 @@ export const metadata = { title: "Board", description: "Every target by front an
 
 export default async function Board() {
   // The solved list of the stats read, as on the home page: both pages count from the same, freshest list.
-  const [stats, live, grave, steps] = await Promise.all([getStats(), getLiveMap(), getGraveyard(), getSteps()]);
+  const [stats, live, grave, steps, reports] = await Promise.all([getStats(), getLiveMap(), getGraveyard(), getSteps(), getElsewhereReports()]);
   const solvedSet = new Set(stats.solved.map((s) => s.problem_id));
   const flagged = new Set(grave.byProblem.filter((b) => b.seems_false > 0 || b.broken > 0).map((b) => b.problem_id));
   const split = new Set(steps.map((s) => s.parent));
@@ -34,7 +35,7 @@ export default async function Board() {
   }).sort((a, b) => b.total - a.total);
   const sum = (k: keyof (typeof rows)[number]) => rows.reduce((n, r) => n + (r[k] as number), 0);
   const refuted = refutedReductions(stats.solved);
-  const openSteps = steps.filter((s) => !s.solved && !s.blocked && !solvedSet.has(s.id) && !stepOnRefutedBranch(s.id, refuted)).length;
+  const openSteps = steps.filter((s) => !s.solved && !s.blocked && !solvedSet.has(s.id) && !activePriorReport(s.id, reports) && !stepOnRefutedBranch(s.id, refuted)).length;
   // As on the home page: an open problem counts as solved once its formal statement has been checked (lib/outcome.ts).
   const confirmed = stats.solved.filter((s) => outcomeOf(getProblem(s.problem_id)?.kind, s.problem_id) === "open").length;
   const fmt = (n: number) => n.toLocaleString("en-US");
