@@ -1,0 +1,95 @@
+{
+  "base": "29235e86dcf6e605322549728cd4d97359153c25",
+  "pr_head": "f92a4af4f78c36ce360271ef916dfc1ec8ac8b93",
+  "synthetic_main_before_and_after": "3b7cb10a3bf0f8bec3690dd3cffa5bf5af796102",
+  "fixture_head": "08e0582f6cebf7fb784895a3bd86b5eaa287b778",
+  "dry_run": true,
+  "lanes": 1,
+  "seconds_by_level": {
+    "reductions.0": 73.27,
+    "reductions.1": 33.61,
+    "reductions.2": 41.18,
+    "proofs": 69.64
+  },
+  "wall_seconds": 219,
+  "files": [
+    {
+      "file": "reductions/s2.R1.lean",
+      "level": "reductions.0",
+      "parent": "statements/s2.lean",
+      "parent_blob": "f14d333c98a849085d286e67b9bac47877cc24c4",
+      "blob": "59398af80b1854c5862a612e9aa6b2105b40c212",
+      "candidate": "ebf78bb81dfce605e77019a583daa6a8fe5d69de",
+      "start_ns": 1796483854256124700,
+      "end_ns": 1796483901426383671,
+      "seconds": 47.17,
+      "verdict": "accepted",
+      "axioms": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+    },
+    {
+      "file": "reductions/s2.R2.lean",
+      "level": "reductions.0",
+      "parent": "statements/s2.lean",
+      "parent_blob": "f14d333c98a849085d286e67b9bac47877cc24c4",
+      "blob": "39bc47f3c508a07c968c7cfb24a12494b2aa75f0",
+      "candidate": "3068e5eaa44e28713d22a893d239882c0c2e8392",
+      "start_ns": 1796483901489832083,
+      "end_ns": 1796483927524627891,
+      "seconds": 26.03,
+      "verdict": "accepted",
+      "axioms": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+    },
+    {
+      "file": "reductions/s2.R1.H1.R1.lean",
+      "level": "reductions.1",
+      "parent": "reductions/s2.R1.lean",
+      "parent_blob": "59398af80b1854c5862a612e9aa6b2105b40c212",
+      "blob": "84d0857b34594e62d553ac2eddff5443b8a1af95",
+      "candidate": "73782acdcf41d7bd6cbfd283ec04cb52471321b6",
+      "start_ns": 1796483927634772125,
+      "end_ns": 1796483961247158378,
+      "seconds": 33.61,
+      "verdict": "accepted",
+      "axioms": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+    },
+    {
+      "file": "reductions/s2.R1.H1.R1.H1.R1.lean",
+      "level": "reductions.2",
+      "parent": "reductions/s2.R1.H1.R1.lean",
+      "parent_blob": "84d0857b34594e62d553ac2eddff5443b8a1af95",
+      "blob": "607e29c1716621a83559e80f7151d7812983240b",
+      "candidate": "05443e37c5b7808df75764f0fd3631fda969f960",
+      "start_ns": 1796483961336364746,
+      "end_ns": 1796484002512165101,
+      "seconds": 41.18,
+      "verdict": "accepted",
+      "axioms": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+    },
+    {
+      "file": "proofs/s2.R1.H1.R1.H1.R1.H1.lean",
+      "level": "proofs",
+      "parent": "reductions/s2.R1.H1.R1.H1.R1.lean",
+      "parent_blob": "607e29c1716621a83559e80f7151d7812983240b",
+      "blob": "24ffbda2ba72d957f9e0c1bac294a7bb67f56294",
+      "candidate": "1550550b410fe4711a4e1ddd98d1ae9172236d65",
+      "start_ns": 1796484002596672984,
+      "end_ns": 1796484043908207553,
+      "seconds": 41.31,
+      "verdict": "accepted",
+      "axioms": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+    },
+    {
+      "file": "proofs/s2.R2.H1.lean",
+      "level": "proofs",
+      "parent": "reductions/s2.R2.lean",
+      "parent_blob": "39bc47f3c508a07c968c7cfb24a12494b2aa75f0",
+      "blob": "7150f5b5f9c54277ef5c9fdd999a1354fad871dc",
+      "candidate": "9779344e5c1428165e104884636cef4c226cd53e",
+      "start_ns": 1796484043960608996,
+      "end_ns": 1796484072240521101,
+      "seconds": 28.28,
+      "verdict": "accepted",
+      "axioms": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+    }
+  ]
+}

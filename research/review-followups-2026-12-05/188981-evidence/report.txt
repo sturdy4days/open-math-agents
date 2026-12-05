@@ -1,0 +1,10 @@
+**Batch #7 (dry run)**: 6 files, 6 would be merged.
+
+| File | Verdict | Reason |
+|---|---|---|
+| `proofs/s2.R1.H1.R1.H1.R1.H1.lean` | accepted | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+| `proofs/s2.R2.H1.lean` | accepted | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+| `reductions/s2.R1.H1.R1.H1.R1.lean` | accepted | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+| `reductions/s2.R1.H1.R1.lean` | accepted | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+| `reductions/s2.R1.lean` | accepted | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |
+| `reductions/s2.R2.lean` | accepted | kernel accepted; axioms within propext, Classical.choice, Quot.sound  |

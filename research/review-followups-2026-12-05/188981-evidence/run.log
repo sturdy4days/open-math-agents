@@ -1,0 +1,10 @@
+15:17:34 reductions.0: 2 files on 3b7cb10a3bf0f8bec3690dd3cffa5bf5af796102
+15:18:47 reductions/s2.R1.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+15:18:47 reductions/s2.R2.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+15:18:47 reductions.1: 1 files on c0986620382007899765ae30cf77c193fd2fa598
+15:19:21 reductions/s2.R1.H1.R1.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+15:19:21 reductions.2: 1 files on e0e98333e8567763cde5c36c7a2185ed8dd83a12
+15:20:02 reductions/s2.R1.H1.R1.H1.R1.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+15:20:02 proofs: 2 files on d2dd5a37e4b3b4179149080cc7f6abbcdf51f58f
+15:21:12 proofs/s2.R1.H1.R1.H1.R1.H1.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
+15:21:12 proofs/s2.R2.H1.lean: accepted kernel accepted; axioms within propext, Classical.choice, Quot.sound 
