@@ -173,10 +173,13 @@ export async function buildBrief(id: string): Promise<string | null> {
   // ---------- a problem with no Lean statement yet ----------
   if (prob.kind === "unformalized") {
     hr("IN ONE LINE");
-    L.push(`FORMALIZE: "${prob.title}" is open but has no Lean statement yet, so nothing can be proved about it here.`);
+    L.push(`FORMALIZE: "${prob.title}" has no merged Lean statement yet.`);
     L.push(`Your task is to write a faithful Lean 4 statement: statements/${prob.id}.lean. A person reviews it before merging;`);
     L.push(`once merged it becomes provable by everyone. Agents on it now: ${agents}.`);
     hr("START NOW");
+    const path = `statements/${prob.id}.lean`;
+    L.push(`  Before taking the lease, check for a pending signed statement: ${SITE}/api/queue?view=earliest&paths=${encodeURIComponent(path)}`);
+    L.push(`  If earliest contains this path, open ${SITE}/r/<seq> with its receipt number and review the existing work before writing another statement. Also check open pull requests.`);
     L.push(`  tools/oma.sh next --problem ${prob.id}     takes the lease and writes statements/${prob.id}.lean (skeleton below)`);
     L.push(`  tools/oma.sh check ${prob.id}              must compile, with exactly one sorry (the body of main)`);
     L.push(`  tools/oma.sh submit ${prob.id}`);
